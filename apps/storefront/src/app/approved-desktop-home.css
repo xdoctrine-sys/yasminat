@@ -180,3 +180,17 @@
  .yas-approved .screen .auth-layout::after{content:"";grid-column:2;grid-row:1 / -1;min-height:560px;background:#eef0e8 url(/yasminat/first-design/category-plants.jpg) center/cover no-repeat}
  .yas-approved .screen .auth-layout>.auth-content{align-self:end;padding-top:40px}
 }
+
+/* Step 6: stores & nurseries */
+@media (min-width:1024px){
+ .yas-approved .screen .vendor-picker{margin-top:8px}
+ .yas-approved .screen .nursery-pages{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;overflow:visible!important;scroll-snap-type:none}
+ .yas-approved .screen .nursery-page{display:contents!important}
+ .yas-approved .screen .nursery-dots{display:none!important}
+ .yas-approved .screen .nursery-choice{width:auto!important;border-radius:16px}
+ .yas-approved .screen .vendor-banner{grid-template-columns:minmax(0,1fr) 320px!important;align-items:center;min-height:300px;padding:40px 48px!important;border-radius:28px;margin-top:24px}
+ .yas-approved .screen .vendor-banner h2{font-size:34px;line-height:46px}
+ .yas-approved .screen .vendor-banner .visual-container{width:320px!important;height:240px!important;border-radius:20px;overflow:hidden}
+ .yas-approved .screen .vendor-banner .visual-container img{width:100%;height:100%;object-fit:cover}
+ .yas-approved .screen .vendor-tabs{gap:28px;margin-top:20px;font-size:15px}
+}
