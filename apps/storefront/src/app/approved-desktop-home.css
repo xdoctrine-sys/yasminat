@@ -145,3 +145,13 @@
  .yas-approved .screen>.screen-content>.section{margin-top:56px}
  .yas-approved .screen>.screen-content>.section .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
 }
+
+/* Step 4: cart and checkout */
+@media (min-width:1024px){
+ .yas-approved .screen .split-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 380px!important;gap:40px!important;align-items:start}
+ .yas-approved .screen .split-layout>*{width:auto}
+ .yas-approved .screen .split-layout:has(>:only-child){grid-template-columns:minmax(0,1fr)!important}
+ .yas-approved .screen .split-layout .summary-card,.yas-approved .screen .split-layout>aside{position:sticky;top:196px}
+ .yas-approved .screen .split-layout .summary-card{padding:24px;border-radius:20px}
+ .yas-approved .screen:has(.yd-header-minimal) .split-layout .summary-card{top:104px}
+}
