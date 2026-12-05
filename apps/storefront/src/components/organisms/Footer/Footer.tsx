@@ -1,1 +1,1 @@
-export {YasFooter as Footer} from '@/components/yasminat/Shell';
+export {DesktopFooter as Footer} from '@/components/yasminat/approved/DesktopShell';

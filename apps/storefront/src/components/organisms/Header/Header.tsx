@@ -1,3 +1,4 @@
 import {listCategories} from '@/lib/data/categories';
 import {YasHeader} from '@/components/yasminat/Shell';
-export const Header=async()=>{const {parentCategories}=await listCategories();return <YasHeader categories={parentCategories}/>;};
+import {DesktopHeader} from '@/components/yasminat/approved/DesktopShell';
+export const Header=async()=>{const {parentCategories}=await listCategories();return <><DesktopHeader categories={parentCategories}/><YasHeader categories={parentCategories}/></>;};
