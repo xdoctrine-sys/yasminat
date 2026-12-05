@@ -155,3 +155,28 @@
  .yas-approved .screen .split-layout .summary-card{padding:24px;border-radius:20px}
  .yas-approved .screen:has(.yd-header-minimal) .split-layout .summary-card{top:104px}
 }
+
+/* Step 5: account, favourites, sign-in */
+@media (min-width:1024px){
+ /* Any remaining product grid (favourites, sellers, offers) uses 4 columns. */
+ .yas-approved .screen>.screen-content .product-grid,.yas-approved .screen>.screen-content .source-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
+
+ .yas-approved .screen>.screen-content:has(>.profile-identity){display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-areas:"bc bc" "intro intro" "id form" "access form" "short form" "links form" "rest rest";column-gap:32px;row-gap:16px;align-items:start}
+ .yas-approved .screen>.screen-content:has(>.profile-identity)>*{grid-area:rest}
+ .yas-approved .screen>.screen-content:has(>.profile-identity)>script{display:none}
+ .yas-approved .screen>.screen-content:has(>.profile-identity)>.breadcrumb{grid-area:bc}
+ .yas-approved .screen>.screen-content:has(>.profile-identity)>.page-intro{grid-area:intro}
+ .yas-approved .screen>.screen-content>.profile-identity{grid-area:id;margin:0;padding:24px;border:1px solid var(--yd-line);border-radius:18px;background:#fff;text-align:center}
+ .yas-approved .screen>.screen-content>.account-access{grid-area:access;flex-direction:column;gap:10px;margin:0}
+ .yas-approved .screen>.screen-content>.account-access>a{width:100%}
+ .yas-approved .screen>.screen-content>.profile-shortcuts{grid-area:short;margin:0}
+ .yas-approved .screen>.screen-content>.profile-links{grid-area:links;margin:0}
+ .yas-approved .screen>.screen-content:has(>.profile-identity)>.form-section{grid-area:form;grid-row:3 / span 4;margin:0;padding:28px;border-radius:20px}
+
+ .yas-approved .screen .auth-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;max-width:980px;min-height:560px;margin:32px auto 64px;border:1px solid var(--yd-line);border-radius:28px;background:#fff;overflow:hidden}
+ .yas-approved .screen .auth-layout{grid-template-rows:1fr auto auto;align-content:center}
+ .yas-approved .screen .auth-layout>*{grid-column:1;width:100%;max-width:420px;margin-inline:auto;padding-inline:32px;box-sizing:border-box}
+ .yas-approved .screen .auth-layout>:last-child{padding-bottom:40px}
+ .yas-approved .screen .auth-layout::after{content:"";grid-column:2;grid-row:1 / -1;min-height:560px;background:#eef0e8 url(/yasminat/first-design/category-plants.jpg) center/cover no-repeat}
+ .yas-approved .screen .auth-layout>.auth-content{align-self:end;padding-top:40px}
+}
