@@ -124,7 +124,9 @@ export const SearchProductsListing = ({
 
   const pages = Math.ceil(count / PRODUCT_LIMIT) || 1
 
-  return <div data-testid="product-listing-container">
+  return <div data-testid="product-listing-container" className="listing-layout">
+   <aside className="listing-sidebar" aria-label={tr('تصفية المنتجات','Filter products')}><h2>{tr('تصفية المنتجات','Filter products')}</h2><label className="field">{tr('الترتيب','Sort')}<select value={sortBy||'created_at'} onChange={event=>update('sortBy',event.target.value)}><option value="created_at">{tr('مختاراتنا','Recommended')}</option><option value="price_asc">{tr('السعر: من الأقل للأعلى','Price: low to high')}</option><option value="price_desc">{tr('السعر: من الأعلى للأقل','Price: high to low')}</option></select></label><ProductSearchSidebar facets={facets} inline/></aside>
+   <div className="listing-main">
    <div className="listing-toolbar"><form className="listing-search" onSubmit={event=>{event.preventDefault();const value=new FormData(event.currentTarget).get('query');update('query',String(value||''));}}><label className="visually-hidden" htmlFor="listing-search">{tr('البحث','Search')}</label><YasIcon name="search" className="sm"/><input id="listing-search" name="query" type="search" defaultValue={query} placeholder={tr('ابحث عن منتج أو متجر','Search products or stores')}/></form><button className="filter-trigger secondary" onClick={()=>filterDialog.current?.showModal()} aria-haspopup="dialog"><YasIcon name="sliders" className="sm"/>{tr('تصفية','Filter')}</button></div>
    <div className="applied-filters"><ProductListingActiveFilters/></div>
    <div className="results-bar"><span aria-live="polite">{count} {tr('منتجات','products')} · {query||tr('الكل','All')}</span><button className="text-link" onClick={()=>router.replace(pathname)}>{tr('مسح الفلاتر','Clear filters')}</button></div>
@@ -132,6 +134,7 @@ export const SearchProductsListing = ({
    {!isLoading&&!products.length&&<ProductListingNoResultsView/>}
    {products.length>0&&<ProductListingProductsView products={products}/>}
    <ProductsPagination pages={pages}/>
+   </div>
    <dialog ref={filterDialog} className="yas-dialog"><h2>{tr('تصفية المنتجات','Filter products')}</h2><label className="field">{tr('الترتيب','Sort')}<select value={sortBy||'created_at'} onChange={event=>update('sortBy',event.target.value)}><option value="created_at">{tr('مختاراتنا','Recommended')}</option><option value="price_asc">{tr('السعر: من الأقل للأعلى','Price: low to high')}</option><option value="price_desc">{tr('السعر: من الأعلى للأقل','Price: high to low')}</option></select></label><ProductSearchSidebar facets={facets} inline/><form method="dialog"><button className="primary wide">{tr('عرض المنتجات','Show products')}</button></form></dialog>
   </div>
 }

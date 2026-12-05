@@ -1,5 +1,5 @@
 /* Desktop architecture (>=1024px). Phone and tablet keep the approved frame, header and tab bar. */
-.yas-approved .yd,.yas-approved .yd-chrome{display:none}
+.yas-approved .yd,.yas-approved .yd-chrome,.yas-approved .listing-sidebar{display:none}
 
 @media (min-width:1024px){
  /* Free every page from the 1024px review frame and the mobile tab bar. */
@@ -14,8 +14,7 @@
  .yas-approved .yd-footer{margin-top:auto}
  /* Phone header keeps only the page title on desktop. */
  .yas-approved .phone-header .phone-brand,.yas-approved .phone-header>.notification-button,.yas-approved .history-back{display:none!important}
- .yas-approved .phone-header:not(.floating-page-header){display:none!important}
- .yas-approved .screen .phone-header{position:static;min-height:0;padding:28px 32px 8px!important;background:transparent!important;box-shadow:none!important;border:0!important}
+ .yas-approved .screen>.phone-header{display:none!important}
  /* Page content: centred, 1280px wide. */
  .yas-approved .screen>:not(.yd-chrome):not(.yd):not(.original-home):not(.yd-footer){width:100%;max-width:1344px;margin-inline:auto;padding-inline:32px;box-sizing:border-box}
 
@@ -113,4 +112,24 @@
  .yd-trust{grid-template-columns:repeat(2,minmax(0,1fr))}
  .yd-actions>a>span{display:none}
  .yd-actions>a{min-width:48px}
+}
+
+/* Step 2: catalogue, category and departments */
+@media (min-width:1024px){
+ .yas-approved .screen>.screen-content{padding-top:24px;padding-bottom:64px}
+ .yas-approved .listing-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+ .yas-approved .listing-sidebar{display:flex;flex-direction:column;gap:18px;position:sticky;top:196px;max-height:calc(100dvh - 220px);overflow:auto;padding:20px;border:1px solid var(--yd-line);border-radius:18px;background:#fff;scrollbar-width:thin}
+ .yas-approved .listing-sidebar h2{margin:0;font-size:17px;font-weight:700;color:var(--yd-green)}
+ .yas-approved .listing-sidebar .field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+ .yas-approved .listing-sidebar select{height:42px;padding-inline:12px;border:1px solid #dfe3dc;border-radius:10px;background:#fbfbf9}
+ .yas-approved .listing-main{min-width:0}
+ .yas-approved .listing-main .filter-trigger{display:none!important}
+ .yas-approved .listing-main .listing-toolbar{padding:0;margin-bottom:8px}
+ .yas-approved .screen .listing-main .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
+ .yas-approved .screen .category-layout{display:grid!important;grid-template-columns:260px minmax(0,1fr)!important;gap:32px!important;align-items:start}
+ .yas-approved .screen .category-layout .category-menu{position:sticky;top:196px}
+ .yas-approved .screen .category-layout .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
+}
+@media (min-width:1024px) and (max-width:1279.98px){
+ .yas-approved .screen .listing-main .product-grid,.yas-approved .screen .category-layout .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
