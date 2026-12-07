@@ -1449,7 +1449,7 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
   gap: 9px;
 }
 
-.fnp-footer-col button,
+.fnp-footer-col a, .fnp-footer-col button,
 .fnp-footer-col span {
   text-align: start;
   padding: 0;
@@ -1457,7 +1457,7 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
   color: rgba(223, 232, 222, 0.84);
 }
 
-.fnp-footer-col button:hover {
+.fnp-footer-col a:hover, .fnp-footer-col button:hover {
   color: #ffffff;
   text-decoration: underline;
 }
@@ -1917,7 +1917,7 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
   .fnp-footer-col {
     gap: 7px;
   }
-  .fnp-footer-col button,
+  .fnp-footer-col a, .fnp-footer-col button,
   .fnp-footer-col span {
     font-size: 12.5px;
   }
@@ -3587,3 +3587,7 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
 .fnp-compare-btn { align-self: flex-start; }
 .yasminat-site .fnp-store [data-testid="product-details-page"] { max-width: none; margin: 0 0 32px; gap: 32px; }
 .fnp-related { margin-top: 36px; }
+/* Footer placeholders (no URL configured yet) */
+.fnp-inert { cursor: default; }
+.fnp-soon { font-weight: 700; color: #dfc48d; }
+.fnp-store-icon svg, .fnp-social-circle svg { display: block; }
