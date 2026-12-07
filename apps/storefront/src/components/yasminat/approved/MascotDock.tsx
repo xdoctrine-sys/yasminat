@@ -12,6 +12,10 @@ export function MascotDock() {
     dialog = useRef<HTMLDialogElement>(null);
   const controller = useRef<ReturnType<typeof mountMascotDock> | null>(null);
   const [open, setOpen] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
+  useEffect(() => {
+    if (open) setMotionPaused(root.current?.querySelector("[data-dock-quiet]")?.getAttribute("aria-pressed") === "true");
+  }, [open]);
   useEffect(() => {
     const element = root.current,
       shell = element?.closest<HTMLElement>(".fnp-store") || element?.closest<HTMLElement>(".screen-shell");
@@ -70,6 +74,12 @@ export function MascotDock() {
               </button>
             </div>
             <MascotCard language={language} />
+            {/* The motion pause/resume control (formerly the thought bubbles beside the robot). */}
+            <button type="button" className="dock-motion-toggle" onClick={() => {
+              const quiet = root.current?.querySelector<HTMLButtonElement>("[data-dock-quiet]");
+              quiet?.click();
+              setMotionPaused(quiet?.getAttribute("aria-pressed") === "true");
+            }}>{motionPaused ? tr("استكمال حركة الروبوت", "Resume mascot motion") : tr("إيقاف حركة الروبوت", "Pause mascot motion")}</button>
             <p className="dock-disclosure">
               {tr(
                 "معاينة تعريفية · خدمة الذكاء الاصطناعي وتنسيق الصور قيد التطوير.",

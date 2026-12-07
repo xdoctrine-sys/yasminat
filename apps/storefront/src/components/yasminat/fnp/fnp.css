@@ -3745,3 +3745,6 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
   .fnp-catalog-tools .fnp-view-all-pill { padding: 0 12px; font-size: 12px; }
   .fnp-sort-select { max-width: 118px; padding: 0 8px; font-size: 11.5px; }
 }
+/* No static thought bubbles beside the mascot; pause/resume lives in its panel */
+.fnp-store .mascot-dock .dock-quiet { display: none !important; }
+.dock-motion-toggle { display: inline-flex; align-items: center; justify-content: center; margin-top: 8px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--fnp-green-800, #244638); color: var(--fnp-green-800, #244638); background: #fff; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
