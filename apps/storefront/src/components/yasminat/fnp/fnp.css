@@ -3719,3 +3719,10 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
 .fnp-mascot-wrap img { width: 58px; height: 58px; object-fit: contain; }
 /* Production animated mascot (approved release) floating over the FNP chrome */
 .fnp-store > .mascot-dock { position: fixed; z-index: 95; }
+/* Slightly smaller mascot on small phones (e.g. iPhone SE / mini) */
+@media (max-width: 400px), (max-height: 700px) {
+  .fnp-store > .mascot-dock { transform: scale(.8); }
+  .fnp-store > .mascot-dock[data-edge="left"] { transform-origin: bottom left; }
+  .fnp-store > .mascot-dock[data-edge="right"] { transform-origin: bottom right; }
+}
+@media (max-width: 340px) { .fnp-store > .mascot-dock { transform: scale(.72); } }
