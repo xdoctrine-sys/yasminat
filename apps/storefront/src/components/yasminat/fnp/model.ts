@@ -9,9 +9,23 @@ export type FnpOffer = {
   original: number | null;
   currency: string;
   stock: number;
-  seller: {name: string; handle: string} | null;
+  seller: {name: string; nameEn: string; handle: string} | null;
   metadata: Record<string, unknown> | null;
 };
+
+const metaString = (meta: unknown, key: string) => {const v = (meta as Record<string, unknown> | null | undefined)?.[key]; return typeof v === 'string' ? v : '';};
+
+/** Store name in the current language (metadata.name_en in English, else the stored name). */
+export function sellerName(seller: {name?: string | null; nameEn?: string; metadata?: unknown} | null | undefined, language: 'ar' | 'en') {
+  if (!seller) return '';
+  const en = seller.nameEn || metaString(seller.metadata, 'name_en');
+  return language === 'en' && en ? en : seller.name || '';
+}
+/** A free-text field (description…) in English only when an English version exists. */
+export function localText(value: string | null | undefined, metadata: unknown, key: string, language: 'ar' | 'en') {
+  const en = metaString(metadata, key);
+  return language === 'en' ? en : value || '';
+}
 
 export function toFnpOffer(offer: StoreOffer | undefined): FnpOffer | null {
   if (!offer) return null;
@@ -29,7 +43,7 @@ export function toFnpOffer(offer: StoreOffer | undefined): FnpOffer | null {
     original: typeof original === 'number' && original > amount ? original : null,
     currency: offer.calculated_price?.currency_code || 'qar',
     stock: getOfferStock(offer),
-    seller: offer.seller ? {name: offer.seller.name, handle: offer.seller.handle} : null,
+    seller: offer.seller ? {name: offer.seller.name, nameEn: metaString(offer.seller.metadata, 'name_en'), handle: offer.seller.handle} : null,
     metadata: meta,
   };
 }

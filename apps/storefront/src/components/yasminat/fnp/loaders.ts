@@ -75,7 +75,7 @@ export async function fnpCatalogProps({locale, searchParams, categoryHandle, col
     active: active ? {id: active.id, name: active.name, metadata: active.metadata || null, description: active.description}
       : collection ? {id: collection.id, name: collection.title, metadata: null} : null,
     subcategories: (active?.category_children || []).map(c => ({id: c.id, handle: c.handle, name: c.name, metadata: c.metadata || null})),
-    nurseries: nurseries.map(n => ({id: n.id, handle: n.handle, name: n.name, logo: n.logo || null, description: n.description || null})),
+    nurseries: nurseries.map(n => ({id: n.id, handle: n.handle, name: n.name, logo: n.logo || null, description: n.description || null, metadata: n.metadata || null})),
     crumbs,
     baseUrl: await requestBaseUrl(),
     initial: {products: initial.products, count: initial.count},

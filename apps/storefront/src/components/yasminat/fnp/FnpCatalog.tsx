@@ -17,10 +17,10 @@ import {FnpIcon} from './Icons';
 import {FnpBreadcrumb} from './FnpBreadcrumb';
 import {FnpIntro} from './FnpIntro';
 import {FnpProductCard} from './FnpProductCard';
-import {localName} from './model';
+import {localName, localText, sellerName} from './model';
 
 export type FnpDept = {id: string; handle: string; name: string; metadata: Record<string, unknown> | null; image: string; count: number};
-export type FnpNursery = {id: string; handle: string; name: string; logo: string | null; description: string | null};
+export type FnpNursery = {id: string; handle: string; name: string; logo: string | null; description: string | null; metadata: Record<string, unknown> | null};
 
 export function FnpCatalog({departments, active, subcategories, nurseries, crumbs, baseUrl, initial}: {
   departments: FnpDept[];
@@ -50,7 +50,7 @@ export function FnpCatalog({departments, active, subcategories, nurseries, crumb
     startTransition(() => router.push(`${pathname}${next.size ? `?${next}` : ''}`, {scroll: false}));
   };
   const title = query ? tr(`نتائج البحث عن «${query}»`, `Results for “${query}”`) : active ? localName(active, language) : tr('كل شيء جميل، في مكان واحد', 'A world of beautiful things');
-  const activeDescription = active && (language === 'en' && typeof active.metadata?.description_en === 'string' ? active.metadata.description_en : active.description);
+  const activeDescription = active && localText(active.description, active.metadata, 'description_en', language);
 
   return <div className="fnp-wrap fnp-screen-body">
     <FnpBreadcrumb crumbs={crumbs} baseUrl={baseUrl} />
@@ -81,7 +81,7 @@ export function FnpCatalog({departments, active, subcategories, nurseries, crumb
       <div className="fnp-nurseries-row" role="group" aria-label={tr('تصفية حسب المتجر', 'Filter by shop')}>
         {nurseries.map(n => <button type="button" key={n.id} className={`fnp-nursery-card${seller === n.id ? ' active' : ''}`} aria-pressed={seller === n.id} onClick={() => setParam('seller', seller === n.id ? null : n.id)}>
           <div className="fnp-nursery-avatar">{n.logo ? <img src={n.logo} alt="" width={48} height={48} loading="lazy" /> : <FnpIcon name="store" size={22} />}</div>
-          <div className="fnp-nursery-info"><strong>{n.name}</strong>{n.description && <small>{n.description}</small>}</div>
+          <div className="fnp-nursery-info"><strong>{sellerName(n, language)}</strong>{localText(n.description, n.metadata, 'description_en', language) && <small>{localText(n.description, n.metadata, 'description_en', language)}</small>}</div>
         </button>)}
       </div>
     </section>}

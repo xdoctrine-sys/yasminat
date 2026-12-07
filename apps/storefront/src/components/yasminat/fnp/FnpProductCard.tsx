@@ -11,7 +11,7 @@ import {useCartContext} from '@/components/providers';
 import {useYasminat} from '../Provider';
 import {FnpIcon} from './Icons';
 import {FnpStepper} from './FnpStepper';
-import {deliveryEstimate, formatMoney, localName, type FnpOffer} from './model';
+import {deliveryEstimate, formatMoney, localName, sellerName, type FnpOffer} from './model';
 import {fnpOfferFor} from './actions';
 
 export type FnpCardProduct = Pick<HttpTypes.StoreProduct, 'id' | 'title' | 'handle' | 'thumbnail'> & {
@@ -79,7 +79,7 @@ export function FnpProductCard({product, offer: givenOffer}: {product: FnpCardPr
 
     <div className="fnp-pcard-info">
       {offer?.seller?.handle
-        ? <LocalizedClientLink href={`/sellers/${offer.seller.handle}`} className="fnp-pcard-seller"><span>{offer.seller.name}</span><span aria-hidden style={{fontSize: 10, opacity: .7}}>{language === 'ar' ? '‹' : '›'}</span></LocalizedClientLink>
+        ? <LocalizedClientLink href={`/sellers/${offer.seller.handle}`} className="fnp-pcard-seller"><span>{sellerName(offer.seller, language)}</span><span aria-hidden style={{fontSize: 10, opacity: .7}}>{language === 'ar' ? '‹' : '›'}</span></LocalizedClientLink>
         : <span className="fnp-pcard-seller">{tr('ياسمينات', 'Yasminat')}</span>}
       <h3 className="fnp-pcard-title"><LocalizedClientLink href={href}>{name}</LocalizedClientLink></h3>
       <div className="fnp-pcard-bottom">

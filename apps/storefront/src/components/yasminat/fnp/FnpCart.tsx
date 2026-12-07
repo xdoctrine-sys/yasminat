@@ -13,9 +13,9 @@ import {FnpEmpty} from './FnpEmpty';
 import {FnpIntro} from './FnpIntro';
 import {FnpStepper} from './FnpStepper';
 import {FnpSummary} from './FnpSummary';
-import {formatMoney} from './model';
+import {formatMoney, sellerName} from './model';
 
-type Line = HttpTypes.StoreCartLineItem & {offer?: {seller?: {name?: string; handle?: string}}};
+type Line = HttpTypes.StoreCartLineItem & {offer?: {seller?: {name?: string; handle?: string; metadata?: Record<string, unknown> | null}}};
 
 export function FnpCart() {
   const {tr, language} = useYasminat();
@@ -34,15 +34,15 @@ export function FnpCart() {
       ? <FnpEmpty icon="bag" title={tr('سلتك فارغة حالياً', 'Your bag is currently empty')} copy={tr('استكشف النباتات والأحواض ومستلزمات البيت والحديقة من متاجر قطر.', 'Explore plants, planters and home & garden essentials from shops across Qatar.')} cta={{href: '/departments', label: tr('تصفح الأقسام والمنتجات', 'Explore categories')}} />
       : <div className="fnp-cart-layout" data-testid="cart">
           <div>
-            {groups.map(group => <section key={group.id} className="fnp-cart-group" aria-label={group.name || tr('ياسمينات', 'Yasminat')}>
-              {groups.length > 1 && <header className="fnp-cart-group-head"><FnpIcon name="store" size={16} /><strong>{group.name || tr('ياسمينات', 'Yasminat')}</strong><small>{tr('توصيل مستقل من هذا المتجر', 'Delivered separately by this store')}</small></header>}
+            {groups.map(group => <section key={group.id} className="fnp-cart-group" aria-label={sellerName((group.items[0] as Line).offer?.seller, language) || tr('ياسمينات', 'Yasminat')}>
+              {groups.length > 1 && <header className="fnp-cart-group-head"><FnpIcon name="store" size={16} /><strong>{sellerName((group.items[0] as Line).offer?.seller, language) || tr('ياسمينات', 'Yasminat')}</strong><small>{tr('توصيل مستقل من هذا المتجر', 'Delivered separately by this store')}</small></header>}
               {(group.items as Line[]).map(item => {
                 const options = Object.entries(item.variant_option_values || {}).filter(([k]) => k !== '__default__');
                 const href = `/products/${item.product_handle}`;
                 return <article className="fnp-cart-card" key={item.id} data-testid={`cart-item-${item.id}`}>
                   <LocalizedClientLink href={href} tabIndex={-1} aria-hidden="true"><img src={item.thumbnail || '/images/placeholder.svg'} alt="" width={84} height={84} /></LocalizedClientLink>
                   <div className="fnp-cart-info">
-                    {item.offer?.seller?.name && <span className="fnp-cart-seller">{item.offer.seller.name}</span>}
+                    {item.offer?.seller?.name && <span className="fnp-cart-seller">{sellerName(item.offer.seller, language)}</span>}
                     <LocalizedClientLink href={href} className="fnp-cart-title" data-testid="cart-item-title">{item.product_title}</LocalizedClientLink>
                     {options.length > 0 && <span className="fnp-cart-options">{options.map(([, v]) => String(v)).join(' · ')}</span>}
                     <div className="fnp-cart-price"><strong data-testid="cart-item-price">{money((item.unit_price ?? 0) * item.quantity)}</strong>{item.quantity > 1 && <span>({money(item.unit_price ?? 0)} {tr('للقطعة', 'each')})</span>}</div>

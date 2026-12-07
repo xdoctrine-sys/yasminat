@@ -14,7 +14,7 @@ import {useYasminat} from '../Provider';
 import {FnpIcon} from './Icons';
 import {FnpStepper} from './FnpStepper';
 import {FnpProductCard, type FnpCardProduct} from './FnpProductCard';
-import {deliveryEstimate, formatMoney, localDescription, localName, toFnpOffer, type FnpOffer} from './model';
+import {deliveryEstimate, formatMoney, localDescription, localName, toFnpOffer, type FnpOffer, sellerName} from './model';
 
 type Attribute = {id: string; value: string; attribute?: {name: string} | null};
 export type FnpPdpProduct = HttpTypes.StoreProduct & {attribute_values?: Attribute[]};
@@ -134,7 +134,7 @@ export function FnpProduct({product, offers, crumbs, related, relatedOffers, bas
       <div className="fnp-pdp-details" data-testid="product-details-container">
         <div className="fnp-pdp-meta-row">
           {winner?.seller?.handle && <LocalizedClientLink href={`/sellers/${winner.seller.handle}`} className="fnp-seller-active-banner fnp-pdp-seller">
-            <FnpIcon name="store" size={16} /><span>{winner.seller.name}</span><span aria-hidden>{language === 'ar' ? '‹' : '›'}</span>
+            <FnpIcon name="store" size={16} /><span>{sellerName(winner.seller, language)}</span><span aria-hidden>{language === 'ar' ? '‹' : '›'}</span>
           </LocalizedClientLink>}
           {eta && <span className="fnp-pcard-eta fnp-pdp-eta"><FnpIcon name="clock" size={13} /><span>{eta}</span></span>}
         </div>
