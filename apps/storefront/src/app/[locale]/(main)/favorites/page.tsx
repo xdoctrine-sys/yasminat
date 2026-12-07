@@ -1,3 +1,3 @@
-import {YasFavorites} from '@/components/yasminat/Favorites';
-export const metadata={title:'المفضلة | Favourites'};
-export default async function Page({params}:{params:Promise<{locale:string}>}){const {locale}=await params;return <YasFavorites locale={locale}/>;}
+import {FnpFavorites} from '@/components/yasminat/fnp/FnpFavorites';
+export const metadata = {title: 'المفضلة | Favourites'};
+export default function Page() {return <FnpFavorites />;}

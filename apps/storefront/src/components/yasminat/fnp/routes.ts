@@ -4,7 +4,7 @@
 const stripLocale = (pathname: string, locale: string) =>
   pathname.replace(new RegExp(`^/${locale}(?=/|$)`), '').replace(/\/$/, '') || '/';
 
-const PORTED = [/^\/$/, /^\/products\/[^/]+$/, /^\/departments$/, /^\/categories(\/[^/]+)?$/, /^\/collections\/[^/]+$/];
+const PORTED = [/^\/$/, /^\/products\/[^/]+$/, /^\/departments$/, /^\/categories(\/[^/]+)?$/, /^\/collections\/[^/]+$/, /^\/favorites$/];
 
 export function isFnpRoute(pathname: string, locale: string) {
   const path = stripLocale(pathname, locale);

@@ -3627,3 +3627,11 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
   .fnp-nurseries-row::-webkit-scrollbar { display: none; }
   .fnp-nursery-card { flex: 0 0 78%; }
 }
+/* Shared empty state + status note */
+.fnp-empty-card { align-items: center; text-align: center; padding: 40px 20px; }
+.fnp-empty-card h2 { margin: 6px 0 0; font-size: 19px; color: var(--fnp-green-900); }
+.fnp-empty-card p { margin: 0; font-size: 13.5px; color: var(--fnp-ink-500); max-width: 340px; }
+.fnp-empty-card .fnp-promo-dark-cta { margin-top: 8px; }
+.fnp-empty-icon { width: 62px; height: 62px; border-radius: 50%; background: #fdf2ef; color: #a04928; display: flex; align-items: center; justify-content: center; }
+.fnp-status-note { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: var(--fnp-green-tint); color: var(--fnp-green-900); font-size: 13px; font-weight: 700; }
+.fnp-promo-dark-cta:disabled { opacity: .5; cursor: not-allowed; }
