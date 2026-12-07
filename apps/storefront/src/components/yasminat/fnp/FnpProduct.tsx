@@ -12,6 +12,7 @@ import {FnpBreadcrumb} from './FnpBreadcrumb';
 import {getBuyboxWinner, getVariantOffers, isPurchasable, rankOffers, type StoreOffer} from '@/lib/helpers/buybox';
 import {useYasminat} from '../Provider';
 import {FnpIcon} from './Icons';
+import {FnpStepper} from './FnpStepper';
 import {FnpProductCard, type FnpCardProduct} from './FnpProductCard';
 import {deliveryEstimate, formatMoney, localDescription, localName, toFnpOffer, type FnpOffer} from './model';
 
@@ -192,11 +193,7 @@ export function FnpProduct({product, offers, crumbs, related, relatedOffers, bas
         </div>}
 
         <div className="fnp-pdp-buy-bar">
-          <div className="fnp-pdp-qty-stepper" role="group" aria-label={tr('الكمية', 'Quantity')}>
-            <button type="button" aria-label={tr('إنقاص', 'Decrease')} disabled={qty <= 1} onClick={() => setQty(q => q - 1)}><FnpIcon name="minus" size={13} weight="bold" /></button>
-            <output aria-live="polite">{qty}</output>
-            <button type="button" aria-label={tr('زيادة', 'Increase')} disabled={qty >= available} onClick={() => setQty(q => q + 1)}><FnpIcon name="plus" size={13} weight="bold" /></button>
-          </div>
+          <FnpStepper variant="pdp" value={qty} label={tr('الكمية', 'Quantity')} canDecrease={qty > 1} canIncrease={qty < available} onDecrease={() => setQty(q => q - 1)} onIncrease={() => setQty(q => q + 1)} />
           <button type="button" className="fnp-promo-dark-cta fnp-pdp-add" data-testid="product-add-to-cart-button" disabled={!purchasable || isAddingItem} onClick={() => add()}>
             {status === 'added' ? <><FnpIcon name="check" size={16} weight="bold" />{tr('تمت الإضافة', 'Added')}</>
               : isAddingItem ? tr('جارٍ الإضافة…', 'Adding…')

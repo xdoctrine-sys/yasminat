@@ -11,7 +11,6 @@ import { SellerHeading } from "./SellerHeading/SellerHeading"
 import { SellerFooter } from "./SellerFooter/SellerFooter"
 import { SellerTabs } from "./SellerTabs/SellerTabs"
 import { CartSummary } from "./CartSummary/CartSummary"
-import { CartItems } from "./CartItems/CartItems"
 import { HomeProductsCarousel } from "./HomeProductsCarousel/HomeProductsCarousel"
 import { CompareOffersModal } from "./CompareOffersModal/CompareOffersModal"
 import { Addresses } from "./Addressess/Addresses"
@@ -30,7 +29,6 @@ export {
   SellerFooter,
   SellerTabs,
   CartSummary,
-  CartItems,
   HomeProductsCarousel,
   CompareOffersModal,
   Addresses,

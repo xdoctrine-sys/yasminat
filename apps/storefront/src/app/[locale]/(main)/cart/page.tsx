@@ -1,20 +1,6 @@
-import {ApprovedIntro} from '@/components/yasminat/approved/Intro';
-import { Cart } from '@/components/sections';
-import { Metadata } from 'next';
-import { Suspense } from 'react';
+import type {Metadata} from 'next';
+import {FnpCart} from '@/components/yasminat/fnp/FnpCart';
 
-export const metadata: Metadata = {
-  title: 'Cart',
-  description: 'My cart page',
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = {title: 'السلة | Bag', robots: {index: false, follow: false}};
 
-export default function CartPage({}) {
-  return (
-    <main className='screen-content container'><ApprovedIntro type="cart"/><div className="split-layout">
-      <Suspense fallback={<>Loading...</>}>
-        <Cart />
-      </Suspense>
-    </div></main>
-  );
-}
+export default function CartPage() {return <FnpCart />;}

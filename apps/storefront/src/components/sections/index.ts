@@ -5,7 +5,6 @@ import { BannerSection } from "./BannerSection/BannerSection"
 import { ShopByStyleSection } from "./ShopByStyle/ShopByStyleSection"
 import { BlogSection } from "./BlogSection/BlogSection"
 import { SellerPageHeader } from "./SellerPageHeader/SellerPageHeader"
-import { Cart } from "./Cart/Cart"
 import { SellerOffersListing } from "./SellerOffersListing/SellerOffersListing"
 import { OrdersPagination } from "../organisms/OrdersPagination/OrdersPagination"
 
@@ -17,7 +16,6 @@ export {
   ShopByStyleSection,
   BlogSection,
   SellerPageHeader,
-  Cart,
   SellerOffersListing,
   OrdersPagination,
 }

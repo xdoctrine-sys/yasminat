@@ -10,6 +10,7 @@ import LocalizedClientLink from '@/components/molecules/LocalizedLink/LocalizedL
 import {useCartContext} from '@/components/providers';
 import {useYasminat} from '../Provider';
 import {FnpIcon} from './Icons';
+import {FnpStepper} from './FnpStepper';
 import {deliveryEstimate, formatMoney, localName, type FnpOffer} from './model';
 import {fnpOfferFor} from './actions';
 
@@ -72,11 +73,8 @@ export function FnpProductCard({product, offer: givenOffer}: {product: FnpCardPr
         ? <LocalizedClientLink href={href} className="fnp-pcard-plus" aria-label={`${tr('اختر المقاس واللون', 'Choose options')}: ${name}`}><FnpIcon name="plus" size={16} weight="bold" /></LocalizedClientLink>
         : qty === 0
           ? <button type="button" className="fnp-pcard-plus" disabled={!offer || busy || offer.stock < 1} aria-label={`${offer && offer.stock > 0 ? tr('أضف إلى السلة', 'Add to bag') : tr('غير متوفر', 'Unavailable')}: ${name}`} onClick={add}><FnpIcon name="plus" size={16} weight="bold" /></button>
-          : <div className="fnp-pcard-stepper" role="group" aria-label={`${tr('الكمية', 'Quantity')}: ${name}`}>
-              <button type="button" disabled={!line?.id} aria-label={tr('إنقاص', 'Decrease')} onClick={() => line?.id && (qty === 1 ? removeCartItem(line.id) : updateCartItem(line.id, qty - 1))}><FnpIcon name="minus" size={13} weight="bold" /></button>
-              <output aria-live="polite">{qty}</output>
-              <button type="button" disabled={!line?.id || qty >= (offer?.stock || 0)} aria-label={tr('زيادة', 'Increase')} onClick={() => line?.id && updateCartItem(line.id, qty + 1)}><FnpIcon name="plus" size={13} weight="bold" /></button>
-            </div>}
+          : <FnpStepper value={qty} label={`${tr('الكمية', 'Quantity')}: ${name}`} canDecrease={!!line?.id} canIncrease={!!line?.id && qty < (offer?.stock || 0)}
+              onDecrease={() => line?.id && (qty === 1 ? removeCartItem(line.id) : updateCartItem(line.id, qty - 1))} onIncrease={() => line?.id && updateCartItem(line.id, qty + 1)} />}
     </div>
 
     <div className="fnp-pcard-info">

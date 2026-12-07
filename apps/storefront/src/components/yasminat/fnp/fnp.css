@@ -3635,3 +3635,32 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
 .fnp-empty-icon { width: 62px; height: 62px; border-radius: 50%; background: #fdf2ef; color: #a04928; display: flex; align-items: center; justify-content: center; }
 .fnp-status-note { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: var(--fnp-green-tint); color: var(--fnp-green-900); font-size: 13px; font-weight: 700; }
 .fnp-promo-dark-cta:disabled { opacity: .5; cursor: not-allowed; }
+/* Bag screen (inline styles of the template as classes) */
+.fnp-cart-group + .fnp-cart-group { margin-top: 16px; }
+.fnp-cart-group-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--fnp-green-900); font-size: 13px; }
+.fnp-cart-group-head small { color: var(--fnp-ink-500); font-size: 11.5px; }
+.fnp-cart-info { min-width: 0; display: flex; flex-direction: column; }
+.fnp-cart-seller { font-size: 11px; font-weight: 700; color: var(--fnp-green-700); }
+.fnp-cart-title { display: block; font-size: 14.5px; font-weight: 700; color: var(--fnp-green-900); margin: 2px 0 4px; }
+.fnp-cart-options { font-size: 11.5px; color: var(--fnp-ink-500); margin-bottom: 4px; }
+.fnp-cart-price { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fnp-cart-price strong { font-size: 15px; color: var(--fnp-ink-900); }
+.fnp-cart-price span { font-size: 11.5px; color: var(--fnp-ink-500); }
+.fnp-cart-card-actions { display: flex; align-items: center; gap: 10px; }
+.fnp-stepper-line { position: static !important; box-shadow: none !important; border: 1px solid var(--fnp-border); }
+.fnp-cart-remove { width: 28px; height: 28px; }
+.fnp-summary-title { font-size: 16px; font-weight: 800; color: var(--fnp-green-900); }
+.fnp-promo-form { display: flex; gap: 6px; }
+.fnp-promo-form input { flex: 1; min-width: 0; height: 38px; padding: 0 11px; border-radius: 10px; border: 1px solid #d9d3c6; background: #fff; font: inherit; font-size: 12.5px; }
+.fnp-promo-form .fnp-btn-outline-green, .fnp-promo-applied .fnp-btn-outline-green { height: 38px; padding: 0 14px; font-size: 12px; }
+.fnp-promo-applied { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--fnp-green-900); }
+.fnp-promo-applied span { display: inline-flex; align-items: center; gap: 6px; }
+.fnp-summary-line.is-discount { color: #a04928; font-weight: 700; }
+.fnp-summary-cta { width: 100%; height: 46px; justify-content: center; font-size: 14.5px; }
+.fnp-summary-continue { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--fnp-green-800); text-decoration: underline; }
+@container fnpstore (max-width: 899px) { .fnp-cart-layout { grid-template-columns: 1fr; } }
+@container fnpstore (max-width: 649px) {
+  .fnp-cart-card { grid-template-columns: 72px minmax(0, 1fr); }
+  .fnp-cart-card img { width: 72px; height: 72px; }
+  .fnp-cart-card-actions { grid-column: 1 / -1; justify-content: space-between; }
+}
