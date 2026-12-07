@@ -14,6 +14,7 @@ import clsx from "clsx"
 import { Listbox, Transition } from "@headlessui/react"
 import { clx } from "@medusajs/ui"
 import { ChevronUpDown } from "@medusajs/icons"
+import {useYasminat} from '@/components/yasminat/Provider'
 
 const CountrySelect = forwardRef<
   HTMLSelectElement,
@@ -21,6 +22,7 @@ const CountrySelect = forwardRef<
     region?: HttpTypes.StoreRegion
   }
 >(({ placeholder = "Country", region, defaultValue, ...props }, ref) => {
+  const {tr} = useYasminat()
   const innerRef = useRef<HTMLSelectElement>(null)
 
   useImperativeHandle<HTMLSelectElement | null, HTMLSelectElement | null>(
@@ -50,7 +52,7 @@ const CountrySelect = forwardRef<
 
   return (
     <label className="label-md">
-      <p className="mb-2">Country</p>
+      <p className="mb-2">{tr('الدولة', 'Country')}</p>
       <Listbox onChange={handleSelect} value={typeof props.value === "string" ? props.value : ""}>
         <div className="relative">
           <Listbox.Button

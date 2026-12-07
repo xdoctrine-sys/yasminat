@@ -1,4 +1,3 @@
-import {ApprovedFrame} from '@/components/yasminat/approved/Frame';
 import type { Metadata } from 'next';
 import {yasLanguage} from '@/components/yasminat/server';
 import {YasminatProvider} from '@/components/yasminat/Provider';
@@ -109,7 +108,7 @@ export default async function RootLayout({
       </Head>
       <body className={`yasminat-site relative bg-primary text-secondary antialiased`}>
         <YasminatProvider initialLanguage={htmlLang}>
-          <Providers cart={cart}><ApprovedFrame>{children}</ApprovedFrame></Providers>
+          <Providers cart={cart}>{children}</Providers>
           <Toaster position="top-right" />
         </YasminatProvider>
       </body>

@@ -9,6 +9,7 @@ import React, { useEffect, useState } from "react"
 import { Button } from "@/components/atoms"
 import { orderErrorFormatter } from "@/lib/helpers/order-error-formatter"
 import { toast } from "@/lib/helpers/toast"
+import { useYasminat } from "@/components/yasminat/Provider"
 
 type PaymentButtonProps = {
   cart: HttpTypes.StoreCart
@@ -19,6 +20,7 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
   cart,
   "data-testid": dataTestId,
 }) => {
+  const {tr} = useYasminat()
   const notReady =
     !cart ||
     !cart.shipping_address ||
@@ -44,7 +46,7 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
     default:
       return (
         <Button disabled className="w-full">
-          Select a payment method
+          {tr('اختر طريقة الدفع', 'Select a payment method')}
         </Button>
       )
   }
@@ -59,6 +61,7 @@ const StripePaymentButton = ({
   notReady: boolean
   "data-testid"?: string
 }) => {
+  const {tr} = useYasminat()
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [disabled, setDisabled] = useState(true)
@@ -157,7 +160,7 @@ const StripePaymentButton = ({
         loading={submitting}
         className="w-full"
       >
-        Place order
+        {tr('تأكيد الطلب', 'Place order')}
       </Button>
       <ErrorMessage
         error={errorMessage}
@@ -168,6 +171,7 @@ const StripePaymentButton = ({
 }
 
 const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
+  const {tr} = useYasminat()
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
@@ -200,7 +204,7 @@ const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
         className="w-full"
         loading={submitting}
       >
-        Place order
+        {tr('تأكيد الطلب', 'Place order')}
       </Button>
       <ErrorMessage
         error={errorMessage}

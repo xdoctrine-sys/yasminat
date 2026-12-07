@@ -3664,3 +3664,23 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
   .fnp-cart-card img { width: 72px; height: 72px; }
   .fnp-cart-card-actions { grid-column: 1 / -1; justify-content: space-between; }
 }
+/* Checkout: the working Medusa forms, dressed in the template's card/field/button styles */
+.fnp-checkout-forms { display: flex; flex-direction: column; gap: 14px; }
+.fnp-checkout .fnp-form-card > div { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+.fnp-checkout .fnp-form-card h2 { font-size: 15.5px !important; font-weight: 800; color: var(--fnp-green-900); line-height: 1.4; margin: 0; }
+.fnp-checkout .fnp-form-card h2 svg { color: var(--fnp-green-700); }
+.fnp-checkout .fnp-form-card .mb-6 { margin-bottom: 14px; }
+.fnp-checkout .fnp-form-card label, .fnp-checkout .fnp-form-card .label-md, .fnp-checkout .fnp-form-card .txt-medium-plus { font-size: 12px !important; font-weight: 700; color: var(--fnp-ink-700); }
+.fnp-checkout .fnp-form-card input:not([type=checkbox]):not([type=radio]), .fnp-checkout .fnp-form-card select, .fnp-checkout .fnp-form-card textarea {
+  height: 42px; min-height: 0; border: 1px solid #d9d3c6; border-radius: 12px; background: #fff; font: inherit; font-size: 13px; padding: 0 12px; color: var(--fnp-ink-900); box-shadow: none; }
+.fnp-checkout .fnp-form-card input:focus, .fnp-checkout .fnp-form-card select:focus { outline: 2px solid var(--fnp-green-700); outline-offset: 0; border-color: transparent; }
+.fnp-checkout .fnp-form-card .grid { gap: 12px; }
+.fnp-checkout .fnp-form-card button[type=submit], .fnp-checkout .fnp-form-card form > div > button, .fnp-checkout [data-testid=submit-address-button], .fnp-checkout [data-testid*=submit], .fnp-checkout .fnp-summary-box button.w-full {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--fnp-green-800); color: #fff; font: inherit; font-size: 13.5px; font-weight: 800; text-transform: none; }
+.fnp-checkout .fnp-form-card button:disabled, .fnp-checkout .fnp-summary-box button:disabled { opacity: .5; }
+.fnp-checkout .fnp-form-card .txt-medium, .fnp-checkout .fnp-form-card .text-small-regular, .fnp-checkout .fnp-form-card p { font-size: 13px; color: var(--fnp-ink-700); }
+.fnp-checkout .fnp-form-card [role=radiogroup] > *, .fnp-checkout .fnp-form-card .rounded-md.border { border: 1px solid var(--fnp-border); border-radius: 12px; }
+.fnp-back-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--fnp-ink-500); font-size: 12px; }
+.fnp-back-icon { transform: scaleX(-1); }
+[dir="rtl"] .fnp-back-icon { transform: none; }
+.fnp-summary-secure { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; color: var(--fnp-ink-500); text-align: center; }

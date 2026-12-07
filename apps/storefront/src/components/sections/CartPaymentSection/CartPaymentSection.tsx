@@ -12,6 +12,7 @@ import ErrorMessage from '@/components/molecules/ErrorMessage/ErrorMessage';
 import { initiatePaymentSession } from '@/lib/data/cart';
 
 import { isStripe as isStripeFunc, paymentInfoMap } from '../../../lib/constants';
+import {useYasminat} from '@/components/yasminat/Provider'
 import PaymentContainer, {
   StripeCardContainer
 } from '../../organisms/PaymentContainer/PaymentContainer';
@@ -31,6 +32,7 @@ const CartPaymentSection = ({
   cart: any;
   availablePaymentMethods: StoreCardPaymentMethod[] | null;
 }) => {
+  const {tr} = useYasminat()
   const activeSession = cart.payment_collection?.payment_sessions?.find(
     (paymentSession: any) => paymentSession.status === 'pending'
   );
@@ -120,7 +122,7 @@ const CartPaymentSection = ({
           className="text-3xl-regular flex flex-row items-center items-baseline gap-x-2"
         >
           {!isOpen && paymentReady && <CheckCircleSolid />}
-          Payment
+          {tr('الدفع', 'Payment')}
         </Heading>
         {isEditEnabled && (
           <Text>
@@ -168,12 +170,12 @@ const CartPaymentSection = ({
 
           {paidByGiftcard && (
             <div className="flex w-1/3 flex-col">
-              <Text className="txt-medium-plus text-ui-fg-base mb-1">Payment method</Text>
+              <Text className="txt-medium-plus text-ui-fg-base mb-1">{tr('طريقة الدفع', 'Payment method')}</Text>
               <Text
                 className="txt-medium text-ui-fg-subtle"
                 data-testid="payment-method-summary"
               >
-                Gift card
+                {tr('بطاقة هدية', 'Gift card')}
               </Text>
             </div>
           )}
@@ -191,7 +193,7 @@ const CartPaymentSection = ({
           >
             {!activeSession && isStripeFunc(selectedPaymentMethod)
               ? ' Enter card details'
-              : 'Continue to review'}
+              : tr('المتابعة للمراجعة', 'Continue to review')}
           </Button>
         </div>
 
@@ -199,7 +201,7 @@ const CartPaymentSection = ({
           {cart && paymentReady && activeSession ? (
             <div className="flex w-full items-start gap-x-1">
               <div className="flex w-1/3 flex-col">
-                <Text className="txt-medium-plus text-ui-fg-base mb-1">Payment method</Text>
+                <Text className="txt-medium-plus text-ui-fg-base mb-1">{tr('طريقة الدفع', 'Payment method')}</Text>
                 <Text
                   className="txt-medium text-ui-fg-subtle"
                   data-testid="payment-method-summary"
@@ -208,7 +210,7 @@ const CartPaymentSection = ({
                 </Text>
               </div>
               <div className="flex w-1/3 flex-col">
-                <Text className="txt-medium-plus text-ui-fg-base mb-1">Payment details</Text>
+                <Text className="txt-medium-plus text-ui-fg-base mb-1">{tr('تفاصيل الدفع', 'Payment details')}</Text>
                 <div
                   className="txt-medium text-ui-fg-subtle flex items-center gap-2"
                   data-testid="payment-details-summary"
@@ -219,19 +221,19 @@ const CartPaymentSection = ({
                   <Text>
                     {isStripeFunc(selectedPaymentMethod) && cardBrand
                       ? cardBrand
-                      : 'Another step will appear'}
+                      : tr('ستظهر خطوة إضافية', 'Another step will appear')}
                   </Text>
                 </div>
               </div>
             </div>
           ) : paidByGiftcard ? (
             <div className="flex w-1/3 flex-col">
-              <Text className="txt-medium-plus text-ui-fg-base mb-1">Payment method</Text>
+              <Text className="txt-medium-plus text-ui-fg-base mb-1">{tr('طريقة الدفع', 'Payment method')}</Text>
               <Text
                 className="txt-medium text-ui-fg-subtle"
                 data-testid="payment-method-summary"
               >
-                Gift card
+                {tr('بطاقة هدية', 'Gift card')}
               </Text>
             </div>
           ) : null}

@@ -134,7 +134,7 @@ export const CartAddressSection = ({
         {isAddress && !searchParams.get("step") && (
           <LocalizedClientLink href="/checkout?step=delivery">
             <Button className="mt-6" variant="tonal">
-              Continue to Delivery
+              {tr('المتابعة للتوصيل', 'Continue to delivery')}
             </Button>
           </LocalizedClientLink>
         )}

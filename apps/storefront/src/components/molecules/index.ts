@@ -2,7 +2,6 @@ import { Accordion } from './Accordion/Accordion';
 import { AddressForm } from './AddressForm/AddressForm';
 import { CartDropdownItem } from './CartDropdownItem/CartDropdownItem';
 import { CategoryNavbar } from './CategoryNavbar/CategoryNavbar';
-import { DeleteCartItemButton } from './DeleteCartItemButton/DeleteCartItemButton';
 import { Dropdown } from './Dropdown/Dropdown';
 import { FilterCheckboxOption } from './FilterCheckboxOption/FilterCheckboxOption';
 import { GalleryCarouselItem } from './GalleryCarouselItem/GalleryCarouselItem';
@@ -54,7 +53,6 @@ export {
   SellerReviewList,
   ReportSellerForm,
   HeaderCategoryNavbar,
-  DeleteCartItemButton,
   Dropdown,
   CartDropdownItem,
   LoginForm,

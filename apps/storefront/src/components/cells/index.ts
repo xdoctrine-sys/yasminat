@@ -3,8 +3,6 @@ import { BrandFilter } from './BrandFilter/BrandFilter';
 import { CustomCarousel as Carousel } from './Carousel/Carousel';
 import { CartDropdown } from './CartDropdown/CartDropdown';
 import { CartItemsFooter } from './CartItemsFooter/CartItemsFooter';
-import { CartItemsHeader } from './CartItemsHeader/CartItemsHeader';
-import { CartItemsProducts } from './CartItemsProducts/CartItemsProducts';
 import { HeadingCategories } from './HeadingCategories/HeadingCategories';
 import { LabeledInput } from './LabeledInput/LabeledInput';
 import { MobileNavbar } from './MobileNavbar/MobileNavbar';
@@ -31,9 +29,7 @@ export {
   ProductDetailsMeasurements,
   ProductDetailsSellerReviews,
   ProductCarousel,
-  CartItemsHeader,
   CartItemsFooter,
-  CartItemsProducts,
   HeadingCategories,
   CartDropdown,
   LabeledInput,

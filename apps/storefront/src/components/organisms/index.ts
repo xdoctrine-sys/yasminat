@@ -10,11 +10,9 @@ import { GalleryCarousel } from "./GalleryCarousel/GalleryCarousel"
 import { SellerHeading } from "./SellerHeading/SellerHeading"
 import { SellerFooter } from "./SellerFooter/SellerFooter"
 import { SellerTabs } from "./SellerTabs/SellerTabs"
-import { CartSummary } from "./CartSummary/CartSummary"
 import { HomeProductsCarousel } from "./HomeProductsCarousel/HomeProductsCarousel"
 import { CompareOffersModal } from "./CompareOffersModal/CompareOffersModal"
 import { Addresses } from "./Addressess/Addresses"
-import { CartEmpty } from "./CartEmpty/CartEmpty"
 
 export {
   ProductCard,
@@ -28,10 +26,8 @@ export {
   SellerHeading,
   SellerFooter,
   SellerTabs,
-  CartSummary,
   HomeProductsCarousel,
   CompareOffersModal,
   Addresses,
-  CartEmpty,
   OfferCard,
 }
