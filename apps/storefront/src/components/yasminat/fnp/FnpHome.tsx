@@ -6,7 +6,7 @@ import type {PublicBanner} from '@/lib/data/hero-banners';
 import {useYasminat} from '../Provider';
 import {FnpIcon, type FnpIconName} from './Icons';
 import {FnpProductCard, type FnpCardProduct} from './FnpProductCard';
-import {orderCategories, type FnpCategory} from './FnpShell';
+import {orderCategories, type FnpCategory} from './chrome-shared';
 import {categoryImage, categoryKey, localName, type FnpOffer} from './model';
 
 export type FnpHomeProduct = FnpCardProduct & {categoryIds: string[]};

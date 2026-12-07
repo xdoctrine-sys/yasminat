@@ -3,7 +3,7 @@ import type {HttpTypes} from '@medusajs/types';
 import {listCategories} from '@/lib/data/categories';
 import {listOffers} from '@/lib/data/offers';
 import type {StoreOffer} from '@/lib/helpers/buybox';
-import type {FnpCategory} from './FnpShell';
+import type {FnpCategory} from './chrome-shared';
 import type {FnpHomeProduct} from './FnpHome';
 import {winnersByProduct} from './model';
 

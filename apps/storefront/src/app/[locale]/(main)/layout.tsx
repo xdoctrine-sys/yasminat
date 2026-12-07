@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 
-import { Footer, Header } from '@/components/organisms';
+import { SiteChrome } from '@/components/organisms'
 import { TalkJsProvider } from '@/components/providers';
 import { retrieveCustomer } from '@/lib/data/customer';
 import { checkRegion } from '@/lib/helpers/check-region';
@@ -25,9 +25,7 @@ export default async function RootLayout({
   if (!APP_ID || !user || !user.id || !user.email)
     return (
       <>
-        <Header />
-        {children}
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
 
       </>
     );
@@ -41,9 +39,7 @@ export default async function RootLayout({
       userName={userName}
       userEmail={user.email}
     >
-      <Header />
-      {children}
-      <Footer />
+      <SiteChrome>{children}</SiteChrome>
 
     </TalkJsProvider>
   );

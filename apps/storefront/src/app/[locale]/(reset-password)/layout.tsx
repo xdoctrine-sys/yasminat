@@ -1,4 +1,4 @@
-import { Footer, Header } from "@/components/organisms"
+import { SiteChrome } from "@/components/organisms"
 import { checkRegion } from "@/lib/helpers/check-region"
 import { redirect } from "next/navigation"
 
@@ -18,9 +18,7 @@ export default async function ResetPasswordLayout({
 
   return (
     <>
-      <Header />
-      {children}
-      <Footer />
+      <SiteChrome>{children}</SiteChrome>
     </>
   )
 }

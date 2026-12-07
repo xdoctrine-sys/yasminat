@@ -10,7 +10,6 @@ import { flattenCategoryTree } from "@/lib/helpers/category-tree"
 import { homeCrumb, categoryTrail, type CatalogCrumb } from "@/lib/helpers/catalog-breadcrumbs"
 import type { StoreOffer } from "@/lib/helpers/buybox"
 import { FNP_ENABLED } from "@/components/yasminat/fnp/routes"
-import { FnpShell } from "@/components/yasminat/fnp/FnpShell"
 import { FnpProduct } from "@/components/yasminat/fnp/FnpProduct"
 import { fnpCategories, fnpOffers, toCardProducts } from "@/components/yasminat/fnp/loaders"
 
@@ -57,9 +56,7 @@ export default async function ProductPage({
     const pool = await listProducts({countryCode: locale, queryParams: {limit: 24, fields: 'id,title,handle,thumbnail,metadata,*categories,variants.id', ...(category ? {category_id: [category.id]} : {})} as never}).then(({response}) => response.products)
     const related = toCardProducts(pool.filter(p => p.id !== product.id)).sort((a, b) => Number(!!allOffers[b.id]) - Number(!!allOffers[a.id])).slice(0, 4)
     return (
-      <FnpShell categories={categories} activeCategoryId={category && topIds.has(category.id) ? category.id : undefined}>
-        <FnpProduct product={product} offers={offers as StoreOffer[]} crumbs={crumbs} related={related} relatedOffers={allOffers} baseUrl={baseUrl} />
-      </FnpShell>
+      <FnpProduct product={product} offers={offers as StoreOffer[]} crumbs={crumbs} related={related} relatedOffers={allOffers} baseUrl={baseUrl} />
     )
   }
 

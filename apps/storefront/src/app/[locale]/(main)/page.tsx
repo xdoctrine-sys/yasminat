@@ -3,7 +3,6 @@ import {fetchHeroSlides} from '@/lib/data/hero-banners';
 import {listCategories} from '@/lib/data/categories';
 import {listProducts} from '@/lib/data/products';
 import {ApprovedHome as YasHome} from '@/components/yasminat/approved/Home';
-import {FnpShell} from '@/components/yasminat/fnp/FnpShell';
 import {FnpHome} from '@/components/yasminat/fnp/FnpHome';
 import {FNP_ENABLED} from '@/components/yasminat/fnp/routes';
 import {fnpCategories,fnpOffers,toCardProducts} from '@/components/yasminat/fnp/loaders';
@@ -115,7 +114,7 @@ export default async function Home({params}:{params:Promise<{locale:string}>}) {
    fnpOffers(locale),
    fetchHeroSlides(),
   ]);
-  return <FnpShell categories={categories}><FnpHome products={toCardProducts(response.products)} offers={offers} categories={categories} banners={slots}/></FnpShell>;
+  return <FnpHome products={toCardProducts(response.products)} offers={offers} categories={categories} banners={slots}/>;
  }
  const [{parentCategories},{response},slots]=await Promise.all([
   listCategories(),

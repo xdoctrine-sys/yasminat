@@ -3591,3 +3591,9 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
 .fnp-inert { cursor: default; }
 .fnp-soon { font-weight: 700; color: #dfc48d; }
 .fnp-store-icon svg, .fnp-social-circle svg { display: block; }
+/* Pages not yet ported: keep their approved-design content inside the shared chrome,
+   but let the document scroll instead of the old fixed-height phone frame. */
+.yas-approved.fnp-legacy { height: auto !important; min-height: 0 !important; width: min(100%, var(--site-frame-width, 1024px)); margin-inline: auto; }
+@container fnpstore (min-width: 1024px) { .yas-approved.fnp-legacy { width: min(100%, 1520px); } }
+.yas-approved.fnp-legacy .actual-site-frame { height: auto !important; min-height: 0 !important; }
+.yas-approved.fnp-legacy .actual-site-frame > .screen { height: auto !important; min-height: 0 !important; overflow: visible !important; padding-bottom: 24px !important; }

@@ -9,8 +9,7 @@ import { ProductsPagination } from "./ProductsPagination/ProductsPagination"
 import { ProductSidebar } from "./ProductSidebar/ProductSidebar"
 import { ProductSearchSidebar } from "./ProductSearchSidebar/ProductSearchSidebar"
 import { ProductListingActiveFilters } from "./ProductListingActiveFilters/ProductListingActiveFilters"
-import { Header } from "./Header/Header"
-import { Footer } from "./Footer/Footer"
+import { SiteChrome } from "./SiteChrome/SiteChrome"
 import { GalleryCarousel } from "./GalleryCarousel/GalleryCarousel"
 import { SellerHeading } from "./SellerHeading/SellerHeading"
 import { SellerFooter } from "./SellerFooter/SellerFooter"
@@ -35,8 +34,7 @@ export {
   ProductSidebar,
   ProductSearchSidebar,
   ProductListingActiveFilters,
-  Header,
-  Footer,
+  SiteChrome,
   GalleryCarousel,
   SellerHeading,
   SellerFooter,
