@@ -55,14 +55,15 @@ export function FnpCatalog({departments, active, subcategories, nurseries, crumb
   return <div className="fnp-wrap fnp-screen-body">
     <FnpBreadcrumb crumbs={crumbs} baseUrl={baseUrl} />
     <FnpIntro
-      eyebrow="A WORLD TO EXPLORE"
+      eyebrow={active ? undefined : 'A WORLD TO EXPLORE'}
       title={title}
       copy={activeDescription || tr('تصفّح النباتات والأحواض ومستلزمات البيت والحديقة من متاجر ومشاتل في قطر.', 'Explore plants, pots and home & garden essentials from shops and nurseries across Qatar.')}
-      action={(active || filtered) ? <LocalizedClientLink href="/departments" className="fnp-view-all-pill">{tr('عرض كل الأقسام', 'Show all categories')} <span aria-hidden>✕</span></LocalizedClientLink> : undefined}
+      action={(!active && filtered) ? <LocalizedClientLink href="/departments" className="fnp-view-all-pill">{tr('عرض كل الأقسام', 'Show all categories')} <span aria-hidden>✕</span></LocalizedClientLink> : undefined}
     />
 
-    {departments.length > 0 && <nav className="fnp-dept-grid" aria-label={tr('الأقسام', 'Categories')}>
-      {departments.map(d => <LocalizedClientLink key={d.id} href={`/categories/${d.handle}`} className={`fnp-dept-card${active?.id === d.id ? ' active' : ''}`} aria-current={active?.id === d.id ? 'page' : undefined}>
+    {/* Category pages: the categories are already in the top bar, so the overview grid is only on /departments. */}
+    {!active && departments.length > 0 && <nav className="fnp-dept-grid" aria-label={tr('الأقسام', 'Categories')}>
+      {departments.map(d => <LocalizedClientLink key={d.id} href={`/categories/${d.handle}`} className="fnp-dept-card">
         <div className="fnp-dept-thumb"><img src={d.image} alt="" width={96} height={96} loading="lazy" /></div>
         <div className="fnp-dept-meta"><strong>{localName(d, language)}</strong><span>{tr(`${d.count} منتج`, `${d.count} items`)}</span></div>
       </LocalizedClientLink>)}
