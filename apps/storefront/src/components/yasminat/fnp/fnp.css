@@ -3597,3 +3597,14 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
 @container fnpstore (min-width: 1024px) { .yas-approved.fnp-legacy { width: min(100%, 1520px); } }
 .yas-approved.fnp-legacy .actual-site-frame { height: auto !important; min-height: 0 !important; }
 .yas-approved.fnp-legacy .actual-site-frame > .screen { height: auto !important; min-height: 0 !important; overflow: visible !important; padding-bottom: 24px !important; }
+/* Template icon set */
+.fnp-ico { display: inline-flex; flex-shrink: 0; line-height: 0; }
+.fnp-ico > svg { width: 100%; height: 100%; display: block; }
+/* Notifications panel (bell, phones) */
+.fnp-notif-dialog { width: min(92vw, 360px); border: 1px solid var(--yas-mint-border); border-radius: 18px; padding: 16px; color: var(--fnp-ink-900); font-family: var(--font-yas); box-shadow: 0 22px 54px rgba(0,0,0,.18); }
+.fnp-notif-dialog::backdrop { background: rgba(20, 32, 26, .35); }
+.fnp-notif-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.fnp-notif-head h2 { margin: 0; font-size: 16px; font-weight: 800; color: var(--fnp-green-900); }
+.fnp-notif-empty { margin: 0 0 12px; font-size: 13px; color: var(--fnp-ink-500); }
+.fnp-notif-link { display: flex; align-items: center; gap: 8px; width: 100%; padding: 11px 12px; border-radius: 12px; background: var(--yas-mint-surface); color: var(--fnp-green-900); font-size: 13.5px; font-weight: 700; margin-top: 8px; cursor: pointer; border: 0; font-family: inherit; }
+.fnp-store .fnp-pcard-title { font-weight: 600; }

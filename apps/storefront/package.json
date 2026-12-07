@@ -17,7 +17,7 @@
     "@medusajs/ui": "4.2.5",
     "@mercurjs/client": "2.3.5",
     "@mercurjs/types": "2.3.5",
-    "@phosphor-icons/react": "^2.1.10",
+    "@solar-icons/react": "^2.8.0",
     "@stripe/react-stripe-js": "^3.7.0",
     "@stripe/stripe-js": "^7.1.0",
     "@talkjs/react": "^0.1.11",

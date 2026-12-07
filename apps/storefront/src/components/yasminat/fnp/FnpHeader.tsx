@@ -1,5 +1,6 @@
 'use client';
 // Header of the FNP template: announcement bar, logo, search, language, account/bag/favourites, category bar.
+import {useRef} from 'react';
 import {useParams, useRouter} from 'next/navigation';
 import LocalizedClientLink from '@/components/molecules/LocalizedLink/LocalizedLink';
 import {useCartContext} from '@/components/providers';
@@ -13,6 +14,7 @@ export function FnpHeader({categories}: {categories: FnpCategory[]}) {
   const {cart} = useCartContext();
   const router = useRouter(), params = useParams();
   const section = useSection();
+  const notifications = useRef<HTMLDialogElement>(null);
   const activeHandle = useActiveCategoryHandle();
   const cartCount = cart?.items?.reduce((n, item) => n + item.quantity, 0) || 0;
   const favCount = favorites.length;
@@ -54,8 +56,8 @@ export function FnpHeader({categories}: {categories: FnpCategory[]}) {
           <LocalizedClientLink href="/account" className={`fnp-icon-circle desktop-only-action${section === 'account' ? ' active-nav' : ''}`} aria-label={tr('حسابي', 'Account')}>
             <FnpIcon name="user" />
           </LocalizedClientLink>
-          <button type="button" className="fnp-icon-circle fnp-mobile-only-bell" onClick={toggleLanguage} aria-label={language === 'ar' ? 'English' : 'العربية'}>
-            <FnpIcon name="globe" />
+          <button type="button" className="fnp-icon-circle fnp-mobile-only-bell" aria-label={tr('الإشعارات', 'Notifications')} aria-haspopup="dialog" onClick={() => notifications.current?.showModal()}>
+            <FnpIcon name="bell" />
           </button>
         </nav>
       </div>
@@ -67,5 +69,15 @@ export function FnpHeader({categories}: {categories: FnpCategory[]}) {
         </div>
       </nav>}
     </header>
+
+    <dialog ref={notifications} className="fnp-notif-dialog" aria-labelledby="fnp-notif-title" onClick={event => {if (event.target === notifications.current) notifications.current.close();}}>
+      <div className="fnp-notif-head">
+        <h2 id="fnp-notif-title">{tr('الإشعارات', 'Notifications')}</h2>
+        <form method="dialog"><button className="fnp-icon-circle" aria-label={tr('إغلاق', 'Close')}><FnpIcon name="close" size={16} /></button></form>
+      </div>
+      <p className="fnp-notif-empty">{tr('ما عندك إشعارات جديدة حاليًا.', 'You have no new notifications.')}</p>
+      <LocalizedClientLink href="/user/orders" className="fnp-notif-link" onClick={() => notifications.current?.close()}><FnpIcon name="bag" size={16} />{tr('تابع طلباتي', 'Track my orders')}</LocalizedClientLink>
+      <button type="button" className="fnp-notif-link" onClick={() => {notifications.current?.close(); toggleLanguage();}} lang={language === 'ar' ? 'en' : 'ar'}><FnpIcon name="globe" size={16} />{language === 'ar' ? 'English' : 'العربية'}</button>
+    </dialog>
   </>;
 }
