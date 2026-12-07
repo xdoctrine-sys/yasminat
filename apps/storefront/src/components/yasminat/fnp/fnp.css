@@ -3726,3 +3726,11 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
   .fnp-store > .mascot-dock[data-edge="right"] { transform-origin: bottom right; }
 }
 @media (max-width: 340px) { .fnp-store > .mascot-dock { transform: scale(.72); } }
+/* Desktop: welcome card and promo carousel side by side instead of two full-width strips */
+@container fnpstore (min-width: 1024px) {
+  .fnp-signature-stack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); align-items: stretch; gap: 14px; }
+  .fnp-signature-stack > .fnp-trust-row { grid-column: 1 / -1; }
+  .fnp-signature-stack > .fnp-welcome-ai-card { display: flex; flex-direction: column; justify-content: center; }
+  .fnp-signature-stack > .fnp-desktop-only-promo { display: flex; }
+  .fnp-signature-stack > .fnp-desktop-only-promo > .fnp-promo-mint-card { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+}
