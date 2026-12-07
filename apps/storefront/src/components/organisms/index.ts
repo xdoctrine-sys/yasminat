@@ -3,10 +3,7 @@ import { OfferCard } from "./OfferCard/OfferCard"
 import { BrandCard } from "./BrandCard/BrandCard"
 import { CategoryCard } from "./CategoryCard/CategoryCard"
 import { BlogCard } from "./BlogCard/BlogCard"
-import { ProductListingHeader } from "./ProductListingHeader/ProductListingHeader"
-import { ProductsList } from "./ProductsList/ProductsList"
 import { ProductsPagination } from "./ProductsPagination/ProductsPagination"
-import { ProductSidebar } from "./ProductSidebar/ProductSidebar"
 import { ProductSearchSidebar } from "./ProductSearchSidebar/ProductSearchSidebar"
 import { ProductListingActiveFilters } from "./ProductListingActiveFilters/ProductListingActiveFilters"
 import { GalleryCarousel } from "./GalleryCarousel/GalleryCarousel"
@@ -25,10 +22,7 @@ export {
   BrandCard,
   CategoryCard,
   BlogCard,
-  ProductListingHeader,
-  ProductsList,
   ProductsPagination,
-  ProductSidebar,
   ProductSearchSidebar,
   ProductListingActiveFilters,
   GalleryCarousel,

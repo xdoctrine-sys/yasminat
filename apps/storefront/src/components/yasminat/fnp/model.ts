@@ -85,3 +85,11 @@ export function categoryImage(category: {handle: string; metadata?: Record<strin
   const thumb = category.metadata?.thumbnail;
   return typeof thumb === 'string' && thumb ? thumb : categoryArt[categoryKey(category)] || '/yasminat/mark.svg';
 }
+
+export type FnpCategory = {id: string; handle: string; name: string; metadata?: Record<string, unknown> | null};
+const CATEGORY_ORDER = ['plants', 'pots', 'vases', 'decor', 'lighting', 'artificial', 'nutrition', 'care'];
+export function orderCategories<T extends FnpCategory>(categories: T[]): T[] {
+  const rank = (c: T) => {const i = CATEGORY_ORDER.indexOf(categoryKey(c)); return i < 0 ? CATEGORY_ORDER.length : i;};
+  return [...categories].sort((a, b) => rank(a) - rank(b));
+}
+

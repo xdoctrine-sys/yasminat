@@ -4,10 +4,8 @@ import { HomeCategories } from "./HomeCategories/HomeCategories"
 import { BannerSection } from "./BannerSection/BannerSection"
 import { ShopByStyleSection } from "./ShopByStyle/ShopByStyleSection"
 import { BlogSection } from "./BlogSection/BlogSection"
-import { ProductListing } from "./ProductListing/ProductListing"
 import { SellerPageHeader } from "./SellerPageHeader/SellerPageHeader"
 import { Cart } from "./Cart/Cart"
-import { SearchProductsListing } from "./ProductListing/SearchProductsListing"
 import { SellerOffersListing } from "./SellerOffersListing/SellerOffersListing"
 import { OrdersPagination } from "../organisms/OrdersPagination/OrdersPagination"
 
@@ -18,10 +16,8 @@ export {
   BannerSection,
   ShopByStyleSection,
   BlogSection,
-  ProductListing,
   SellerPageHeader,
   Cart,
-  SearchProductsListing,
   SellerOffersListing,
   OrdersPagination,
 }

@@ -2,14 +2,8 @@
 // Pieces shared by the FNP header, footer and tab bar.
 import {useParams, usePathname} from 'next/navigation';
 import {useYasminat} from '../Provider';
-import {categoryKey} from './model';
 
-export type FnpCategory = {id: string; handle: string; name: string; metadata?: Record<string, unknown> | null};
-const ORDER = ['plants', 'pots', 'vases', 'decor', 'lighting', 'artificial', 'nutrition', 'care'];
-export function orderCategories<T extends FnpCategory>(categories: T[]): T[] {
-  const rank = (c: T) => {const i = ORDER.indexOf(categoryKey(c)); return i < 0 ? ORDER.length : i;};
-  return [...categories].sort((a, b) => rank(a) - rank(b));
-}
+export {orderCategories, type FnpCategory} from './model';
 
 export const WHATSAPP = process.env.NEXT_PUBLIC_YASMINAT_WHATSAPP?.replace(/\D/g, '') || '';
 

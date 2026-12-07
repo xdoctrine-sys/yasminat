@@ -1,22 +1,11 @@
-import {CatalogBreadcrumb} from '@/components/yasminat/approved/CatalogBreadcrumb';
-import {homeCrumb,categoryTrail} from '@/lib/helpers/catalog-breadcrumbs';
-import {yasLanguage} from '@/components/yasminat/server';
-import {categoryName} from '@/lib/helpers/category-tree';
-import {CategoryBranch} from '@/components/yasminat/approved/CategoryBranch';
-import {flattenCategoryTree} from '@/lib/helpers/category-tree';
-import {ApprovedIntro} from '@/components/yasminat/approved/Intro';
-import { ProductListingSkeleton } from "@/components/organisms/ProductListingSkeleton/ProductListingSkeleton"
+import {FnpCatalog} from '@/components/yasminat/fnp/FnpCatalog'
+import {fnpCatalogProps} from '@/components/yasminat/fnp/loaders'
 import { getCategoryByHandle, collectCategorySubtreeIds, listCategories } from "@/lib/data/categories"
-import { Suspense } from "react"
 
 import type { Metadata } from "next"
-import { SearchProductsListing, ProductListing } from "@/components/sections"
 import { notFound } from "next/navigation"
-import isBot from "@/lib/helpers/isBot"
 import { headers } from "next/headers"
-import Script from "next/script"
 import { listRegions } from "@/lib/data/regions"
-import { listProducts } from "@/lib/data/products"
 import {
   buildHreflangAlternates,
   getStorefrontLocales,
@@ -77,77 +66,9 @@ export async function generateMetadata({
   }
 }
 
-async function Category({
-  params,
-}: {
-  params: Promise<{
-    category: string
-    locale: string
-  }>
-}) {
-  const { category: categoryHandle, locale } = await params
-
-  const category = await getCategoryByHandle(categoryHandle)
-
-  if (!category) {
-    return notFound()
-  }
-
-  // Include the whole category subtree so a parent department page lists every
-  // product in its sub-categories, not just products attached to the parent.
-  const {parentCategories}=await listCategories();
-  const parent=flattenCategoryTree(parentCategories).find(c=>c.id===category.parent_category_id);
-  const categoryIds = collectCategorySubtreeIds(category)
-  const ua = (await headers()).get("user-agent") || ""
-  const bot = isBot(ua)
-
-  const headersList = await headers()
-  const host = headersList.get("host")
-  const protocol = headersList.get("x-forwarded-proto") || "https"
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`
-  const {
-    response: { products: jsonLdProducts },
-  } = await listProducts({
-    countryCode: locale,
-    queryParams: { limit: 8, order: "created_at", fields: "id,title,handle" },
-    category_id: categoryIds,
-  })
-
-  const itemList = jsonLdProducts.slice(0, 8).map((p, idx) => ({
-    "@type": "ListItem",
-    position: idx + 1,
-    url: `${baseUrl}/${locale}/products/${p.handle}`,
-    name: p.title,
-  }))
-
-  return (
-    <main className="screen-content container">
-      <Script
-        id="ld-itemlist-category"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            itemListElement: itemList,
-          }),
-        }}
-      />
-      <CatalogBreadcrumb items={[homeCrumb,...categoryTrail(category,flattenCategoryTree(parentCategories))]} baseUrl={baseUrl} locale={locale}/>
-      <ApprovedIntro type="listing" name={categoryName(category,await yasLanguage())} hideBreadcrumb/>
-      <CategoryBranch category={category} parent={parent}/>
-
-
-
-      <Suspense fallback={<div data-testid="category-page-loading"><ProductListingSkeleton /></div>}>
-        {bot ? (
-          <ProductListing category_id={categoryIds} showSidebar locale={locale} />
-        ) : (
-          <SearchProductsListing category_id={categoryIds} locale={locale} />
-        )}
-      </Suspense>
-    </main>
-  )
+export default async function Category({params, searchParams}: {params: Promise<{category: string; locale: string}>; searchParams: Promise<Record<string, string | string[] | undefined>>}) {
+  const {category, locale} = await params
+  const props = await fnpCatalogProps({locale, searchParams: await searchParams, categoryHandle: category})
+  if (!props) notFound()
+  return <FnpCatalog {...props} />
 }
-
-export default Category

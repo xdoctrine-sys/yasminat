@@ -1,17 +1,14 @@
-import NotFound from "@/app/not-found"
-import { Breadcrumbs } from "@/components/atoms"
-import { ProductListingSkeleton } from "@/components/organisms/ProductListingSkeleton/ProductListingSkeleton"
-import { SearchProductsListing, ProductListing } from "@/components/sections"
+import {FnpCatalog} from '@/components/yasminat/fnp/FnpCatalog'
+import {fnpCatalogProps} from '@/components/yasminat/fnp/loaders'
+import { notFound } from "next/navigation"
 import { getCollectionByHandle } from "@/lib/data/collections"
 import { listRegions } from "@/lib/data/regions"
 import {
   buildHreflangAlternates,
   getStorefrontLocales,
 } from "@/lib/helpers/hreflang"
-import isBot from "@/lib/helpers/isBot"
 import type { Metadata } from "next"
 import { headers } from "next/headers"
-import { Suspense } from "react"
 
 export async function generateMetadata({
   params,
@@ -67,42 +64,10 @@ export async function generateMetadata({
   }
 }
 
-const SingleCollectionsPage = async ({
-  params,
-}: {
-  params: Promise<{ handle: string; locale: string }>
-}) => {
-  const { handle, locale } = await params
-
-  const bot = isBot(navigator.userAgent)
+export default async function SingleCollectionsPage({params, searchParams}: {params: Promise<{handle: string; locale: string}>; searchParams: Promise<Record<string, string | string[] | undefined>>}) {
+  const {handle, locale} = await params
   const collection = await getCollectionByHandle(handle)
-
-  if (!collection) return <NotFound />
-
-  const breadcrumbsItems = [
-    {
-      path: collection.handle,
-      label: collection.title,
-    },
-  ]
-
-  return (
-    <main className="screen-content container">
-      <div className="hidden md:block mb-2">
-        <Breadcrumbs items={breadcrumbsItems} />
-      </div>
-
-      <h1 className="heading-xl uppercase">{collection.title}</h1>
-
-      <Suspense fallback={<div data-testid="collection-page-loading"><ProductListingSkeleton /></div>}>
-        {bot ? (
-          <ProductListing collection_id={collection.id} showSidebar />
-        ) : (
-          <SearchProductsListing collection_id={collection.id} locale={locale} />
-        )}
-      </Suspense>
-    </main>
-  )
+  if (!collection) notFound()
+  const props = await fnpCatalogProps({locale, searchParams: await searchParams, collection: {id: collection.id, title: collection.title, handle}})
+  return props ? <FnpCatalog {...props} /> : null
 }
-
-export default SingleCollectionsPage

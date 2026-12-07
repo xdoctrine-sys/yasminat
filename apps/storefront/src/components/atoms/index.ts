@@ -2,7 +2,6 @@ import { Button } from "./Button/Button"
 import { IconButton } from "./IconButton/IconButton"
 import { Avatar } from "./Avatar/Avatar"
 import { Badge } from "./Badge/Badge"
-import { Breadcrumbs } from "./Breadcrumbs/Breadcrumbs"
 import { Checkbox } from "./Checkbox/Checkbox"
 import { Chip } from "./Chip/Chip"
 import { Divider } from "./Divider/Divider"
@@ -23,7 +22,6 @@ export {
   IconButton,
   Avatar,
   Badge,
-  Breadcrumbs,
   Checkbox,
   Chip,
   Divider,

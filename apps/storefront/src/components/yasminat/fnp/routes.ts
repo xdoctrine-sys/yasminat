@@ -4,9 +4,11 @@
 const stripLocale = (pathname: string, locale: string) =>
   pathname.replace(new RegExp(`^/${locale}(?=/|$)`), '').replace(/\/$/, '') || '/';
 
+const PORTED = [/^\/$/, /^\/products\/[^/]+$/, /^\/departments$/, /^\/categories(\/[^/]+)?$/, /^\/collections\/[^/]+$/];
+
 export function isFnpRoute(pathname: string, locale: string) {
   const path = stripLocale(pathname, locale);
-  return path === '/' || /^\/products\/[^/]+$/.test(path);
+  return PORTED.some(re => re.test(path));
 }
 
 /** Pages rendered inside the shared FNP chrome (all but checkout, which keeps its minimal header). */

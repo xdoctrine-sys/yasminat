@@ -7,7 +7,8 @@ import type {HttpTypes} from '@medusajs/types';
 import LocalizedClientLink from '@/components/molecules/LocalizedLink/LocalizedLink';
 import {useCartContext} from '@/components/providers';
 import {CompareOffersModal} from '@/components/organisms/CompareOffersModal/CompareOffersModal';
-import {breadcrumbJson, crumbName, type CatalogCrumb} from '@/lib/helpers/catalog-breadcrumbs';
+import type {CatalogCrumb} from '@/lib/helpers/catalog-breadcrumbs';
+import {FnpBreadcrumb} from './FnpBreadcrumb';
 import {getBuyboxWinner, getVariantOffers, isPurchasable, rankOffers, type StoreOffer} from '@/lib/helpers/buybox';
 import {useYasminat} from '../Provider';
 import {FnpIcon} from './Icons';
@@ -97,13 +98,7 @@ export function FnpProduct({product, offers, crumbs, related, relatedOffers, bas
   const attributes = (product.attribute_values || []).filter(a => a.value && a.attribute?.name);
 
   return <div className="fnp-wrap fnp-screen-body">
-    {crumbs.length >= 2 && <script type="application/ld+json" dangerouslySetInnerHTML={{__html: breadcrumbJson(crumbs, baseUrl, locale, language)}} />}
-    <nav className="fnp-breadcrumb" aria-label={tr('مسار التصفح', 'Breadcrumb')}>
-      {crumbs.map((c, i) => <span key={c.path} className="fnp-crumb">
-        {i > 0 && <span aria-hidden="true">/</span>}
-        {i === crumbs.length - 1 ? <span className="current" aria-current="page">{language === 'en' ? name : crumbName(c, language)}</span> : <LocalizedClientLink href={c.path}>{crumbName(c, language)}</LocalizedClientLink>}
-      </span>)}
-    </nav>
+    <FnpBreadcrumb crumbs={language === 'en' ? [...crumbs.slice(0, -1), {...crumbs[crumbs.length - 1], nameEn: name}] : crumbs} baseUrl={baseUrl} />
 
     <div className="fnp-pdp-layout" data-testid="product-details-page">
       <div className="fnp-pdp-media-col">

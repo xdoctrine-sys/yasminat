@@ -1,17 +1,9 @@
-import {CatalogBreadcrumb} from '@/components/yasminat/approved/CatalogBreadcrumb';
-import {homeCrumb,productsCrumb} from '@/lib/helpers/catalog-breadcrumbs';
-import {listCategories,collectCategorySubtreeIds} from '@/lib/data/categories';
-import {ApprovedIntro} from '@/components/yasminat/approved/Intro';
-import { ProductListingSkeleton } from "@/components/organisms/ProductListingSkeleton/ProductListingSkeleton"
-import { Suspense } from "react"
+import {FnpCatalog} from '@/components/yasminat/fnp/FnpCatalog'
+import {fnpCatalogProps} from '@/components/yasminat/fnp/loaders'
 
-import { SearchProductsListing, ProductListing } from "@/components/sections"
-import isBot from "@/lib/helpers/isBot"
 import { headers } from "next/headers"
 import type { Metadata } from "next"
-import Script from "next/script"
 import { listRegions } from "@/lib/data/regions"
-import { listProducts } from "@/lib/data/products"
 import {
   buildHreflangAlternates,
   getStorefrontLocales,
@@ -67,63 +59,8 @@ export async function generateMetadata({
   }
 }
 
-async function AllCategories({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
-  const { locale } = await params
-  const {parentCategories}=await listCategories();
-  const previewIds=parentCategories.some(c=>c.metadata?.yasminat_preview_batch)?parentCategories.flatMap(collectCategorySubtreeIds):undefined;
-
-  const ua = (await headers()).get("user-agent") || ""
-  const bot = isBot(ua)
-
-  const headersList = await headers()
-  const host = headersList.get("host")
-  const protocol = headersList.get("x-forwarded-proto") || "https"
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`
-  const {
-    response: { products: jsonLdProducts },
-  } = await listProducts({
-    countryCode: locale,
-    queryParams: { limit: 8, order: "created_at", fields: "id,title,handle" },
-  })
-
-  const itemList = jsonLdProducts.slice(0, 8).map((p, idx) => ({
-    "@type": "ListItem",
-    position: idx + 1,
-    url: `${baseUrl}/${locale}/products/${p.handle}`,
-    name: p.title,
-  }))
-
-  return (
-    <main className="screen-content container">
-      <Script
-        id="ld-itemlist-categories"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            itemListElement: itemList,
-          }),
-        }}
-      />
-      <CatalogBreadcrumb items={[homeCrumb,productsCrumb]} baseUrl={baseUrl} locale={locale}/>
-      <ApprovedIntro type="listing" hideBreadcrumb/>
-
-
-
-      <Suspense fallback={<div data-testid="all-categories-page-loading"><ProductListingSkeleton /></div>}>
-        {bot ? (
-          <ProductListing showSidebar locale={locale} category_id={previewIds}/>
-        ) : (
-          <SearchProductsListing locale={locale} category_id={previewIds}/>
-        )}
-      </Suspense>
-    </main>
-  )
+export default async function AllCategories({params, searchParams}: {params: Promise<{locale: string}>; searchParams: Promise<Record<string, string | string[] | undefined>>}) {
+  const {locale} = await params
+  const props = await fnpCatalogProps({locale, searchParams: await searchParams})
+  return props ? <FnpCatalog {...props} /> : null
 }
-
-export default AllCategories

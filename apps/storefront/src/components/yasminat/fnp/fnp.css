@@ -3608,3 +3608,22 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
 .fnp-notif-empty { margin: 0 0 12px; font-size: 13px; color: var(--fnp-ink-500); }
 .fnp-notif-link { display: flex; align-items: center; gap: 8px; width: 100%; padding: 11px 12px; border-radius: 12px; background: var(--yas-mint-surface); color: var(--fnp-green-900); font-size: 13.5px; font-weight: 700; margin-top: 8px; cursor: pointer; border: 0; font-family: inherit; }
 .fnp-store .fnp-pcard-title { font-weight: 600; }
+/* Catalogue screen */
+.fnp-heading-tight { margin-bottom: 12px; }
+.fnp-heading-tight h2 { font-size: 18px; }
+.fnp-catalog-head { margin-bottom: 14px; align-items: center; }
+.fnp-catalog-head h2 { font-size: 19px; }
+.fnp-catalog-tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.fnp-sort-select { height: 34px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--fnp-border); background: #fff; font-family: inherit; font-size: 12px; font-weight: 700; color: var(--fnp-green-900); }
+.fnp-product-grid.is-loading { opacity: .55; transition: opacity .2s; }
+.fnp-nursery-info small { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.fnp-nursery-avatar { display: inline-flex; align-items: center; justify-content: center; color: var(--fnp-green-800); }
+.fnp-filter-dialog { width: min(94vw, 440px); max-height: 86vh; overflow: auto; }
+.fnp-filter-search input { width: 100%; height: 40px; border: 1px solid var(--fnp-border); border-radius: 999px; padding: 0 14px; font: inherit; font-size: 13px; margin-bottom: 12px; }
+.fnp-filter-apply { width: 100%; justify-content: center; margin-top: 14px; height: 44px; }
+.fnp-subcat-pill[aria-current] { cursor: default; }
+@container fnpstore (max-width: 649px) {
+  .fnp-nurseries-row { display: flex; overflow-x: auto; scrollbar-width: none; gap: 10px; padding-bottom: 4px; }
+  .fnp-nurseries-row::-webkit-scrollbar { display: none; }
+  .fnp-nursery-card { flex: 0 0 78%; }
+}
