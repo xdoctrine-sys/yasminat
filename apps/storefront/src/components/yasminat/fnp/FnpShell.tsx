@@ -9,6 +9,7 @@ import {yasminatScreen} from '../navigation';
 import {FnpHeader} from './FnpHeader';
 import {FnpFooter} from './FnpFooter';
 import {FnpTabBar} from './FnpTabBar';
+import {MascotDock} from '../approved/MascotDock';
 import {isFnpRoute} from './routes';
 import type {FnpCategory} from './chrome-shared';
 import './fnp.css';
@@ -26,5 +27,6 @@ export function FnpShell({categories, children}: {categories: FnpCategory[]; chi
     </div>
     <FnpFooter />
     <FnpTabBar />
+    <MascotDock />
   </div>;
 }

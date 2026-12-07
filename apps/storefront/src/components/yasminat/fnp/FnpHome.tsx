@@ -4,6 +4,7 @@ import {useEffect, useRef, useState} from 'react';
 import LocalizedClientLink from '@/components/molecules/LocalizedLink/LocalizedLink';
 import type {PublicBanner} from '@/lib/data/hero-banners';
 import {useYasminat} from '../Provider';
+import narration from '../approved/mascotNarration.json';
 import {FnpIcon, type FnpIconName} from './Icons';
 import {FnpProductCard, type FnpCardProduct} from './FnpProductCard';
 import {orderCategories, type FnpCategory} from './chrome-shared';
@@ -21,72 +22,58 @@ const TEMPLATE_SLIDES: (Omit<Slide, 'href'> & {category: string})[] = [
   {category: 'care', title: ['عناية ترافق كل نبتة', 'Care for every plant'], copy: ['مغذيات وأسمدة وأدوات ري وعناية بالنبات.', 'Plant nutrients, fertilizer, watering and care tools.'], cta: ['تسوق العناية', 'Shop plant care'], image: '/yasminat/studio/care-kit.jpg'},
 ];
 
-const TRANSCRIPT: [string, string] = [
-  'يا هلا وحيّاك في ياسمينات! هنا تلقى نباتات وأحواض ومستلزمات البيت والحديقة من متاجر ومشاتل في قطر، في مكان واحد.',
-  'Welcome to Yasminat! Plants, planters and home & garden essentials from shops and nurseries across Qatar, all in one place.',
-];
-
-function Mascot() {
-  return <svg width="58" height="58" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <path d="M32 21V13" stroke="#1E3F2F" strokeWidth="2.2" strokeLinecap="round" />
-    <path d="M32 15C32 9.5 37.5 6 43 7.2C43.2 12.8 38.5 16.5 32 15Z" fill="#467A5B" stroke="#1E3F2F" strokeWidth="2" strokeLinejoin="round" />
-    <path d="M32 17C27.5 13 23.5 13.2 21 16C23.5 19.8 27.8 20.2 32 17Z" fill="#6CA180" stroke="#1E3F2F" strokeWidth="2" strokeLinejoin="round" />
-    <path d="M24 22C24 19.8 27.6 18 32 18C36.4 18 40 19.8 40 22" fill="#2D5942" stroke="#1E3F2F" strokeWidth="2" />
-    <rect x="7" y="30" width="6" height="14" rx="3" fill="#9BB9A1" stroke="#1E3F2F" strokeWidth="2" />
-    <rect x="51" y="30" width="6" height="14" rx="3" fill="#9BB9A1" stroke="#1E3F2F" strokeWidth="2" />
-    <rect x="12" y="22" width="40" height="30" rx="14" fill="#F7FAF6" stroke="#1E3F2F" strokeWidth="2.2" />
-    <rect x="16.5" y="26.5" width="31" height="21" rx="10" fill="#B9D2BE" />
-    <rect x="18" y="28" width="28" height="18" rx="8.5" fill="#1D4030" />
-    <path d="M23.5 38.5C24.8 35.2 28.2 35.2 29.5 38.5" stroke="#EFF7F1" strokeWidth="2.5" strokeLinecap="round" />
-    <path d="M34.5 38.5C35.8 35.2 39.2 35.2 40.5 38.5" stroke="#EFF7F1" strokeWidth="2.5" strokeLinecap="round" />
-  </svg>;
-}
+// Production introduction media (ElevenLabs Arabic / neural English narration, concept videos).
+const NARRATION = {ar: '/assets/mascot/audio/yasminat-intro-ar-elevenlabs-v4.mp3', en: '/assets/mascot/audio/yasminat-intro-en-neural-v3.mp3'};
+const videoFor = (language: 'ar' | 'en', phone: boolean) => `/assets/presentation/decor-presentation-${language}-${phone ? 'phone' : 'desktop'}-v2.mp4`;
 
 function WelcomeCard() {
   const {tr, language} = useYasminat();
-  const [transcript, setTranscript] = useState(false), [video, setVideo] = useState(false), [speaking, setSpeaking] = useState(false);
-  const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window;
-  useEffect(() => () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }, []);
-  const toggleAudio = () => {
-    if (!canSpeak) { setTranscript(true); return; }
-    if (speaking) { window.speechSynthesis.cancel(); setSpeaking(false); return; }
+  const [transcript, setTranscript] = useState(false), [video, setVideo] = useState(false);
+  const [audioState, setAudioState] = useState<'idle' | 'playing' | 'paused' | 'error'>('idle');
+  const audio = useRef<HTMLAudioElement>(null), player = useRef<HTMLDialogElement>(null);
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {setPhone(matchMedia('(max-width: 649px)').matches);}, []);
+  useEffect(() => {setAudioState('idle');}, [language]);
+  const toggleAudio = async () => {
+    const el = audio.current; if (!el) return;
+    if (audioState === 'playing') {el.pause(); setAudioState('paused'); return;}
     setTranscript(true);
-    const utter = new SpeechSynthesisUtterance(tr(...TRANSCRIPT));
-    utter.lang = language === 'ar' ? 'ar-QA' : 'en-US';
-    utter.rate = .98;
-    utter.onend = utter.onerror = () => setSpeaking(false);
-    window.speechSynthesis.cancel(); window.speechSynthesis.speak(utter); setSpeaking(true);
+    try {await el.play(); setAudioState('playing');} catch {setAudioState('error');}
   };
+  const openVideo = () => {audio.current?.pause(); if (audioState === 'playing') setAudioState('paused'); setVideo(true); player.current?.showModal();};
   return <div className="fnp-welcome-ai-card">
     <div className="fnp-welcome-row">
       <div className="fnp-welcome-main">
-        <div className="fnp-mascot-wrap"><Mascot /></div>
+        <div className="fnp-mascot-wrap"><img src="/assets/mascot/yasminat-logo-64.png" alt="" width={58} height={58} /></div>
         <div className="fnp-welcome-copy">
           <h2>{tr('حيّاك في ياسمينات', 'Welcome to Yasminat')}</h2>
-          <p className="fnp-welcome-sub">{tr('تعرف على ياسمينات في دقيقة', 'Meet Yasminat in a minute')}</p>
+          <p className="fnp-welcome-sub">{tr('تعرف على مساعد ياسمينات · معاينة', 'Meet the Yasminat assistant · Preview')}</p>
           <div className="fnp-welcome-links">
             <button type="button" className="fnp-transcript-toggle" aria-expanded={transcript} aria-controls="fnp-transcript" onClick={() => setTranscript(v => !v)}>
               <FnpIcon name="caretDown" size={11} weight="bold" className={transcript ? undefined : 'fnp-caret-closed'} /><span>{tr('نص المقدمة الصوتية', 'Audio intro transcript')}</span>
             </button>
-            <button type="button" className="fnp-video-trigger" aria-expanded={video} aria-controls="fnp-video" onClick={() => setVideo(v => !v)}>
-              <FnpIcon name="play" size={13} weight="fill" /><span>{tr('شوف الفكرة بالفيديو', 'Watch the video')}</span>
+            <button type="button" className="fnp-video-trigger" aria-haspopup="dialog" onClick={openVideo}>
+              <FnpIcon name="play" size={13} weight="fill" /><span>{tr('شوف الفكرة بالفيديو', 'Watch the concept video')}</span>
             </button>
           </div>
         </div>
       </div>
-      <button type="button" className={`fnp-audio-play-btn${speaking ? ' playing' : ''}`} aria-pressed={speaking} aria-label={speaking ? tr('إيقاف المقدمة الصوتية', 'Stop audio introduction') : tr('تشغيل المقدمة الصوتية', 'Play audio introduction')} onClick={toggleAudio}>
-        <FnpIcon name={speaking ? 'pause' : 'play'} size={16} />
+      <button type="button" className={`fnp-audio-play-btn${audioState === 'playing' ? ' playing' : ''}`} aria-pressed={audioState === 'playing'}
+        aria-label={audioState === 'playing' ? tr('إيقاف الصوت مؤقتًا', 'Pause audio introduction') : audioState === 'paused' ? tr('إكمال التعريف الصوتي', 'Resume audio introduction') : tr('تشغيل التعريف الصوتي', 'Play audio introduction')} onClick={toggleAudio}>
+        <FnpIcon name={audioState === 'playing' ? 'pause' : 'play'} size={16} />
       </button>
     </div>
-    {transcript && <div className="fnp-transcript-box" id="fnp-transcript">{tr(...TRANSCRIPT)}</div>}
-    {video && <div className="fnp-inline-video-drawer fnp-inline-video-solo" id="fnp-video">
-      <div className="fnp-inline-video-frame">
-        <video controls playsInline preload="metadata" poster="/yasminat/first-design/category-plants.jpg">
-          <source src="/yasminat/decor-method.mp4" type="video/mp4" />
-          <track src="/yasminat/decor-method-ar.vtt" kind="captions" srcLang="ar" label="العربية" default={language === 'ar'} />
-        </video>
+    <audio ref={audio} key={language} src={NARRATION[language]} preload="none" onEnded={() => setAudioState('idle')} />
+    {audioState === 'error' && <p role="status" className="fnp-pcard-error">{tr('تعذّر تشغيل الصوت. اضغط لإعادة المحاولة.', 'Audio could not play. Press play to try again.')}</p>}
+    {transcript && <div className="fnp-transcript-box" id="fnp-transcript">{narration[language]}</div>}
+    <dialog ref={player} className="fnp-notif-dialog fnp-video-dialog" aria-labelledby="fnp-video-title" onClose={() => setVideo(false)} onClick={e => {if (e.target === player.current) player.current.close();}}>
+      <div className="fnp-notif-head">
+        <h2 id="fnp-video-title">{tr('خلّنا نشوف الفكرة', 'See the idea in action')}</h2>
+        <form method="dialog"><button className="fnp-icon-circle" aria-label={tr('إغلاق الفيديو', 'Close video')}><FnpIcon name="close" size={16} /></button></form>
       </div>
-    </div>}
+      {video && <video className="fnp-video" controls playsInline autoPlay src={videoFor(language, phone)} aria-label={tr('عرض توضيحي لفكرة تنسيق البيت', 'Home styling concept presentation')} />}
+      <p className="fnp-video-note">{tr('عرض توضيحي · الخدمة قيد التطوير', 'Concept preview · Service in development')}</p>
+    </dialog>
   </div>;
 }
 
