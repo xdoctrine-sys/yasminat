@@ -1,19 +1,7 @@
-import {flattenCategoryTree} from '@/lib/helpers/category-tree';
 import {fetchHeroSlides} from '@/lib/data/hero-banners';
-import {listCategories} from '@/lib/data/categories';
 import {listProducts} from '@/lib/data/products';
-import {ApprovedHome as YasHome} from '@/components/yasminat/approved/Home';
 import {FnpHome} from '@/components/yasminat/fnp/FnpHome';
-import {FNP_ENABLED} from '@/components/yasminat/fnp/routes';
 import {fnpCategories,fnpOffers,toCardProducts} from '@/components/yasminat/fnp/loaders';
-import {
-  BannerSection,
-  BlogSection,
-  HomeCategories,
-  HomeProductSection,
-  ShopByStyleSection,
-} from "@/components/sections"
-import { HeroSection } from "@/components/molecules"
 
 import type { Metadata } from "next"
 import { headers } from "next/headers"
@@ -107,7 +95,6 @@ export async function generateMetadata({
 
 export default async function Home({params}:{params:Promise<{locale:string}>}) {
  const {locale}=await params;
- if(FNP_ENABLED){
   const [categories,{response},offers,slots]=await Promise.all([
    fnpCategories(),
    listProducts({countryCode:locale,queryParams:{limit:100,fields:'id,title,handle,thumbnail,metadata,*categories,variants.id'}}),
@@ -115,11 +102,4 @@ export default async function Home({params}:{params:Promise<{locale:string}>}) {
    fetchHeroSlides(),
   ]);
   return <FnpHome products={toCardProducts(response.products)} offers={offers} categories={categories} banners={slots}/>;
- }
- const [{parentCategories},{response},slots]=await Promise.all([
-  listCategories(),
-  listProducts({countryCode:locale,queryParams:{limit:100,fields:'*categories,*variants.calculated_price,*variants.options,*options.values'}}),
-  fetchHeroSlides(),
- ]);
- return <YasHome products={response.products} categories={flattenCategoryTree(parentCategories)} locale={locale} banners={slots}/>;
 }

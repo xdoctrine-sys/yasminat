@@ -1,4 +1,4 @@
-import { SiteChrome } from "@/components/organisms"
+import { SiteChrome } from "@/components/organisms/SiteChrome/SiteChrome"
 import { checkRegion } from "@/lib/helpers/check-region"
 import { redirect } from "next/navigation"
 

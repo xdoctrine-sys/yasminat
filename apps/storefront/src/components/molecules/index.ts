@@ -19,14 +19,9 @@ import ProductListingLoadingView from './ProductListingLoadingView/ProductListin
 import ProductListingNoResultsView from './ProductListingNoResultsView/ProductListingNoResultsView';
 import ProductListingProductsView from './ProductListingProductsView/ProductListingProductsView';
 import { ProductPageAccordion } from './ProductPageAccordion/ProductPageAccordion';
-import { ProductPostedDate } from './ProductPostedDate/ProductPostedDate';
-import { ProductReportButton } from './ProductReportButton/ProductReportButton';
-import { ProductTags } from './ProductTags/ProductTags';
-import { ProductVariants } from './ProductVariants/ProductVariants';
 import { ProdutMeasurementRow } from './ProdutMeasurementRow/ProdutMeasurementRow';
 import { ProfileDetails } from './ProfileDetails/ProfileDetails';
 import { RegisterForm } from './RegisterForm/RegisterForm';
-import { ReportListingForm } from './ReportListingForm/ReportListingForm';
 import { ReportSellerForm } from './ReportSellerForm/ReportSellerForm';
 import { SelectField } from './SelectField/SelectField';
 import { SellerInfo } from './SellerInfo/SellerInfo';
@@ -48,11 +43,9 @@ export {
   GalleryCarouselItem,
   ProductPageAccordion,
   SellerReview,
-  ProductTags,
   ProdutMeasurementRow,
   ProductCarouselIndicator,
   Modal,
-  ReportListingForm,
   SellerInfo,
   SellerInfoHeader,
   TabsList,
@@ -60,9 +53,6 @@ export {
   SellerScore,
   SellerReviewList,
   ReportSellerForm,
-  ProductPostedDate,
-  ProductReportButton,
-  ProductVariants,
   HeaderCategoryNavbar,
   DeleteCartItemButton,
   Dropdown,

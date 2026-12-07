@@ -4,7 +4,7 @@ import type {HttpTypes} from '@medusajs/types';
 import LocalizedClientLink from '@/components/molecules/LocalizedLink/LocalizedLink';
 import {categoryName} from '@/lib/helpers/category-tree';
 import {useYasminat} from './Provider';
-import {CatalogCard} from './CatalogCard';
+import {FnpProductCard} from './fnp/FnpProductCard';
 import {ApprovedIntro} from './approved/Intro';
 import {YasIcon} from './Icon';
 
@@ -23,6 +23,6 @@ export function YasDepartments({categories,products,locale}:{categories:HttpType
   <section className="category-detail"><div className="category-banner"><div>{parent&&<button type="button" className="category-parent-link" onClick={()=>setId(parent.id)}>{name(parent)}<YasIcon name="chevron" className="sm"/></button>}<h2>{name(current)}</h2><p>{description||(shown.length?tr('نباتات ومستلزمات مناسبة لهذا القسم.','Find something for your space.'):tr('هذا القسم ضمن مجال ياسمينات؛ التشكيلة بتضاف لاحقًا.','This category is in the catalogue; its collection will be added later.'))}</p></div><div className="visual-container">{shown[0]?.thumbnail?<img className="product-visual" src={shown[0].thumbnail} alt="" width="800" height="800"/>:current.metadata?.yasminat_category==='home-fragrance-diffusers'?<YasIcon name="home" className="category-symbol"/>:null}</div></div>
    <div className="category-options"><LocalizedClientLink href={`/categories/${current.handle}`}>{tr('كل منتجات القسم','All products')} ({shown.length})</LocalizedClientLink><LocalizedClientLink href={`/offers?category=${encodeURIComponent(current.handle)}`}>{tr('العروض','Special offers')}</LocalizedClientLink><LocalizedClientLink href="/sellers">{tr('اكتشف جميع المتاجر','Discover all stores')}</LocalizedClientLink></div>
    {!!children.length&&<nav className="category-children" aria-label={tr('الأقسام الفرعية','Subcategories')}>{children.map(child=><button type="button" className="secondary" key={child.id} onClick={()=>setId(child.id)}>{name(child)}<YasIcon name="chevron" className="sm"/></button>)}</nav>}
-   <div className="product-grid">{shown.map(p=><CatalogCard key={p.id} product={p} locale={locale}/>)}</div>{!shown.length&&<p className="yas-empty">{tr('ما فيه منتجات معروضة حاليًا.','No products are currently available.')}</p>}
+   <div className="product-grid">{shown.map(p=><FnpProductCard key={p.id} product={p}/>)}</div>{!shown.length&&<p className="yas-empty">{tr('ما فيه منتجات معروضة حاليًا.','No products are currently available.')}</p>}
   </section></div>:<p className="yas-empty">{tr('الأقسام غير متاحة حاليًا.','Categories are currently unavailable.')}</p>}</main>;
 }

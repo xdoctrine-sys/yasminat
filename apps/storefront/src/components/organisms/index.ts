@@ -9,7 +9,6 @@ import { ProductsPagination } from "./ProductsPagination/ProductsPagination"
 import { ProductSidebar } from "./ProductSidebar/ProductSidebar"
 import { ProductSearchSidebar } from "./ProductSearchSidebar/ProductSearchSidebar"
 import { ProductListingActiveFilters } from "./ProductListingActiveFilters/ProductListingActiveFilters"
-import { SiteChrome } from "./SiteChrome/SiteChrome"
 import { GalleryCarousel } from "./GalleryCarousel/GalleryCarousel"
 import { SellerHeading } from "./SellerHeading/SellerHeading"
 import { SellerFooter } from "./SellerFooter/SellerFooter"
@@ -17,8 +16,6 @@ import { SellerTabs } from "./SellerTabs/SellerTabs"
 import { CartSummary } from "./CartSummary/CartSummary"
 import { CartItems } from "./CartItems/CartItems"
 import { HomeProductsCarousel } from "./HomeProductsCarousel/HomeProductsCarousel"
-import { ProductGallery } from "./ProductGallery/ProductGallery"
-import { ProductDetails } from "./ProductDetails/ProductDetails"
 import { CompareOffersModal } from "./CompareOffersModal/CompareOffersModal"
 import { Addresses } from "./Addressess/Addresses"
 import { CartEmpty } from "./CartEmpty/CartEmpty"
@@ -34,7 +31,6 @@ export {
   ProductSidebar,
   ProductSearchSidebar,
   ProductListingActiveFilters,
-  SiteChrome,
   GalleryCarousel,
   SellerHeading,
   SellerFooter,
@@ -42,8 +38,6 @@ export {
   CartSummary,
   CartItems,
   HomeProductsCarousel,
-  ProductGallery,
-  ProductDetails,
   CompareOffersModal,
   Addresses,
   CartEmpty,

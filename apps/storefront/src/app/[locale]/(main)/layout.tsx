@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 
-import { SiteChrome } from '@/components/organisms'
+import { SiteChrome } from '@/components/organisms/SiteChrome/SiteChrome'
 import { TalkJsProvider } from '@/components/providers';
 import { retrieveCustomer } from '@/lib/data/customer';
 import { checkRegion } from '@/lib/helpers/check-region';

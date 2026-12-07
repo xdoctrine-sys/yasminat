@@ -1,5 +1,4 @@
 import {headers} from 'next/headers'
-import { ProductDetailsPage } from "@/components/sections"
 import { listProducts } from "@/lib/data/products"
 import { generateProductMetadata } from "@/lib/helpers/seo"
 import type { Metadata } from "next"
@@ -9,7 +8,6 @@ import { listCategories } from "@/lib/data/categories"
 import { flattenCategoryTree } from "@/lib/helpers/category-tree"
 import { homeCrumb, categoryTrail, type CatalogCrumb } from "@/lib/helpers/catalog-breadcrumbs"
 import type { StoreOffer } from "@/lib/helpers/buybox"
-import { FNP_ENABLED } from "@/components/yasminat/fnp/routes"
 import { FnpProduct } from "@/components/yasminat/fnp/FnpProduct"
 import { fnpCategories, fnpOffers, toCardProducts } from "@/components/yasminat/fnp/loaders"
 
@@ -38,7 +36,6 @@ export default async function ProductPage({
   const requestHeaders=await headers();
   const baseUrl=process.env.NEXT_PUBLIC_BASE_URL||`${requestHeaders.get('x-forwarded-proto')||'https'}://${requestHeaders.get('host')}`;
 
-  if (FNP_ENABLED) {
     const [product, categories] = await Promise.all([
       listProducts({countryCode: locale, queryParams: {handle: [handle], limit: 1}}).then(({response}) => response.products[0]),
       fnpCategories(),
@@ -58,11 +55,4 @@ export default async function ProductPage({
     return (
       <FnpProduct product={product} offers={offers as StoreOffer[]} crumbs={crumbs} related={related} relatedOffers={allOffers} baseUrl={baseUrl} />
     )
-  }
-
-  return (
-    <main className="screen-content container">
-      <ProductDetailsPage handle={handle} locale={locale} baseUrl={baseUrl} />
-    </main>
-  )
 }

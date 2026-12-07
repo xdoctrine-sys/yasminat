@@ -13,7 +13,6 @@ import { PaginationButton } from "./PaginationButton/PaginationButton"
 import { Card } from "./Card/Card"
 import { StarRating } from "./StarRating/StarRating"
 import { InteractiveStarRating } from "./InteractiveStarRating/InteractiveStarRating"
-import { Label } from "./Label/Label"
 import { TabsTrigger } from "./TabsTrigger/TabsTrigger"
 import { NavigationItem } from "./NavigationItem/NavigationItem"
 import { LogoutButton } from "./LogoutButton/LogoutButton"
@@ -35,7 +34,6 @@ export {
   Card,
   StarRating,
   InteractiveStarRating,
-  Label,
   TabsTrigger,
   NavigationItem,
   LogoutButton,

@@ -1,6 +1,9 @@
 'use client';
-// FNP "borderless" product card wired to the real buybox offer and cart.
-import {useRef, useState} from 'react';
+// The storefront's ONE product card (FNP "borderless" design), used on every page that
+// lists products: home, product page, categories, search, offers, favourites, sellers.
+// Pass `offer` when the page already loaded it (null = no offer); leave it undefined and
+// the card fetches the buybox offer itself.
+import {useEffect, useRef, useState} from 'react';
 import {useParams} from 'next/navigation';
 import type {HttpTypes} from '@medusajs/types';
 import LocalizedClientLink from '@/components/molecules/LocalizedLink/LocalizedLink';
@@ -8,13 +11,33 @@ import {useCartContext} from '@/components/providers';
 import {useYasminat} from '../Provider';
 import {FnpIcon} from './Icons';
 import {deliveryEstimate, formatMoney, localName, type FnpOffer} from './model';
+import {fnpOfferFor} from './actions';
 
-export type FnpCardProduct = Pick<HttpTypes.StoreProduct, 'id' | 'title' | 'handle' | 'thumbnail' | 'metadata'> & {variantCount: number};
+export type FnpCardProduct = Pick<HttpTypes.StoreProduct, 'id' | 'title' | 'handle' | 'thumbnail'> & {
+  metadata?: Record<string, unknown> | null; variantCount?: number; variants?: unknown[] | null;
+};
 
-export function FnpProductCard({product, offer}: {product: FnpCardProduct; offer: FnpOffer | null}) {
+// Cards for the same product share one request.
+const pending = new Map<string, Promise<FnpOffer | null>>();
+function useOffer(productId: string, countryCode: string, given: FnpOffer | null | undefined) {
+  const [offer, setOffer] = useState<FnpOffer | null | undefined>(given);
+  useEffect(() => {
+    if (given !== undefined) {setOffer(given); return;}
+    let live = true;
+    const key = `${countryCode}:${productId}`;
+    if (!pending.has(key)) pending.set(key, fnpOfferFor(productId, countryCode).catch(() => {pending.delete(key); return null;}));
+    pending.get(key)!.then(value => {if (live) setOffer(value);});
+    return () => {live = false;};
+  }, [productId, countryCode, given]);
+  return offer;
+}
+
+export function FnpProductCard({product, offer: givenOffer}: {product: FnpCardProduct; offer?: FnpOffer | null}) {
   const {tr, language, favorites, toggleFavorite} = useYasminat();
   const {addToCart, cart, updateCartItem, removeCartItem} = useCartContext();
   const params = useParams();
+  const offer = useOffer(product.id, String(params.locale || 'qa'), givenOffer);
+  const loading = offer === undefined;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const locked = useRef(false);
@@ -23,7 +46,7 @@ export function FnpProductCard({product, offer}: {product: FnpCardProduct; offer
   const fav = favorites.includes(product.id);
   const line = offer ? cart?.items?.find(item => item.metadata?.offer_id === offer.id) : undefined;
   const qty = line?.quantity || 0;
-  const needsOptions = product.variantCount > 1;
+  const needsOptions = (product.variantCount ?? product.variants?.length ?? 0) > 1;
   const eta = deliveryEstimate(offer?.metadata || product.metadata, language);
   const badge = product.metadata?.[language === 'ar' ? 'badge_ar' : 'badge_en'];
 
@@ -65,7 +88,7 @@ export function FnpProductCard({product, offer}: {product: FnpCardProduct; offer
         <div className="fnp-pcard-price" data-testid="product-card-price">
           {offer
             ? <><strong>{formatMoney(offer.amount, offer.currency, language)}</strong>{offer.original && <del aria-label={tr('السعر السابق', 'Was')}>{offer.original.toLocaleString('en-US')}</del>}</>
-            : <span className="fnp-pcard-unavailable">{tr('غير متوفر حاليًا', 'Currently unavailable')}</span>}
+            : <span className="fnp-pcard-unavailable">{loading ? tr('جارٍ تحميل السعر…', 'Loading price…') : tr('غير متوفر حاليًا', 'Currently unavailable')}</span>}
         </div>
         {offer && offer.stock < 1 && !needsOptions
           ? <span className="fnp-pcard-eta fnp-pcard-soldout">{tr('نفد مؤقتًا', 'Out of stock')}</span>
