@@ -1,0 +1,3589 @@
+/* Ported from the Gemini "FNP" maquette (yasminat-fnp-maquette v2.x styles.css).
+   Classes renamed yas-* -> fnp-* to avoid clashing with the approved design.
+   Responsive behaviour uses the maquette's own container queries on .fnp-store. */
+@font-face{font-family:'CairoLocal';src:url('/yasminat/fonts/cairo-arabic.woff2') format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'CairoLocal';src:url('/yasminat/fonts/cairo-latin.woff2') format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC}
+html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;background:#fff}
+.fnp-store{
+  --fnp-green-950: #183124;
+  --fnp-green-900: #214535;
+  --fnp-green-800: #244638;
+  --fnp-green-700: #3d6b4f;
+  --fnp-green-tint: #eef3ee;
+
+  /* Warm Ivory & Soft Sand surfaces (#F9F6F0 on crisp #FFFFFF — harmonized with FNP.ae & studio photos) */
+  --yas-mint-surface: #f9f6f0;
+  --yas-mint-border: #eae4d8;
+  --yas-mint-muted: #6e6c65;
+  --yas-terracotta: #a95b3d;
+  --yas-terracotta-border: #c57d60;
+
+  --fnp-sage-circle: #f7f4ec;
+  --fnp-white: #ffffff;
+  --fnp-squircle: #f7f4ec;
+  --fnp-band: #ffffff;
+  --fnp-pill-gray: #f4f5f6;
+
+  --fnp-ink-900: #1c1e1c;
+  --fnp-ink-700: #3c403d;
+  --fnp-ink-500: #6e736f;
+  --fnp-ink-400: #959a96;
+
+  --fnp-border: #e6e6e2;
+  --fnp-border-soft: #efefef;
+  --fnp-badge-red: #d93b48;
+
+  --font-yas: 'CairoLocal', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  container-type:inline-size;container-name:fnpstore;
+  font-family:var(--font-yas);-webkit-font-smoothing:antialiased;line-height:1.5;
+}
+:where(.fnp-store) *,:where(.fnp-store) *::before,:where(.fnp-store) *::after{box-sizing:border-box}
+:where(.fnp-store) :where(button,input,select,textarea){font-family:inherit;font-size:inherit}
+:where(.fnp-store) :where(button){cursor:pointer;border:0;background:none;color:inherit;padding:0}
+:where(.fnp-store) :where(a){color:inherit;text-decoration:none}
+:where(.fnp-store) :where(img,video,svg){display:block;max-width:100%}
+:where(.fnp-store) :where(h1,h2,h3,p){margin:0}
+.fnp-store :focus-visible{outline:2px solid var(--fnp-green-700);outline-offset:2px}
+.fnp-sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ==========================================================================
+   1. HEADER & CATEGORY CHROME (Desktop vs Clean Mobile)
+   ========================================================================== */
+.fnp-store {
+  background: #ffffff;
+  color: var(--fnp-ink-900);
+  min-height: 100%;
+  position: relative;
+}
+
+.fnp-wrap {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding-inline: 18px;
+}
+
+.fnp-announce {
+  background: var(--fnp-green-800);
+  color: #f6f4ec;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.fnp-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: #ffffff;
+  border-bottom: 1px solid var(--fnp-border-soft);
+}
+
+.fnp-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-block: 14px;
+}
+
+.fnp-brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.fnp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.fnp-bloom-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.fnp-diwani-img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.fnp-palace-latin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  direction: ltr;
+  line-height: 1.1;
+}
+
+.fnp-palace-latin strong {
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 3.4px;
+  color: #195840;
+}
+
+.fnp-palace-latin.jade-tone strong {
+  color: #1b7c78;
+}
+
+.fnp-palace-latin small {
+  font-family: 'Cinzel', 'CairoLocal', serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+  color: #8e704c;
+  margin-top: 3px;
+}
+
+.fnp-footer-brand .fnp-palace-latin strong,
+.fnp-logo-stage-dark .fnp-palace-latin strong {
+  color: #faf6ee !important;
+}
+
+.fnp-footer-brand .fnp-palace-latin small,
+.fnp-logo-stage-dark .fnp-palace-latin small {
+  color: #dfc084 !important;
+}
+
+.fnp-logo-emblem {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fnp-logo-emblem svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fnp-logo-text-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.fnp-logo-word {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #214535;
+  line-height: 1.05;
+}
+
+.fnp-logo-word.font-couture {
+  font-family: 'Amiri', 'CairoLocal', serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.fnp-logo-word.font-kufi {
+  font-family: 'Reem Kufi', 'CairoLocal', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.fnp-logo-word.font-calligraphic {
+  font-family: 'Aref Ruqaa', 'Amiri', serif;
+  font-size: 28px;
+  font-weight: 700;
+  padding-bottom: 2px;
+}
+
+.fnp-logo-word.font-atelier {
+  font-family: 'Amiri', 'CairoLocal', serif;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.fnp-logo-crown-flower {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  transform: translateY(-5px);
+}
+
+.fnp-logo-sub {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 3.2px;
+  text-transform: uppercase;
+  color: #8c7343;
+  margin-top: 2px;
+  direction: ltr;
+}
+
+/* Inverted Footer Brand Lockup */
+.fnp-footer-brand .fnp-logo-word {
+  color: #faf6ee;
+}
+
+.fnp-footer-brand .fnp-logo-sub {
+  color: #dfc48d;
+}
+
+.fnp-loc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--fnp-pill-gray);
+  color: var(--fnp-ink-900);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qatar-flag {
+  width: 19px;
+  height: 13px;
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.fnp-loc-select {
+  border: 0;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--fnp-ink-900);
+  outline: none;
+  cursor: pointer;
+}
+
+.fnp-search {
+  flex: 1;
+  max-width: 470px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #d9dad6;
+  border-radius: 999px;
+  padding: 4px 14px 4px 5px;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+[dir="rtl"] .fnp-search {
+  padding: 4px 5px 4px 14px;
+}
+
+.fnp-search:focus-within {
+  border-color: var(--fnp-green-800);
+  box-shadow: 0 2px 12px rgba(46, 85, 62, 0.08);
+}
+
+.fnp-search-btn-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--fnp-green-800);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fnp-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--fnp-ink-900);
+}
+
+.fnp-search input::placeholder {
+  color: var(--fnp-ink-400);
+}
+
+.fnp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fnp-pill-outline {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--fnp-border);
+  background: #ffffff;
+  color: var(--fnp-ink-700);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.fnp-icon-circle {
+  position: relative;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  border: 1px solid var(--fnp-border);
+  background: #ffffff;
+  color: var(--fnp-ink-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.16s, color 0.16s;
+}
+
+.fnp-icon-circle:hover {
+  border-color: var(--fnp-green-800);
+  color: var(--fnp-green-800);
+}
+
+.fnp-circle-badge {
+  position: absolute;
+  top: -3px;
+  inset-inline-end: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--fnp-green-800);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+.fnp-mobile-only-bell {
+  display: none;
+}
+
+.fnp-catbar {
+  background: #ffffff;
+  border-top: 1px solid #f2f2ef;
+}
+
+.fnp-catbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.fnp-catbar-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.fnp-catbar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fnp-ink-900);
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-bottom: 2px solid transparent;
+}
+
+.fnp-catbar-item svg {
+  color: var(--fnp-ink-400);
+}
+
+.fnp-catbar-item:hover,
+.fnp-catbar-item.active {
+  color: var(--fnp-green-800);
+  border-bottom-color: var(--fnp-green-800);
+}
+
+/* ==========================================================================
+   2. PRESERVED SIGNATURE STACK FROM USER SCREENSHOT:
+      Card A: 'حيّاك في ياسمينات' (AI Assistant Welcome Card)
+      Card B: Matching Soft-Sage Promotions Carousel Card (+ 'العروض' Pill)
+   ========================================================================== */
+.fnp-signature-stack {
+  padding-top: 18px;
+  padding-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- CARD A: حيّاك في ياسمينات --- */
+.fnp-welcome-ai-card {
+  background: var(--yas-mint-surface);
+  border: 1px solid var(--yas-mint-border);
+  border-radius: 16px;
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fnp-welcome-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.fnp-welcome-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.fnp-mascot-wrap {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fnp-welcome-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fnp-welcome-copy h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--fnp-green-900);
+}
+
+.fnp-welcome-sub {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--yas-mint-muted);
+}
+
+.fnp-welcome-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.fnp-transcript-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3f5d4c;
+}
+
+.fnp-transcript-toggle:hover {
+  text-decoration: underline;
+}
+
+.fnp-video-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--fnp-green-900);
+}
+
+.fnp-video-trigger:hover {
+  text-decoration: underline;
+}
+
+/* Circular white audio play button on the opposite side */
+.fnp-audio-play-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e2dccf;
+  color: var(--fnp-green-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(28, 30, 28, 0.05);
+  transition: transform 0.16s, border-color 0.16s, background 0.16s;
+}
+
+.fnp-audio-play-btn:hover {
+  transform: scale(1.05);
+  border-color: var(--fnp-green-800);
+}
+
+.fnp-audio-play-btn.playing {
+  background: var(--fnp-green-800);
+  border-color: var(--fnp-green-800);
+  color: #ffffff;
+}
+
+/* Expandable audio transcript drawer inside Card A */
+.fnp-transcript-box {
+  background: #ffffff;
+  border: 1px solid #e6e0d3;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--fnp-ink-700);
+}
+
+/* Expandable inline video drawer inside Card A (decor-method.mp4 + captions) */
+.fnp-inline-video-drawer {
+  background: #ffffff;
+  border: 1px solid #e6e0d3;
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.fnp-inline-video-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #102119;
+}
+
+.fnp-inline-video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- CARD B: Matching Soft-Sage Promotions Carousel Card --- */
+.fnp-promo-mint-card {
+  background: var(--yas-mint-surface);
+  border: 1px solid var(--yas-mint-border);
+  border-radius: 16px;
+  padding: 22px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fnp-promo-mint-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.fnp-promo-mint-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.fnp-promo-mint-copy .fnp-promo-title {
+  margin: 0;
+  font-size: clamp(21px, 2.3vw, 28px);
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--fnp-green-900);
+}
+
+.fnp-promo-mint-copy p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--yas-mint-muted);
+}
+
+.fnp-promo-dark-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--fnp-green-800);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 0.16s, transform 0.16s;
+}
+
+.fnp-promo-dark-cta:hover {
+  background: var(--fnp-green-950);
+  transform: translateY(-1px);
+}
+
+/* Visual thumbnail box on the opposite side (matches rounded beige square in screenshot!) */
+.fnp-promo-mint-art {
+  width: 118px;
+  height: 118px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #ece7dc;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fnp-promo-mint-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fnp-promo-mint-art img.is-svg {
+  width: 74%;
+  height: 74%;
+  object-fit: contain;
+}
+
+/* Bottom controls row: Terracotta 'العروض' pill | 5 dots | Pause '||' button */
+.fnp-promo-mint-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.fnp-offers-terracotta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--yas-terracotta-border);
+  color: var(--yas-terracotta);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 0.16s;
+}
+
+.fnp-offers-terracotta-pill:hover {
+  background: #fffaf7;
+}
+
+.fnp-mint-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.fnp-mint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: #cfc9bc;
+  padding: 0;
+  transition: width 0.22s ease, background 0.22s ease;
+}
+
+.fnp-mint-dot.active {
+  width: 20px;
+  background: var(--fnp-green-800);
+}
+
+.fnp-mint-pause {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--fnp-green-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fnp-mint-pause:hover {
+  background: rgba(36, 70, 56, 0.08);
+}
+
+/* Trust row (Desktop only, kept subtle below the hero stack) */
+.fnp-trust-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 13px 18px;
+  background: #ffffff;
+  border: 1px solid var(--fnp-border);
+  border-radius: 16px;
+}
+
+.fnp-trust-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fnp-ink-700);
+}
+
+.fnp-trust-cell svg {
+  color: var(--fnp-green-800);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   3. SECTION HEADINGS & CIRCULAR BOTANICAL CATEGORIES
+   ========================================================================== */
+/* Desktop vs Mobile placement of the signature 2-card stack:
+   - Desktop/Tablet (>=650px): Top hero stack visible, mobile in-feed slot hidden
+   - Mobile (<650px): Top hero stack hidden, mobile in-feed slot spans full width between product rows! */
+.fnp-mobile-infeed-stack {
+  display: none;
+}
+
+.fnp-section {
+  padding-block: 28px;
+}
+
+.fnp-section.white-surface {
+  background: #ffffff;
+  border-top: 1px solid #f2efe9;
+}
+
+.fnp-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.fnp-heading-row h2 {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 800;
+  color: var(--fnp-green-900);
+}
+
+.fnp-heading-row p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--fnp-ink-500);
+}
+
+.fnp-view-all-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--fnp-border);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--fnp-green-900);
+  white-space: nowrap;
+}
+
+.fnp-cat-medallions {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+
+.fnp-medallion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 9px;
+  padding: 0;
+}
+
+.fnp-medallion-ring {
+  width: 100%;
+  max-width: 112px;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: var(--fnp-sage-circle);
+  border: 3.5px solid #ffffff;
+  box-shadow: 0 0 0 1px #e2e6de, 0 6px 16px rgba(35, 66, 48, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.fnp-medallion:hover .fnp-medallion-ring {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1.5px var(--fnp-green-800), 0 10px 22px rgba(35, 66, 48, 0.12);
+}
+
+.fnp-medallion.active .fnp-medallion-ring {
+  box-shadow: 0 0 0 2.5px var(--fnp-green-800), 0 8px 20px rgba(35, 66, 48, 0.14);
+}
+
+.fnp-medallion-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fnp-medallion-ring img.is-svg {
+  width: 56%;
+  height: 56%;
+  object-fit: contain;
+}
+
+.fnp-medallion-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fnp-green-900);
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   4. PRODUCT CARDS — FNP Borderless Cards (KEPT!)
+   ========================================================================== */
+.fnp-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 22px;
+  padding-bottom: 2px;
+}
+
+.fnp-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.fnp-filter-chip {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--fnp-border);
+  background: #ffffff;
+  color: var(--fnp-ink-700);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.16s;
+}
+
+.fnp-filter-chip:hover {
+  border-color: var(--fnp-green-800);
+  color: var(--fnp-green-800);
+}
+
+.fnp-filter-chip.active {
+  background: var(--fnp-green-800);
+  border-color: var(--fnp-green-800);
+  color: #ffffff;
+}
+
+.fnp-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 20px;
+}
+
+.fnp-pcard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fnp-pcard-frame {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  background: var(--fnp-squircle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.fnp-pcard-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.42s ease;
+}
+
+.fnp-pcard-frame img.is-svg {
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+
+.fnp-pcard:hover .fnp-pcard-frame img {
+  transform: scale(1.04);
+}
+
+.fnp-pcard-climate-tag {
+  position: absolute;
+  top: 11px;
+  inset-inline-start: 11px;
+  z-index: 2;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--fnp-green-900);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  pointer-events: none;
+}
+
+.fnp-pcard-heart {
+  position: absolute;
+  top: 11px;
+  inset-inline-end: 11px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(4px);
+  color: var(--fnp-ink-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fnp-pcard-heart.active {
+  color: var(--fnp-badge-red);
+  background: #ffffff;
+}
+
+.fnp-pcard-dots {
+  position: absolute;
+  bottom: 11px;
+  inset-inline-start: 11px;
+  z-index: 2;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: rgba(28, 30, 28, 0.32);
+  backdrop-filter: blur(4px);
+  display: inline-flex;
+  gap: 3.5px;
+}
+
+.fnp-pcard-dots i {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.fnp-pcard-dots i:first-child {
+  background: #ffffff;
+}
+
+.fnp-pcard-plus {
+  position: absolute;
+  bottom: 10px;
+  inset-inline-end: 10px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #d4d6d2;
+  color: var(--fnp-ink-900);
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: background 0.16s, color 0.16s, border-color 0.16s, transform 0.16s;
+}
+
+.fnp-pcard-plus svg,
+.fnp-pcard-stepper button svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.fnp-pcard-plus:hover {
+  background: var(--fnp-green-800);
+  border-color: var(--fnp-green-800);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.fnp-pcard-stepper {
+  position: absolute;
+  bottom: 10px;
+  inset-inline-end: 10px;
+  z-index: 3;
+  height: 36px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--fnp-green-800);
+  color: var(--fnp-green-900);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  direction: ltr;
+}
+
+.fnp-pcard-stepper button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--fnp-green-tint);
+  color: var(--fnp-green-900);
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fnp-pcard-stepper span {
+  font-size: 13px;
+  font-weight: 800;
+  min-width: 14px;
+  text-align: center;
+}
+
+.fnp-pcard-info {
+  padding: 10px 2px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fnp-pcard-seller {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  margin-bottom: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--yas-mint-muted);
+  transition: color 0.16s;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fnp-pcard-seller:hover {
+  color: var(--fnp-green-800);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fnp-seller-active-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--yas-mint-surface);
+  border: 1px solid var(--yas-mint-border);
+  color: var(--fnp-green-900);
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.fnp-pcard-title {
+  width: 100%;
+  text-align: start;
+  margin: 0 0 5px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--fnp-ink-700);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.fnp-pcard-bottom {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fnp-pcard-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.fnp-pcard-price strong {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--fnp-ink-900);
+  white-space: nowrap;
+}
+
+.fnp-pcard-price del {
+  font-size: 12px;
+  color: var(--fnp-ink-400);
+}
+
+.fnp-pcard-eta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fnp-green-700);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   5. EDITORIAL BANNER & FOOTER
+   ========================================================================== */
+.fnp-editorial-banner {
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--yas-mint-surface);
+  border: 1px solid var(--yas-mint-border);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: 300px;
+  align-items: stretch;
+}
+
+.fnp-editorial-photo {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+.fnp-editorial-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fnp-editorial-text {
+  padding: 34px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.fnp-editorial-text h2 {
+  margin: 0;
+  font-size: clamp(21px, 2.2vw, 28px);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--fnp-green-900);
+}
+
+.fnp-editorial-text p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--yas-mint-muted);
+}
+
+.fnp-footer {
+  clear: both;
+  background: var(--fnp-green-800);
+  color: #dfe8de;
+  padding: 42px 0 28px;
+  margin-top: 20px;
+}
+
+.fnp-footer-main {
+  display: grid;
+  grid-template-columns: 1.45fr 2.55fr;
+  gap: 38px;
+  align-items: start;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.fnp-footer-app-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fnp-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.fnp-footer-brand img.fnp-bloom-img {
+  height: 48px;
+  width: auto;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.fnp-footer-brand img.fnp-diwani-img {
+  height: 50px;
+  width: auto;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.fnp-footer-brand strong {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.fnp-footer-tagline {
+  margin: 0 0 18px !important;
+  font-size: 13.5px;
+  color: rgba(223, 232, 222, 0.84);
+  line-height: 1.65;
+}
+
+.fnp-app-download-box {
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fnp-app-heading {
+  margin: 0 0 3px !important;
+  font-size: 18.5px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  line-height: 1.3;
+}
+
+.fnp-app-sub {
+  margin: 0 0 13px !important;
+  font-size: 13px !important;
+  color: rgba(235, 243, 236, 0.88) !important;
+  line-height: 1.5 !important;
+}
+
+.fnp-store-badges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.fnp-store-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  height: 42px;
+  padding: 0 9px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  color: #111111;
+  text-align: left;
+  transition: transform 0.16s, box-shadow 0.16s;
+}
+
+.fnp-store-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
+}
+
+.fnp-store-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fnp-store-txt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.08;
+  min-width: 0;
+}
+
+.fnp-store-txt small {
+  font-size: 7.5px;
+  font-weight: 600;
+  color: #3c423e;
+  white-space: nowrap;
+  letter-spacing: -0.1px;
+}
+
+.fnp-store-txt strong {
+  font-size: 12px;
+  font-weight: 800;
+  color: #111111;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+}
+
+.fnp-app-qr-section {
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.fnp-qr-caption {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.fnp-qr-card {
+  width: 94px;
+  height: 94px;
+  padding: 6px;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s;
+}
+
+.fnp-qr-card:hover {
+  transform: scale(1.03);
+}
+
+.fnp-footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.fnp-footer p {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(223, 232, 222, 0.8);
+  line-height: 1.7;
+}
+
+.fnp-footer h3 {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.fnp-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.fnp-footer-col button,
+.fnp-footer-col span {
+  text-align: start;
+  padding: 0;
+  font-size: 13px;
+  color: rgba(223, 232, 222, 0.84);
+}
+
+.fnp-footer-col button:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.fnp-footer-wa-link {
+  color: #c8ebd1 !important;
+  font-weight: 700;
+}
+
+.fnp-footer-social {
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+
+.fnp-social-heading {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.fnp-social-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.fnp-social-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.16s, filter 0.16s;
+}
+
+.fnp-social-circle:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.06);
+}
+
+.fnp-social-circle.is-yt {
+  background: #ff0000;
+}
+
+.fnp-social-circle.is-fb {
+  background: #1877f2;
+}
+
+.fnp-social-circle.is-ig {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+.fnp-social-circle.is-in {
+  background: #0a66c2;
+}
+
+.fnp-social-circle.is-pin {
+  background: #e60023;
+}
+
+.fnp-footer-bottom {
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(223, 232, 222, 0.65);
+}
+
+.fnp-wa-fab {
+  position: fixed;
+  bottom: 24px;
+  inset-inline-end: 24px;
+  z-index: 95;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #4dc247;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(77, 194, 71, 0.38);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s;
+}
+
+.mode-mobile .fnp-wa-fab,
+.mode-tablet .fnp-wa-fab,
+.mode-split .fnp-wa-fab {
+  position: sticky;
+  bottom: 68px;
+  display: inline-flex;
+  float: inline-end;
+  margin-inline-end: 14px;
+  margin-top: -58px;
+  margin-bottom: 12px;
+  width: 46px;
+  height: 46px;
+}
+
+.fnp-mobile-tabs {
+  display: none;
+}
+
+/* ==========================================================================
+   CONTAINER QUERIES (@container fnpstore) — TABLET & CLEAN MOBILE
+   ========================================================================== */
+@container fnpstore (max-width: 1023px) {
+  .fnp-wrap {
+    padding-inline: 18px;
+  }
+  .fnp-inline-video-drawer {
+    grid-template-columns: 1fr;
+  }
+  .fnp-cat-medallions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+  .fnp-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+  .fnp-trust-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fnp-editorial-banner {
+    grid-template-columns: 1fr;
+  }
+  .fnp-footer-main {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .fnp-footer-links-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+
+@container fnpstore (max-width: 649px) {
+  .fnp-wrap {
+    padding-inline: 8px;
+  }
+  .fnp-announce {
+    font-size: 10.5px;
+    padding: 5px 10px;
+  }
+
+  /* EXACT SINGLE-ROW MOBILE HEADER MATCHING USER SCREENSHOT:
+     [ياسمينات wordmark]  [ #f2f2f2 pill search w/ simple icon ]  [ bare green bell + terracotta '2' badge ] */
+  .fnp-header {
+    background: #fbf9f5;
+    border-bottom: 0;
+  }
+  .fnp-header-row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) 38px;
+    align-items: center;
+    gap: 10px;
+    padding-block: 10px;
+  }
+  .fnp-brand-cluster {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .fnp-loc-pill,
+  .fnp-logo-sub,
+  .fnp-palace-latin {
+    display: none !important;
+  }
+  .fnp-brand {
+    gap: 6px;
+  }
+  .fnp-bloom-img {
+    height: 33px;
+  }
+  .fnp-diwani-img {
+    height: 38px;
+  }
+  .fnp-logo-emblem {
+    width: 26px;
+    height: 26px;
+  }
+  .fnp-logo-word.font-couture {
+    font-size: 24px;
+  }
+  .fnp-logo-word.font-kufi {
+    font-size: 21px;
+  }
+  .fnp-logo-word.font-calligraphic {
+    font-size: 23px;
+  }
+  .fnp-logo-word.font-atelier {
+    font-size: 23px;
+  }
+  .fnp-search {
+    grid-column: 2;
+    grid-row: 1;
+    order: 0;
+    max-width: none;
+    width: 100%;
+    height: 40px;
+    background: #f2f2f2;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 9999px;
+    padding: 0 12px !important;
+    gap: 8px;
+  }
+  .fnp-search-btn-circle {
+    width: 20px;
+    height: 20px;
+    background: transparent !important;
+    color: #718477 !important;
+    padding: 0;
+  }
+  .fnp-search input {
+    font-size: 12px;
+    color: #1c1e1c;
+  }
+  .fnp-search input::placeholder {
+    color: #6b786e;
+  }
+  .fnp-header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    justify-content: center;
+  }
+  .fnp-header-actions .desktop-only-action {
+    display: none !important;
+  }
+  .fnp-mobile-only-bell {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    border: 0 !important;
+    background: transparent !important;
+    color: #214535 !important;
+    padding: 0;
+  }
+  .fnp-mobile-only-bell svg {
+    width: 22px;
+    height: 22px;
+  }
+  .fnp-mobile-only-bell .fnp-circle-badge {
+    top: -1px;
+    inset-inline-end: -2px;
+    min-width: 19px;
+    height: 19px;
+    background: #a04928;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 700;
+    border: 0;
+  }
+  .fnp-catbar {
+    display: none;
+  }
+
+  /* Mobile Layout Adjustment:
+     - 'حيّاك في ياسمينات' (.fnp-welcome-ai-card) STAYS AT ITS EXACT TOP PLACE!
+     - Only the Promo Carousel (.fnp-desktop-only-promo) moves in-feed between product items on Mobile! */
+  .fnp-desktop-only-promo {
+    display: none !important;
+  }
+  .fnp-mobile-infeed-stack {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-block: 6px;
+  }
+  .fnp-signature-stack {
+    padding-top: 12px;
+    padding-bottom: 4px;
+    gap: 10px;
+  }
+  .fnp-welcome-ai-card {
+    padding: 14px 14px;
+  }
+  .fnp-welcome-main {
+    gap: 12px;
+  }
+  .fnp-mascot-wrap {
+    width: 50px;
+    height: 50px;
+  }
+  .fnp-welcome-copy h2 {
+    font-size: 16.5px;
+  }
+  .fnp-welcome-sub {
+    font-size: 11.5px;
+  }
+  .fnp-audio-play-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .fnp-promo-mint-card {
+    padding: 16px 14px 12px;
+    gap: 12px;
+  }
+  .fnp-promo-mint-top {
+    gap: 12px;
+  }
+  .fnp-promo-mint-copy .fnp-promo-title {
+    font-size: 18px;
+  }
+  .fnp-promo-mint-copy p {
+    font-size: 12px;
+  }
+  .fnp-promo-dark-cta {
+    height: 36px;
+    padding: 0 15px;
+    font-size: 12px;
+  }
+  .fnp-promo-mint-art {
+    width: 82px;
+    height: 82px;
+    border-radius: 13px;
+  }
+  .fnp-offers-terracotta-pill {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 11.5px;
+  }
+  .fnp-trust-row {
+    display: none;
+  }
+
+  /* Mobile Circular Categories (4x2) */
+  .fnp-section {
+    padding-block: 18px;
+  }
+  .fnp-heading-row {
+    margin-bottom: 14px;
+  }
+  .fnp-heading-row h2 {
+    font-size: 18px;
+  }
+  .fnp-cat-medallions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+  .fnp-medallion-ring {
+    border-width: 2.5px;
+  }
+  .fnp-medallion-label {
+    font-size: 11.5px;
+  }
+
+  /* Mobile Product Cards (2 columns) */
+  .fnp-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  .fnp-pcard-frame {
+    border-radius: 14px;
+  }
+  .fnp-pcard-plus {
+    width: 33px;
+    height: 33px;
+    font-size: 19px;
+  }
+  .fnp-pcard-climate-tag {
+    top: 8px;
+    inset-inline-start: 8px;
+    padding: 2.5px 7px;
+    font-size: 10px;
+  }
+  .fnp-pcard-seller {
+    font-size: 10.5px;
+  }
+  .fnp-pcard-title {
+    font-size: 13px;
+  }
+  .fnp-pcard-price strong {
+    font-size: 14.5px;
+  }
+  .fnp-pcard-eta {
+    font-size: 10px;
+  }
+
+  .fnp-editorial-photo {
+    min-height: 185px;
+  }
+  .fnp-editorial-text {
+    padding: 18px 16px 22px;
+  }
+  .fnp-footer {
+    padding: 28px 0 82px;
+  }
+  .fnp-footer-main {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-bottom: 22px;
+  }
+  .fnp-footer-brand img.fnp-bloom-img {
+    height: 44px;
+  }
+  .fnp-footer-brand img.fnp-diwani-img {
+    height: 46px;
+  }
+  .fnp-app-download-box {
+    max-width: 100%;
+  }
+  .fnp-store-badges {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .fnp-store-badge {
+    height: 40px;
+    padding: 0 7px;
+    gap: 5px;
+    border-radius: 8.5px;
+  }
+  .fnp-store-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .fnp-store-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .fnp-store-txt small {
+    font-size: 6.9px;
+  }
+  .fnp-store-txt strong {
+    font-size: 11px;
+  }
+  .fnp-qr-card {
+    width: 92px;
+    height: 92px;
+  }
+  /* Balanced 2x2 multi-column links grid on Mobile (never 1 narrow vertical column!) */
+  .fnp-footer-links-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 18px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .fnp-footer h3 {
+    margin: 0 0 9px;
+    font-size: 13.5px;
+  }
+  .fnp-footer-col {
+    gap: 7px;
+  }
+  .fnp-footer-col button,
+  .fnp-footer-col span {
+    font-size: 12.5px;
+  }
+  .fnp-footer-social {
+    padding: 18px 0;
+  }
+  .fnp-social-circle {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Modernized YasBottomNav — Single Active Tab, Botanical Pill Indicator & Terracotta Badges */
+  .fnp-mobile-tabs {
+    position: sticky;
+    bottom: 0;
+    z-index: 95;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid #eae4d8;
+    box-shadow: 0 -8px 26px rgba(33, 69, 53, 0.08);
+    padding: 6px 6px 9px;
+    gap: 2px;
+  }
+  .fnp-tab-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #6c756e;
+    padding: 3px 2px 2px;
+    border-radius: 12px;
+    transition: color 0.18s ease, transform 0.15s ease;
+  }
+  .fnp-tab-btn::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    width: 0;
+    height: 3px;
+    border-radius: 0 0 99px 99px;
+    background: var(--fnp-green-800);
+    transition: width 0.2s ease;
+  }
+  .fnp-tab-icon-pill {
+    position: relative;
+    width: 46px;
+    height: 28px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .fnp-tab-btn.active {
+    color: var(--fnp-green-800);
+    font-weight: 800;
+  }
+  .fnp-tab-btn.active::before {
+    width: 22px;
+  }
+  .fnp-tab-btn.active .fnp-tab-icon-pill {
+    background: #ebf3ed;
+    color: var(--fnp-green-800);
+    box-shadow: inset 0 0 0 1px rgba(36, 70, 56, 0.1);
+  }
+  .fnp-tab-count {
+    position: absolute;
+    top: -3px;
+    inset-inline-end: 2px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #a04928;
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 800;
+    line-height: 1;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(160, 73, 40, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.fnp-dir-icon {
+  transition: transform 0.16s;
+}
+
+[dir="rtl"] .fnp-dir-icon {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   6. MULTI-SCREEN ARCHITECTURE (Categories, Product Detail, Bag, Checkout,
+      Favourites, Account & Live Order Tracking) + STUDIO SCREEN BAR
+   ========================================================================== */
+
+
+
+
+.fnp-icon-circle.active-nav {
+  border-color: var(--fnp-green-800);
+  background: #eef4ef;
+  color: var(--fnp-green-800);
+}
+
+/* --- Shared Screen Breadcrumb & Intro Banner (Matches Intro.tsx) --- */
+.fnp-screen-body {
+  padding-top: 14px;
+  padding-bottom: 24px;
+  min-height: 58vh;
+}
+
+.fnp-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fnp-ink-500);
+  margin-bottom: 12px;
+}
+
+.fnp-breadcrumb button {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fnp-ink-500);
+}
+
+.fnp-breadcrumb button:hover {
+  color: var(--fnp-green-800);
+  text-decoration: underline;
+}
+
+.fnp-breadcrumb .current {
+  font-weight: 700;
+  color: var(--fnp-green-900);
+}
+
+.fnp-intro-banner {
+  background: var(--yas-mint-surface);
+  border: 1px solid var(--yas-mint-border);
+  border-radius: 18px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.fnp-intro-eyebrow {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--yas-terracotta);
+  margin-bottom: 4px;
+}
+
+.fnp-intro-banner h1 {
+  margin: 0 0 4px;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 800;
+  color: var(--fnp-green-900);
+}
+
+.fnp-intro-banner p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--yas-mint-muted);
+}
+
+/* --- SCREEN 2: الأقسام (Categories & Partner Nurseries) --- */
+.fnp-dept-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.fnp-dept-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid var(--fnp-border);
+  text-align: start;
+  transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
+}
+
+.fnp-dept-card:hover {
+  border-color: #b8ccb9;
+  transform: translateY(-1px);
+}
+
+.fnp-dept-card.active {
+  background: var(--yas-mint-surface);
+  border-color: var(--fnp-green-800);
+  box-shadow: 0 6px 18px rgba(36, 70, 56, 0.08);
+}
+
+.fnp-dept-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f7f4ec;
+  flex-shrink: 0;
+  border: 1px solid #ece6da;
+}
+
+.fnp-dept-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fnp-dept-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fnp-dept-meta strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--fnp-green-900);
+}
+
+.fnp-dept-meta span {
+  font-size: 11.5px;
+  color: var(--fnp-ink-500);
+}
+
+.fnp-subcat-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 18px;
+  scrollbar-width: none;
+}
+
+.fnp-subcat-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.fnp-subcat-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #f9f6f0;
+  border: 1px solid #e6dfd1;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fnp-green-900);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fnp-subcat-pill.active,
+.fnp-subcat-pill:hover {
+  background: var(--fnp-green-800);
+  border-color: var(--fnp-green-800);
+  color: #ffffff;
+}
+
+.fnp-nurseries-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.fnp-nursery-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #f9f6f0;
+  border: 1px solid #eae4d8;
+  text-align: start;
+  transition: border-color 0.16s, transform 0.16s;
+}
+
+.fnp-nursery-card.active,
+.fnp-nursery-card:hover {
+  border-color: var(--fnp-green-800);
+  background: #ffffff;
+}
+
+.fnp-nursery-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.fnp-nursery-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fnp-nursery-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fnp-nursery-info strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--fnp-green-900);
+}
+
+.fnp-nursery-info small {
+  font-size: 11.5px;
+  color: var(--fnp-ink-500);
+}
+
+.fnp-nursery-rating {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #a04928;
+  background: #fff6f2;
+  border: 1px solid #f0d5c9;
+  padding: 3px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* --- SCREEN 3: تفاصيل المنتج (Full Product Detail Page + Sliding Carousel + Liquid Dots + Variants) --- */
+.fnp-pdp-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+.fnp-pdp-media-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fnp-pdp-carousel {
+  position: relative;
+  border-radius: 22px;
+  background: #f7f4ec;
+  border: 1px solid #eae4d8;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  direction: ltr;
+  user-select: none;
+  box-shadow: 0 10px 28px rgba(36, 70, 56, 0.06);
+}
+
+.fnp-pdp-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.fnp-pdp-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f7f4ec;
+}
+
+.fnp-pdp-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.fnp-pdp-slide-caption {
+  position: absolute;
+  top: 13px;
+  right: 60px;
+  z-index: 3;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  color: var(--fnp-green-900);
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  pointer-events: none;
+}
+
+.fnp-pdp-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(230, 224, 212, 0.9);
+  color: var(--fnp-green-900);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: background 0.16s, transform 0.16s;
+}
+
+.fnp-pdp-nav-arrow:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.fnp-pdp-nav-arrow.is-prev {
+  left: 9px;
+}
+
+.fnp-pdp-nav-arrow.is-next {
+  right: 9px;
+}
+
+.fnp-pdp-counter-pill {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 4;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(24, 34, 28, 0.42);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+/* Liquid Morphing Pagination Dots */
+@keyframes yasLiquidMorph {
+  0% {
+    transform: scaleX(0.75) scaleY(1.2);
+  }
+  50% {
+    transform: scaleX(1.12) scaleY(0.84);
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+.fnp-liquid-dots {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 3.5px 8px;
+  border-radius: 999px;
+  background: rgba(24, 34, 28, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.fnp-liquid-dot {
+  width: 4.5px;
+  height: 4.5px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.56);
+  transition: width 0.44s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.26s ease, box-shadow 0.26s ease;
+}
+
+.fnp-liquid-dot:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.fnp-liquid-dot.active {
+  width: 18px;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  animation: yasLiquidMorph 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Clickable Miniature Image Dots / Thumbnails Strip (Tighter top & inter-thumbnail gap!) */
+.fnp-pdp-thumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 5px;
+  direction: ltr;
+  overflow-x: auto;
+  padding: 1px 2px 3px;
+  scrollbar-width: none;
+}
+
+.fnp-pdp-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.fnp-pdp-thumb {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f7f4ec;
+  border: 1.5px solid #e7e1d4;
+  opacity: 0.68;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+.fnp-pdp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fnp-pdp-thumb:hover {
+  opacity: 0.92;
+}
+
+.fnp-pdp-thumb.active {
+  opacity: 1;
+  border-color: var(--fnp-green-800);
+  border-width: 2px;
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(36, 70, 56, 0.15);
+}
+
+/* Variant Colors + Variant Color Images System */
+.fnp-variant-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fnp-variant-selected-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--fnp-green-800);
+}
+
+.fnp-color-swatches-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.fnp-color-dot-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px #d7d0c3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s, box-shadow 0.16s;
+}
+
+.fnp-color-dot-btn.active {
+  box-shadow: 0 0 0 2.2px var(--fnp-green-800);
+  transform: scale(1.1);
+}
+
+.fnp-color-img-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.fnp-color-img-card {
+  position: relative;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1.5px solid var(--fnp-border);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  transition: border-color 0.16s, background 0.16s, transform 0.16s, box-shadow 0.16s;
+}
+
+.fnp-color-img-card:hover {
+  border-color: #b7cab9;
+  transform: translateY(-1px);
+}
+
+.fnp-color-img-card.active {
+  border-color: var(--fnp-green-800);
+  background: #f4f8f5;
+  box-shadow: 0 5px 14px rgba(36, 70, 56, 0.1);
+}
+
+.fnp-color-img-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f7f4ec;
+}
+
+.fnp-color-img-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fnp-color-swatch-badge {
+  position: absolute;
+  bottom: 5px;
+  inset-inline-end: 5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+.fnp-color-check {
+  position: absolute;
+  top: 5px;
+  inset-inline-start: 5px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--fnp-green-800);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fnp-color-img-card strong {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--fnp-green-900);
+  line-height: 1.2;
+}
+
+.fnp-color-img-card small {
+  font-size: 10px;
+  color: var(--fnp-ink-500);
+}
+
+/* Variant Material / Planter / Wrap Finish Chips */
+.fnp-finish-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fnp-finish-pill {
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--fnp-border);
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fnp-ink-700);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.16s;
+}
+
+.fnp-finish-pill.active {
+  border-color: var(--fnp-green-800);
+  background: #f4f8f5;
+  color: var(--fnp-green-900);
+}
+
+/* PDP Quantity + CTA Bar */
+.fnp-pdp-buy-bar {
+  display: grid;
+  grid-template-columns: auto 1.25fr 0.9fr;
+  gap: 10px;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.fnp-pdp-qty-stepper {
+  height: 46px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--fnp-border);
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  direction: ltr;
+}
+
+.fnp-pdp-qty-stepper button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  background: #f3f6f3;
+  color: var(--fnp-green-900);
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fnp-pdp-qty-stepper span {
+  min-width: 18px;
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--fnp-green-900);
+}
+
+/* Sticky Foreground Purchase Dock (Replaces/hides bottom bar & overlaps footer on Single Product!) */
+.fnp-pdp-foreground-dock {
+  display: none;
+}
+
+@container fnpstore (max-width: 649px) {
+  .fnp-pdp-inline-buy {
+    display: none !important;
+  }
+
+  .fnp-pdp-foreground-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 115;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid #e4ddd0;
+    box-shadow: 0 -10px 28px rgba(21, 45, 34, 0.13);
+    padding: 10px 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .fnp-pdp-dock-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .fnp-pdp-dock-price {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .fnp-pdp-dock-price small {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--fnp-ink-500);
+  }
+
+  .fnp-pdp-dock-price-nums {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .fnp-pdp-dock-price-nums strong {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--fnp-green-900);
+    white-space: nowrap;
+  }
+
+  .fnp-pdp-dock-price-nums del {
+    font-size: 12px;
+    color: var(--fnp-ink-400);
+    white-space: nowrap;
+  }
+
+  .fnp-pdp-dock-actions {
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 8px;
+  }
+}
+
+.fnp-pdp-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fnp-pdp-title {
+  margin: 0;
+  font-size: clamp(21px, 2.4vw, 28px);
+  font-weight: 800;
+  color: var(--fnp-green-900);
+  line-height: 1.3;
+}
+
+.fnp-pdp-price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fnp-pdp-price-row strong {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--fnp-ink-900);
+}
+
+.fnp-pdp-price-row del {
+  font-size: 15px;
+  color: var(--fnp-ink-400);
+}
+
+.fnp-save-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff4ef;
+  border: 1px solid #ebd0c3;
+  color: #a04928;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.fnp-option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fnp-option-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--fnp-green-900);
+}
+
+.fnp-size-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fnp-size-pill {
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--fnp-border);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.15s;
+}
+
+.fnp-size-pill.active {
+  border-color: var(--fnp-green-800);
+  background: #f4f8f5;
+  box-shadow: 0 3px 10px rgba(36, 70, 56, 0.08);
+}
+
+.fnp-size-pill strong {
+  font-size: 12.5px;
+  color: var(--fnp-green-900);
+}
+
+.fnp-size-pill small {
+  font-size: 11px;
+  color: var(--fnp-ink-500);
+}
+
+.fnp-gift-card-box {
+  background: #f9f6f0;
+  border: 1px solid #e7dfd1;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fnp-gift-card-box textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #dfd7c7;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  resize: none;
+  background: #ffffff;
+}
+
+.fnp-care-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fnp-care-chip {
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--fnp-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fnp-care-chip strong {
+  font-size: 12px;
+  color: var(--fnp-green-900);
+}
+
+.fnp-care-chip span {
+  font-size: 11px;
+  color: var(--fnp-ink-500);
+}
+
+.fnp-pdp-cta-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.fnp-btn-outline-green {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--fnp-green-800);
+  background: #ffffff;
+  color: var(--fnp-green-800);
+  font-size: 13.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.fnp-btn-outline-green:hover {
+  background: #f2f7f4;
+}
+
+/* --- SCREEN 4 & 5: السلة (Bag) & إتمام الطلب (Checkout) --- */
+.fnp-cart-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.fnp-free-ship-bar {
+  background: #f9f6f0;
+  border: 1px solid #e7dfd1;
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+}
+
+.fnp-free-ship-track {
+  margin-top: 8px;
+  height: 7px;
+  border-radius: 999px;
+  background: #e5dfd2;
+  overflow: hidden;
+}
+
+.fnp-free-ship-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #244638, #4b8366);
+  transition: width 0.25s ease;
+}
+
+.fnp-cart-card {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 13px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--fnp-border);
+  margin-bottom: 10px;
+}
+
+.fnp-cart-card img {
+  width: 84px;
+  height: 84px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #f7f4ec;
+}
+
+.fnp-summary-box {
+  background: #f9f6f0;
+  border: 1px solid #e7dfd1;
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fnp-summary-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--fnp-ink-700);
+}
+
+.fnp-summary-total {
+  padding-top: 12px;
+  border-top: 1px solid #dfd7c8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--fnp-green-900);
+}
+
+.fnp-addons-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.fnp-addon-mini {
+  background: #ffffff;
+  border: 1px solid var(--fnp-border);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fnp-addon-mini img {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Official CheckoutSteps.tsx progress pill bar */
+.fnp-checkout-steps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 1px solid var(--fnp-border);
+  border-radius: 14px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.fnp-checkout-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--fnp-ink-500);
+  font-weight: 600;
+}
+
+.fnp-checkout-step.active {
+  color: var(--fnp-green-900);
+  font-weight: 800;
+}
+
+.fnp-checkout-step b {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #eef2ee;
+  color: var(--fnp-ink-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+.fnp-checkout-step.active b {
+  background: var(--fnp-green-800);
+  color: #ffffff;
+}
+
+.fnp-checkout-line {
+  flex: 1;
+  height: 2px;
+  background: #e6e2d8;
+  max-width: 60px;
+}
+
+.fnp-form-card {
+  background: #ffffff;
+  border: 1px solid var(--fnp-border);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.fnp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fnp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fnp-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fnp-ink-700);
+}
+
+.fnp-field input,
+.fnp-field select {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #dad5c9;
+  background: #fcfbf9;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--fnp-ink-900);
+}
+
+.fnp-slot-option,
+.fnp-pay-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--fnp-border);
+  background: #ffffff;
+  text-align: start;
+}
+
+.fnp-slot-option.active,
+.fnp-pay-option.active {
+  border-color: var(--fnp-green-800);
+  background: #f4f8f5;
+}
+
+/* --- SCREEN 7: حسابي & طلباتي (Private-Banking Guilloché VIP Card & Order Tracker) --- */
+.fnp-vip-bank-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(138deg, #0f241b 0%, #1d4132 38%, #275240 53%, #11281e 100%);
+  border: 1px solid rgba(228, 199, 142, 0.48);
+  box-shadow:
+    0 18px 42px rgba(15, 36, 27, 0.26),
+    inset 0 1px 0 rgba(255, 243, 212, 0.28),
+    inset 0 0 0 1px rgba(223, 196, 141, 0.12);
+  color: #ffffff;
+  padding: 22px 24px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  isolation: isolate;
+}
+
+.fnp-vip-bank-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(232, 203, 143, 0.17) 0%, transparent 52%),
+    radial-gradient(circle at 86% 85%, rgba(108, 168, 134, 0.22) 0%, transparent 54%),
+    linear-gradient(115deg, transparent 24%, rgba(235, 208, 152, 0.09) 46%, rgba(255, 247, 224, 0.16) 50%, rgba(235, 208, 152, 0.07) 54%, transparent 74%);
+}
+
+.fnp-vip-guilloche {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.fnp-vip-top,
+.fnp-vip-mid,
+.fnp-vip-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.fnp-vip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fnp-vip-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fnp-vip-brand-wrap img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+.fnp-vip-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(232, 203, 144, 0.24), rgba(189, 151, 84, 0.14));
+  border: 1px solid rgba(235, 207, 150, 0.55);
+  color: #f7e3b5;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+}
+
+.fnp-vip-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.fnp-vip-chip-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  direction: ltr;
+}
+
+.fnp-vip-holder {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.fnp-account-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(235, 208, 152, 0.24), rgba(255, 255, 255, 0.08));
+  border: 1.5px solid rgba(233, 204, 146, 0.78);
+  color: #f9e6bc;
+  font-size: 19px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.fnp-vip-name {
+  margin: 2px 0 3px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.fnp-vip-serial {
+  font-family: 'Cinzel', 'Courier New', monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+  color: rgba(247, 227, 181, 0.9);
+  direction: ltr;
+  display: inline-block;
+}
+
+.fnp-vip-bottom {
+  padding-top: 14px;
+  border-top: 1px solid rgba(232, 203, 144, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.fnp-vip-points-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fnp-vip-points-block small {
+  font-size: 11px;
+  color: #e9d3a3;
+  font-weight: 700;
+}
+
+.fnp-vip-points-block strong {
+  font-size: 19px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #fff6df 0%, #e7c680 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fnp-vip-perks-pill {
+  padding: 7px 13px;
+  border-radius: 12px;
+  background: rgba(12, 28, 21, 0.44);
+  border: 1px solid rgba(232, 203, 144, 0.34);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.fnp-vip-perks-pill span {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #f8e7bf;
+}
+
+.fnp-vip-perks-pill small {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.8px;
+}
+
+.fnp-account-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.fnp-account-menu {
+  background: #f9f6f0;
+  border: 1px solid #e7dfd1;
+  border-radius: 16px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fnp-account-menu button {
+  padding: 10px 12px;
+  border-radius: 11px;
+  text-align: start;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fnp-ink-700);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fnp-account-menu button.active {
+  background: var(--fnp-green-800);
+  color: #ffffff;
+}
+
+.fnp-order-card {
+  background: #ffffff;
+  border: 1px solid var(--fnp-border);
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fnp-tracker-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.fnp-tracker-node {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fnp-tracker-bar {
+  height: 5px;
+  border-radius: 99px;
+  background: #e6e2d8;
+}
+
+.fnp-tracker-node.done .fnp-tracker-bar {
+  background: var(--fnp-green-800);
+}
+
+.fnp-tracker-node.current .fnp-tracker-bar {
+  background: #a04928;
+}
+
+.fnp-tracker-node span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--fnp-ink-500);
+}
+
+.fnp-tracker-node.done span,
+.fnp-tracker-node.current span {
+  color: var(--fnp-green-900);
+}
+
+/* Responsive adjustments inside @container fnpstore */
+@container fnpstore (max-width: 1023px) {
+  .fnp-dept-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fnp-nurseries-row {
+    grid-template-columns: 1fr;
+  }
+  .fnp-pdp-layout,
+  .fnp-cart-layout,
+  .fnp-account-layout {
+    grid-template-columns: 1fr;
+  }
+  .fnp-addons-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container fnpstore (max-width: 649px) {
+  .fnp-intro-banner {
+    padding: 14px 15px;
+    margin-bottom: 14px;
+  }
+  .fnp-dept-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .fnp-dept-card {
+    padding: 8px 9px;
+    gap: 9px;
+  }
+  .fnp-dept-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+  .fnp-dept-meta strong {
+    font-size: 12.5px;
+  }
+  .fnp-dept-meta span {
+    font-size: 10.5px;
+  }
+  .fnp-care-trio {
+    grid-template-columns: 1fr;
+  }
+  /* Edge-to-edge full-bleed Single Product cover on Mobile (zero wasted left/right white margin!) */
+  .fnp-pdp-carousel {
+    margin-inline: -8px;
+    width: calc(100% + 16px);
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
+  }
+  .fnp-pdp-nav-arrow {
+    width: 33px;
+    height: 33px;
+  }
+  .fnp-pdp-nav-arrow.is-prev {
+    left: 8px;
+  }
+  .fnp-pdp-nav-arrow.is-next {
+    right: 8px;
+  }
+  .fnp-pdp-thumb {
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+  }
+  .fnp-color-img-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .fnp-color-img-card {
+    padding: 5px 4px;
+  }
+  .fnp-color-img-card strong {
+    font-size: 10.5px;
+  }
+  .fnp-pdp-buy-bar {
+    grid-template-columns: auto 1fr;
+  }
+  .fnp-pdp-buy-bar .fnp-pdp-buy-now {
+    grid-column: 1 / -1;
+  }
+  .fnp-pdp-cta-row {
+    grid-template-columns: 1fr;
+  }
+  .fnp-cart-card {
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .fnp-cart-card img {
+    width: 68px;
+    height: 68px;
+  }
+  .fnp-cart-card-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px dashed #ece6da;
+  }
+  .fnp-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .fnp-account-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .fnp-account-menu button {
+    white-space: nowrap;
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  .fnp-tracker-node span {
+    font-size: 10px;
+  }
+  .fnp-vip-bank-card {
+    padding: 18px 16px 16px;
+    gap: 14px;
+    border-radius: 20px;
+  }
+  .fnp-vip-name {
+    font-size: 17.5px;
+  }
+  .fnp-vip-serial {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+  .fnp-vip-perks-pill {
+    align-items: flex-start;
+  }
+}
+
+
+/* ==========================================================================
+   PRODUCTION ADAPTATIONS (React port)
+   ========================================================================== */
+[dir="rtl"] .fnp-dir-icon { transform: scaleX(-1); }
+.fnp-caret-closed { transform: rotate(90deg); }
+[dir="rtl"] .fnp-caret-closed { transform: rotate(-90deg); }
+.fnp-store ul.fnp-trust-row { list-style: none; margin-block: 0; }
+.fnp-pcard-media { display: block; width: 100%; height: 100%; }
+.fnp-pcard-stepper output { min-width: 18px; text-align: center; font-size: 13px; font-weight: 800; }
+.fnp-pcard-plus:disabled { opacity: .45; cursor: not-allowed; }
+.fnp-pcard-title a { color: inherit; }
+.fnp-pcard-unavailable { font-size: 12.5px; font-weight: 700; color: var(--fnp-ink-500); }
+.fnp-pcard-error { margin-top: 4px; font-size: 12px; color: var(--yas-terracotta); }
+.fnp-empty { grid-column: 1 / -1; padding: 28px 0; text-align: center; color: var(--fnp-ink-500); }
+/* Larger hit area for the slim carousel dots */
+.fnp-mint-dot, .fnp-liquid-dot { position: relative; }
+.fnp-mint-dot::after, .fnp-liquid-dot::after { content: ''; position: absolute; inset: -10px -3px; }
+.fnp-inline-video-solo { grid-template-columns: 1fr; }
+.fnp-promo-title { margin: 0; }
+.fnp-loc-pill .fnp-loc-select { appearance: none; }
+/* Neutralise the approved design's global form-field rule inside the template */
+.yasminat-site .fnp-store .fnp-search input[type="search"] { min-height: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.fnp-pcard-soldout { color: var(--yas-terracotta) !important; font-weight: 700; }
+/* Product page */
+.fnp-pdp-heart { top: 12px; right: 12px; left: auto; width: 38px; height: 38px; z-index: 4; }
+.fnp-breadcrumb a { font-weight: 600; color: var(--fnp-ink-500); }
+.fnp-breadcrumb a:hover { color: var(--fnp-green-800); text-decoration: underline; }
+.fnp-crumb { display: inline-flex; align-items: center; gap: 6px; }
+.fnp-pdp-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.fnp-pdp-seller { margin: 0; }
+.fnp-pdp-eta { font-size: 12.5px; }
+.fnp-stock-note { font-size: 11.5px; font-weight: 700; color: var(--fnp-green-700); }
+.fnp-stock-note.is-out { color: var(--yas-terracotta); }
+.fnp-pdp-description { font-size: 13.5px; line-height: 1.72; color: var(--fnp-ink-700); }
+.fnp-store fieldset.fnp-option-group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fnp-store legend.fnp-variant-head { width: 100%; padding: 0; margin-bottom: 10px; }
+.fnp-pdp-add { height: 46px; justify-content: center; font-size: 14px; }
+.fnp-pdp-buy-now { height: 46px; }
+.fnp-pdp-add:disabled, .fnp-pdp-buy-now:disabled { opacity: .5; cursor: not-allowed; }
+.fnp-size-pill:disabled, .fnp-finish-pill:disabled, .fnp-color-dot-btn:disabled, .fnp-color-img-card:disabled { opacity: .4; cursor: not-allowed; }
+.fnp-pdp-qty-stepper output { min-width: 22px; text-align: center; font-weight: 800; }
+.fnp-compare-btn { align-self: flex-start; }
+.yasminat-site .fnp-store [data-testid="product-details-page"] { max-width: none; margin: 0 0 32px; gap: 32px; }
+.fnp-related { margin-top: 36px; }
