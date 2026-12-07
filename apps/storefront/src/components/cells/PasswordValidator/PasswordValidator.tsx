@@ -6,6 +6,7 @@ import { CheckCircle } from '@medusajs/icons';
 
 import { Card } from '@/components/atoms';
 import { cn } from '@/lib/utils';
+import {useYasminat} from '@/components/yasminat/Provider';
 
 function validatePassword(password: string) {
   const errors = {
@@ -58,6 +59,7 @@ export const PasswordValidator = ({
       symbol: validation.errors.noSymbol
     });
   }, [password]);
+  const {tr} = useYasminat();
   return (
     <Card className="p-4">
       <p
@@ -66,7 +68,7 @@ export const PasswordValidator = ({
           newPasswordError['8chars'] ? 'text-red-700' : 'text-green-700'
         )}
       >
-        <CheckCircle /> At least 8 characters
+        <CheckCircle /> {tr('8 أحرف على الأقل', 'At least 8 characters')}
       </p>
       <p
         className={cn(
@@ -74,7 +76,7 @@ export const PasswordValidator = ({
           newPasswordError['lower'] ? 'text-red-700' : 'text-green-700'
         )}
       >
-        <CheckCircle /> One lowercase letter
+        <CheckCircle /> {tr('حرف صغير واحد', 'One lowercase letter')}
       </p>
       <p
         className={cn(
@@ -82,7 +84,7 @@ export const PasswordValidator = ({
           newPasswordError['upper'] ? 'text-red-700' : 'text-green-700'
         )}
       >
-        <CheckCircle /> One uppercase letter
+        <CheckCircle /> {tr('حرف كبير واحد', 'One uppercase letter')}
       </p>
       <p
         className={cn(
@@ -90,7 +92,7 @@ export const PasswordValidator = ({
           newPasswordError['digit'] ? 'text-red-700' : 'text-green-700'
         )}
       >
-        <CheckCircle /> One number
+        <CheckCircle /> {tr('رقم واحد', 'One number')}
       </p>
       <p
         className={cn(
@@ -98,7 +100,7 @@ export const PasswordValidator = ({
           newPasswordError['symbol'] ? 'text-red-700' : 'text-green-700'
         )}
       >
-        <CheckCircle /> One special character
+        <CheckCircle /> {tr('رمز خاص واحد', 'One special character')}
       </p>
     </Card>
   );

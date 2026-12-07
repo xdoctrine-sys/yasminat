@@ -11,7 +11,6 @@ import { fetchHeroBanners } from '@/lib/data/hero-banners';
 import { LoginForm } from './LoginForm/LoginForm';
 import { Modal } from './Modal/Modal';
 import { NavbarSearch } from './NavbarSearch/NavbarSearch';
-import { ParcelAccordion } from './ParcelAccordion/ParcelAccordion';
 import { PrimeCategoryNavbar } from './PrimeCategoryNavbar/PrimeCategoryNavbar';
 import { ProductCarouselIndicator } from './ProductCarouselIndicator/ProductCarouselIndicator';
 import ProductListingLoadingView from './ProductListingLoadingView/ProductListingLoadingView';
@@ -58,7 +57,6 @@ export {
   LoginForm,
   RegisterForm,
   UserNavigation,
-  ParcelAccordion,
   AddressForm,
   ProfileDetails,
   ProductListingLoadingView,

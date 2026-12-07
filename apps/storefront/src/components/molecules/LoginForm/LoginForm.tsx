@@ -1,5 +1,6 @@
 'use client';
-import {ApprovedBreadcrumb} from '@/components/yasminat/approved/Breadcrumb';
+import {FnpBreadcrumb} from '@/components/yasminat/fnp/FnpBreadcrumb';
+import {FnpIntro} from '@/components/yasminat/fnp/FnpIntro';
 import {useYasminat} from '@/components/yasminat/Provider';
 
 import { useState } from 'react';
@@ -83,7 +84,7 @@ const Form = () => {
 
   return (
     <main
-      className="screen-content container"
+      className="fnp-wrap fnp-screen-body fnp-auth"
       data-testid="login-page"
     >
       <div className="auth-layout">
@@ -99,9 +100,9 @@ const Form = () => {
           className="auth-content"
           data-testid="login-form-container"
         >
-          <ApprovedBreadcrumb name={tr('تسجيل الدخول','Sign in')}/><div className="auth-intro"><h2>{tr('تسجيل الدخول','Sign in')}</h2><p>{tr('حيّاك في ياسمينات، ادخل بحسابك.','Welcome to Yasminat. Sign in to your account.')}</p></div>
+          <FnpBreadcrumb crumbs={[{name: 'الرئيسية', nameEn: 'Home', path: '/'}, {name: 'تسجيل الدخول', nameEn: 'Sign in', path: '/login'}]} /><FnpIntro eyebrow="YOUR YASMINAT CORNER" title={tr('تسجيل الدخول','Sign in')} copy={tr('حيّاك في ياسمينات، ادخل بحسابك.','Welcome to Yasminat. Sign in to your account.')} />
           <form
-            onSubmit={handleSubmit(submit)} className="auth-form"
+            onSubmit={handleSubmit(submit)} className="auth-form fnp-form-card"
             data-testid="login-form"
           >
             <div className="space-y-4">

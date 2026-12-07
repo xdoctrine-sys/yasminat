@@ -19,7 +19,7 @@ export function useSection() {
   if (path === '/') return 'home';
   if (path.startsWith('/cart') || path.startsWith('/checkout')) return 'cart';
   if (path.startsWith('/favorites')) return 'favorites';
-  if (path.startsWith('/user') || path.startsWith('/account')) return 'account';
+  if (/^\/(user|account|login|register|forgot-password|reset-password)/.test(path)) return 'account';
   return 'categories';
 }
 

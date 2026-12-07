@@ -1,5 +1,6 @@
 "use client"
-import {ApprovedBreadcrumb} from '@/components/yasminat/approved/Breadcrumb';
+import {FnpBreadcrumb} from '@/components/yasminat/fnp/FnpBreadcrumb';
+import {FnpIntro} from '@/components/yasminat/fnp/FnpIntro';
 import {useYasminat} from '@/components/yasminat/Provider';
 import {
   FieldError,
@@ -78,12 +79,9 @@ const Form = () => {
   }
 
   return (
-    <main className="screen-content container" data-testid="register-page">
-      <div className="auth-layout" data-testid="register-form-container"><ApprovedBreadcrumb name={tr('إنشاء حساب جديد','Create account')}/><div className="auth-intro">
-        <h2>
-          {tr('إنشاء حساب','Create account')}
-        </h2><p>{tr('سجّل بيانات حسابك في ياسمينات.','Create your Yasminat account.')}</p></div>
-        <form className="auth-form" onSubmit={handleSubmit(submit)} data-testid="register-form">
+    <main className="fnp-wrap fnp-screen-body fnp-auth" data-testid="register-page">
+      <div className="auth-layout" data-testid="register-form-container"><FnpBreadcrumb crumbs={[{name: 'الرئيسية', nameEn: 'Home', path: '/'}, {name: 'إنشاء حساب جديد', nameEn: 'Create account', path: '/register'}]} /><FnpIntro eyebrow="YOUR YASMINAT CORNER" title={tr('إنشاء حساب','Create account')} copy={tr('سجّل بيانات حسابك في ياسمينات.','Create your Yasminat account.')} />
+        <form className="auth-form fnp-form-card" onSubmit={handleSubmit(submit)} data-testid="register-form">
           <div className="flex flex-col md:flex-row gap-4 mb-4">
             <LabeledInput
               className="md:w-1/2"
@@ -147,7 +145,7 @@ const Form = () => {
         </form>
       </div>
       <div className="auth-switch auth-layout">
-        <h2 className="heading-md text-primary uppercase mb-8">
+        <h2>
           {tr('عندك حساب؟','Already have an account?')}
         </h2>
         <Link href="/login" data-testid="register-login-link">
