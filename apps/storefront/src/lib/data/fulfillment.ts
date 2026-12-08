@@ -13,7 +13,9 @@ export const listCartShippingMethods = async (cartId: string, is_return: boolean
   return (sdk.store.shippingOptions
     .query({
       cart_id: cartId,
-      fields: '+service_zone.fulfillment_set.type,*service_zone.fulfillment_set.location.address',
+      // The store route rejects relations deeper than 3 levels (400); the location
+      // address is already part of the route's default fields.
+      fields: '+service_zone.fulfillment_set.type',
       fetchOptions: {
         headers: { ...(await getAuthHeaders()) },
         next,
