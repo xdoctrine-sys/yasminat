@@ -1,62 +1,19 @@
+import { pageMetadata, seoContext } from "@/lib/helpers/seo"
 import {FnpCatalog} from '@/components/yasminat/fnp/FnpCatalog'
 import {fnpCatalogProps} from '@/components/yasminat/fnp/loaders'
 
-import { headers } from "next/headers"
 import type { Metadata } from "next"
-import { listRegions } from "@/lib/data/regions"
-import {
-  buildHreflangAlternates,
-  getStorefrontLocales,
-} from "@/lib/helpers/hreflang"
 
 export const revalidate = 60
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
-  const { locale } = await params
-  const headersList = await headers()
-  const host = headersList.get("host")
-  const protocol = headersList.get("x-forwarded-proto") || "https"
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`
-
-  let locales: string[] = []
-  try {
-    locales = getStorefrontLocales(await listRegions())
-  } catch {
-    locales = [locale]
-  }
-
-  const { canonical, languages } = buildHreflangAlternates({
-    baseUrl,
+export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
+  const ctx = await seoContext((await params).locale)
+  const ar = ctx.language === "ar"
+  return pageMetadata(ctx, {
     path: "/categories",
-    locale,
-    locales,
+    title: ar ? "كل المنتجات" : "All products",
+    description: ar ? "تصفح كل النباتات والأصص والديكور على ياسمينات، مع التوصيل في قطر." : "Browse every plant, pot and decor item on Yasminat, delivered across Qatar.",
   })
-
-  const title = "All Products"
-  const description = `Browse all products on ${
-    process.env.NEXT_PUBLIC_SITE_NAME || "our store"
-  }`
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical,
-      languages,
-    },
-    robots: { index: true, follow: true },
-    openGraph: {
-      title: `${title} | ${process.env.NEXT_PUBLIC_SITE_NAME || "Storefront"}`,
-      description,
-      url: canonical,
-      siteName: process.env.NEXT_PUBLIC_SITE_NAME || "Storefront",
-      type: "website",
-    },
-  }
 }
 
 export default async function AllCategories({params, searchParams}: {params: Promise<{locale: string}>; searchParams: Promise<Record<string, string | string[] | undefined>>}) {

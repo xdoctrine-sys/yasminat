@@ -1,3 +1,4 @@
+import { withLanguage } from './language';
 export type CatalogCrumb = { name: string; nameEn?: string; path: string };
 type Category = { id: string; name: string; handle: string; parent_category_id?: string | null; metadata?: Record<string, unknown> | null };
 
@@ -27,7 +28,7 @@ export function breadcrumbJsonLd(items: CatalogCrumb[], baseUrl: string, locale:
     '@type': 'BreadcrumbList',
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem', position: index + 1, name: crumbName(item, language),
-      item: `${baseUrl.replace(/\/+$/, '')}/${encodeURIComponent(locale)}${item.path === '/' ? '' : item.path}`,
+      item: withLanguage(`${baseUrl.replace(/\/+$/, '')}/${encodeURIComponent(locale)}${item.path === '/' ? '' : item.path}`, language),
     })),
   };
 }

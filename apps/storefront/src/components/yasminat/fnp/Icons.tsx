@@ -26,6 +26,17 @@ import {AddIcon} from '@solar-icons/react/linear/add';
 import {MinusIcon} from '@solar-icons/react/linear/minus';
 import {CheckIcon} from '@solar-icons/react/linear/check';
 import {CloseIcon} from '@solar-icons/react/linear/close';
+import {Sun2Icon} from '@solar-icons/react/broken/sun-2';
+import {WaterdropIcon} from '@solar-icons/react/broken/waterdrop';
+import {TemperatureIcon} from '@solar-icons/react/broken/temperature';
+import {CloudRainIcon} from '@solar-icons/react/broken/cloud-rain';
+import {PawPrintIcon} from '@solar-icons/react/broken/paw-print';
+import {HandHeartIcon} from '@solar-icons/react/broken/hand-heart';
+import {RulerAngularIcon} from '@solar-icons/react/broken/ruler-angular';
+import {BoxMinimalisticIcon} from '@solar-icons/react/broken/box-minimalistic';
+import {Home2Icon} from '@solar-icons/react/broken/home-2';
+import {DangerCircleIcon} from '@solar-icons/react/broken/danger-circle';
+import {DocumentTextIcon} from '@solar-icons/react/broken/document-text';
 import {HomeIcon as HomeBold} from '@solar-icons/react/bold/home';
 import {Widget3Icon as Widget3Bold} from '@solar-icons/react/bold/widget-3';
 import {BagSmileIcon as BagSmileBold} from '@solar-icons/react/bold/bag-smile';
@@ -40,6 +51,9 @@ const LINE = {
   search: MagnifierIcon, globe: GlobalIcon, tag: TagIcon, store: ShopIcon, truck: TruckIcon, leaf: LeafIcon,
   clock: ClockCircleIcon, arrow: ArrowRightIcon, next: AltArrowRightIcon, prev: AltArrowLeftIcon, caretDown: AltArrowDownIcon,
   play: PlayIcon, pause: PauseIcon, plus: AddIcon, minus: MinusIcon, check: CheckIcon, close: CloseIcon,
+  // Product guide facts (see lib/helpers/product-guide.ts).
+  sun: Sun2Icon, water: WaterdropIcon, temperature: TemperatureIcon, humidity: CloudRainIcon, pet: PawPrintIcon, level: HandHeartIcon,
+  size: RulerAngularIcon, material: BoxMinimalisticIcon, place: Home2Icon, warning: DangerCircleIcon, manual: DocumentTextIcon,
 } satisfies Record<string, SolarIcon>;
 // "fill" = the bold (solid) version, used for active tabs and saved favourites.
 const BOLD: Partial<Record<keyof typeof LINE, SolarIcon>> = {home: HomeBold, grid: Widget3Bold, bag: BagSmileBold, heart: HeartBold, user: UserRoundedBold, play: PlayBold};

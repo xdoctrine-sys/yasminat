@@ -2,6 +2,7 @@ import { HttpTypes } from '@medusajs/types';
 import { NextRequest, NextResponse } from 'next/server';
 
 import { PROTECTED_ROUTES } from './lib/constants';
+import { LANGUAGE_HEADER } from './lib/helpers/language';
 import { isTokenExpired } from './lib/helpers/token';
 
 const BACKEND_URL = process.env.MEDUSA_BACKEND_URL;
@@ -154,6 +155,20 @@ export async function middleware(request: NextRequest) {
   }
 
   const { pathname } = request.nextUrl;
+
+  // `?lang=en|ar` makes each language addressable by URL (hreflang / crawlers have no
+  // cookie). It wins over the cookie for this request and becomes the visitor's choice.
+  const langParam = request.nextUrl.searchParams.get('lang');
+  const lang = langParam === 'en' || langParam === 'ar' ? langParam : null;
+  const next = () => {
+    if (!lang) return NextResponse.next();
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set(LANGUAGE_HEADER, lang);
+    const res = NextResponse.next({ request: { headers: requestHeaders } });
+    res.cookies.set('yasminat-language', lang, { path: '/', sameSite: 'lax', maxAge: 31536000 });
+    return res;
+  };
+
   const cacheIdCookie = request.cookies.get('_medusa_cache_id');
   const cacheId = cacheIdCookie?.value || crypto.randomUUID();
 
@@ -180,10 +195,10 @@ export async function middleware(request: NextRequest) {
   }
 
   if (looksLikeLocale && cacheIdCookie) {
-    return NextResponse.next();
+    return next();
   }
 
-  let response = NextResponse.next();
+  let response = next();
 
   if (!cacheIdCookie) {
     response.cookies.set('_medusa_cache_id', cacheId, {

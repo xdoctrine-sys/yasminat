@@ -30,7 +30,12 @@ export function YasminatProvider({children, initialLanguage}: {children: ReactNo
     const next = language === 'ar' ? 'en' : 'ar';
     document.cookie = `yasminat-language=${next}; Path=/; SameSite=Lax; Max-Age=31536000`;
     setLanguage(next);
-    router.refresh();
+    // A `?lang=` in the URL would override the cookie on the next request: keep it in step.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', next);
+      router.replace(url.pathname + url.search, {scroll: false});
+    } else router.refresh();
   };
   const toggleFavorite = (id: string) => setFavorites(previous => {
     const next = previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id].slice(-100);
