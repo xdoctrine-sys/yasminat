@@ -3748,5 +3748,5 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
 /* No static thought bubbles beside the mascot; pause/resume lives in its panel */
 .fnp-store .mascot-dock .dock-quiet { display: none !important; }
 .dock-motion-toggle { display: inline-flex; align-items: center; justify-content: center; margin-top: 8px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--fnp-green-800, #244638); color: var(--fnp-green-800, #244638); background: #fff; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-/* Desktop: header/nav stay full width; the page body is centred at max-width "lg" (1024px) */
-#fnp-main .fnp-wrap, #fnp-main .yas-approved.fnp-legacy { max-width: 1024px !important; margin-inline: auto; }
+/* Desktop: header/nav stay full width; the page body and the footer's content (not its green band) are centred at max-width "lg" (1024px) */
+#fnp-main .fnp-wrap, #fnp-main .yas-approved.fnp-legacy, .fnp-footer > .fnp-wrap { max-width: 1024px !important; margin-inline: auto; }
