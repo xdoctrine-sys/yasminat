@@ -26,7 +26,7 @@ export const paymentInfoMap: Record<
     icon: <CreditCard />,
   },
   pp_system_default: {
-    title: "Manual Payment",
+    title: "الدفع عند الاستلام · Cash on delivery",
     icon: <Cash />,
   },
 }

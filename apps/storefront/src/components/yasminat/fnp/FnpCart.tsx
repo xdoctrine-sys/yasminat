@@ -37,7 +37,8 @@ export function FnpCart() {
             {groups.map(group => <section key={group.id} className="fnp-cart-group" aria-label={sellerName((group.items[0] as Line).offer?.seller, language) || tr('ياسمينات', 'Yasminat')}>
               {groups.length > 1 && <header className="fnp-cart-group-head"><FnpIcon name="store" size={16} /><strong>{sellerName((group.items[0] as Line).offer?.seller, language) || tr('ياسمينات', 'Yasminat')}</strong><small>{tr('توصيل مستقل من هذا المتجر', 'Delivered separately by this store')}</small></header>}
               {(group.items as Line[]).map(item => {
-                const options = Object.entries(item.variant_option_values || {}).filter(([k]) => k !== '__default__');
+                const fromVariant = (item.variant?.options || []).map(o => [o.option?.title || o.option_id || '', o.value] as [string, unknown]);
+                const options = (fromVariant.length ? fromVariant : Object.entries(item.variant_option_values || {})).filter(([k, v]) => k !== '__default__' && v !== '__default__');
                 const href = `/products/${item.product_handle}`;
                 return <article className="fnp-cart-card" key={item.id} data-testid={`cart-item-${item.id}`}>
                   <LocalizedClientLink href={href} tabIndex={-1} aria-hidden="true"><img src={item.thumbnail || '/images/placeholder.svg'} alt="" width={84} height={84} /></LocalizedClientLink>
