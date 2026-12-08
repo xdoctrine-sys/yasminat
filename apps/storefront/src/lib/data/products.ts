@@ -198,6 +198,24 @@ export const getProductByHandle = async (handle: string, regionId: string) => {
   ).then(({ products }) => products[0]);
 };
 
+/** Product ids that the given sellers have offers on (via `/store/offers`, which filters by seller). */
+const productIdsForSellers = async (sellerId: string | string[]): Promise<string[]> => {
+  const ids = new Set<string>();
+  const limit = 500;
+  for (let offset = 0; offset < 5000; offset += limit) {
+    const page = await (sdk.store.offers.query({
+      seller_id: sellerId,
+      fields: 'id,product_id',
+      limit,
+      offset,
+      fetchOptions: { headers: { ...(await getAuthHeaders()) }, cache: 'no-cache' },
+    } as never) as unknown as Promise<{ offers: { product_id?: string }[]; count: number }>).catch(() => ({ offers: [], count: 0 }));
+    page.offers.forEach(o => o.product_id && ids.add(o.product_id));
+    if (offset + limit >= page.count) break;
+  }
+  return [...ids];
+};
+
 /**
  * Price sorts are applied client-side because `/store/products` can only order
  * by product columns.
@@ -241,12 +259,18 @@ export const searchProducts = async ({
   const hasAttributeFilters =
     attributes && Object.keys(attributes).length > 0;
 
+  // `/store/products` has no seller filter: resolve the seller's products through its offers.
+  const sellerProductIds = seller_id ? await productIdsForSellers(seller_id) : undefined;
+  if (sellerProductIds && !sellerProductIds.length) {
+    return { products: [], count: 0, nextPage: null };
+  }
+
   const { products, count } = await (sdk.store.products.query({
     q: query || undefined,
     region_id: region.id,
     category_id,
     collection_id,
-    seller_id,
+    id: sellerProductIds,
     attributes: hasAttributeFilters ? attributes : undefined,
     order,
     limit,

@@ -1010,30 +1010,6 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
   background: #ffffff;
 }
 
-.fnp-pcard-dots {
-  position: absolute;
-  bottom: 11px;
-  inset-inline-start: 11px;
-  z-index: 2;
-  padding: 4px 7px;
-  border-radius: 999px;
-  background: rgba(28, 30, 28, 0.32);
-  backdrop-filter: blur(4px);
-  display: inline-flex;
-  gap: 3.5px;
-}
-
-.fnp-pcard-dots i {
-  width: 4.5px;
-  height: 4.5px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.6);
-}
-
-.fnp-pcard-dots i:first-child {
-  background: #ffffff;
-}
-
 .fnp-pcard-plus {
   position: absolute;
   bottom: 10px;
