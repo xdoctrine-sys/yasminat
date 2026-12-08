@@ -1,8 +1,8 @@
 type CategoryRecord={id:string;parent_category_id?:string|null;rank?:number|null;metadata?:Record<string,unknown>|null;category_children?:CategoryRecord[]};
 
-/** Keep the visible Yasminat roots and their real descendants; retain legacy data. */
+/** Keep the visible Yasminat roots (preview catalogue or `metadata.yasminat_nav`) and their real descendants; hide legacy data. */
 export function visibleCategoryTree<T extends CategoryRecord>(categories:T[]):T[]{
- const preview=categories.filter(c=>c.metadata?.yasminat_preview_batch);
+ const preview=categories.filter(c=>c.metadata?.yasminat_preview_batch||c.metadata?.yasminat_nav===true);
  const visible=new Set(preview.map(c=>c.id));
  if(preview.length){
   let changed=true;
