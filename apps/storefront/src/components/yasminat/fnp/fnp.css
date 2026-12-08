@@ -2196,10 +2196,30 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
   transition: border-color 0.16s, transform 0.16s;
 }
 
-.fnp-nursery-card.active,
 .fnp-nursery-card:hover {
-  border-color: var(--fnp-green-800);
+  border-color: #b7cab9;
   background: #ffffff;
+}
+
+.fnp-nursery-card.active {
+  border-color: var(--fnp-green-800);
+  background: #f4f8f5;
+  box-shadow: inset 0 0 0 1px var(--fnp-green-800);
+}
+
+/* A mouse click must not leave a focus ring that looks like a selection. */
+.fnp-nursery-card:focus:not(:focus-visible) { outline: none; }
+
+.fnp-nursery-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--fnp-green-800);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .fnp-nursery-avatar {
