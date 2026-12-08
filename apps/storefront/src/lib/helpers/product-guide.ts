@@ -43,7 +43,7 @@ export const GUIDE_TYPES: Record<string, GuideTypeDef> = {
     }},
     {key: 'water', kind: 'enum', icon: 'water', label: b('الري', 'Watering'), options: {
       keep_moist: b('تربة رطبة باستمرار', 'Keep soil evenly moist'),
-      top_dry: b('عند جفاف السطح (2–3 سم)', 'When the top 2–3 cm is dry'),
+      top_dry: b('عند جفاف سطح التربة', 'When the topsoil is dry'),
       half_dry: b('عند جفاف نصف التربة', 'When half the soil is dry'),
       fully_dry: b('بعد جفاف التربة تمامًا', 'Only when the soil is fully dry'),
     }},
