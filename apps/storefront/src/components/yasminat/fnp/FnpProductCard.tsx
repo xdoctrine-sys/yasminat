@@ -68,7 +68,6 @@ export function FnpProductCard({product, offer: givenOffer}: {product: FnpCardPr
       <LocalizedClientLink href={href} className="fnp-pcard-media" tabIndex={-1} aria-hidden="true">
         <img src={product.thumbnail || '/images/placeholder.svg'} alt="" loading="lazy" width={480} height={480} />
       </LocalizedClientLink>
-      {qty === 0 && <span className="fnp-pcard-dots" aria-hidden="true"><i /><i /><i /></span>}
       {needsOptions
         ? <LocalizedClientLink href={href} className="fnp-pcard-plus" aria-label={`${tr('اختر الخيارات', 'Choose options')}: ${name}`}><FnpIcon name="plus" size={16} weight="bold" /></LocalizedClientLink>
         : qty === 0
