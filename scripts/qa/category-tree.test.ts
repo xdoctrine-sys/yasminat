@@ -16,6 +16,15 @@ test('keeps real descendants of the 13 preview roots without exposing legacy cat
  expect(JSON.stringify(input)).toBe(before);
 });
 
+test('shows a real root marked yasminat_nav with its subcategories',()=>{
+ const preview={id:'decor',rank:0,metadata:{yasminat_preview_batch:'review'}};
+ const fragrance={id:'home-fragrance',rank:1,metadata:{yasminat_nav:true}};
+ const oils={id:'oils',parent_category_id:'home-fragrance',rank:0};
+ const roots=visibleCategoryTree([{id:'legacy',rank:0},preview,fragrance,oils]);
+ expect(roots.map(c=>c.id)).toEqual(['decor','home-fragrance']);
+ expect(roots[1].category_children?.map(c=>c.id)).toEqual(['oils']);
+});
+
 test('preserves normal category trees when no preview catalogue exists',()=>{
  const roots=visibleCategoryTree([{id:'last',rank:2},{id:'child',parent_category_id:'first',rank:0},{id:'first',rank:0}]);
  expect(roots.map(c=>c.id)).toEqual(['first','last']);
