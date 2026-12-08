@@ -81,7 +81,8 @@ export function FnpCatalog({departments, active, subcategories, nurseries, crumb
       <div className="fnp-nurseries-row" role="group" aria-label={tr('تصفية حسب المتجر', 'Filter by shop')}>
         {nurseries.map(n => <button type="button" key={n.id} className={`fnp-nursery-card${seller === n.id ? ' active' : ''}`} aria-pressed={seller === n.id} onClick={() => setParam('seller', seller === n.id ? null : n.id)}>
           <div className="fnp-nursery-avatar">{n.logo ? <img src={n.logo} alt="" width={48} height={48} loading="lazy" /> : <FnpIcon name="store" size={22} />}</div>
-          <div className="fnp-nursery-info"><strong>{sellerName(n, language)}</strong>{localText(n.description, n.metadata, 'description_en', language) && <small>{localText(n.description, n.metadata, 'description_en', language)}</small>}</div>
+          <div className="fnp-nursery-info"><strong>{sellerName(n, language)}</strong>{localText(n.description, n.metadata, 'description_en', language) && <small>{localText(n.description, n.metadata, 'description_en', language)}</small>}{seller === n.id && <small>{tr('اضغط مرة ثانية لعرض كل المتاجر', 'Tap again to show all shops')}</small>}</div>
+          {seller === n.id && <span className="fnp-nursery-check" aria-hidden="true"><FnpIcon name="check" size={13} weight="bold" /></span>}
         </button>)}
       </div>
     </section>}
