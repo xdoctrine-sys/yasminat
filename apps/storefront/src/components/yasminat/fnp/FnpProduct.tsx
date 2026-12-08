@@ -14,7 +14,7 @@ import {useYasminat} from '../Provider';
 import {FnpIcon} from './Icons';
 import {FnpStepper} from './FnpStepper';
 import {FnpProductCard, type FnpCardProduct} from './FnpProductCard';
-import {deliveryEstimate, formatMoney, localDescription, localName, toFnpOffer, type FnpOffer, sellerName} from './model';
+import {deliveryEstimate, formatMoney, localDescription, localName, optionLabels, toFnpOffer, type FnpOffer, sellerName} from './model';
 
 type Attribute = {id: string; value: string; attribute?: {name: string} | null};
 export type FnpPdpProduct = HttpTypes.StoreProduct & {attribute_values?: Attribute[]};
@@ -42,6 +42,7 @@ export function FnpProduct({product, offers, crumbs, related, relatedOffers, bas
   const options = product.options || [];
   const variants = product.variants || [];
   const name = localName(product, language);
+  const label = optionLabels(product.metadata, language);
 
   // ---- variant selection (kept in the URL so the page stays shareable) ----
   const preferred = getBuyboxWinner(rankOffers(offers));
@@ -96,7 +97,8 @@ export function FnpProduct({product, offers, crumbs, related, relatedOffers, bas
   const touch = useRef<number | null>(null);
   const fav = favorites.includes(product.id);
   const eta = deliveryEstimate(winner?.metadata || product.metadata, language);
-  const attributes = (product.attribute_values || []).filter(a => a.value && a.attribute?.name);
+  // Variant-axis attributes (e.g. the pot choice) are already shown as option pickers.
+  const attributes = (product.attribute_values || []).filter(a => a.value && a.attribute?.name && !options.some(o => o.title === a.attribute!.name));
 
   return <div className="fnp-wrap fnp-screen-body">
     <FnpBreadcrumb crumbs={language === 'en' ? [...crumbs.slice(0, -1), {...crumbs[crumbs.length - 1], nameEn: name}] : crumbs} baseUrl={baseUrl} />
@@ -166,23 +168,23 @@ export function FnpProduct({product, offers, crumbs, related, relatedOffers, bas
           const thumbs = isColor(o.title) && valueInfo.every(v => v.variant?.thumbnail);
           const delta = (price: number | null) => price === null ? tr('غير متاح', 'Unavailable') : winner && price !== winner.amount ? `${price > winner.amount ? '+' : '−'}${formatMoney(Math.abs(price - winner.amount), winner.currency, language)}` : '';
           return <fieldset className="fnp-option-group" key={o.id}>
-            <legend className="fnp-variant-head"><span className="fnp-option-label">{o.title}</span><span className="fnp-variant-selected-val">{current}</span></legend>
+            <legend className="fnp-variant-head"><span className="fnp-option-label">{label.title(o.title)}</span><span className="fnp-variant-selected-val">{current && label.value(current)}</span></legend>
             {hasSwatches && !thumbs && <div className="fnp-color-swatches-bar">
-              {valueInfo.map(v => <button type="button" key={v.value} className={`fnp-color-dot-btn${v.value === current ? ' active' : ''}`} style={{background: SWATCHES[v.value.toLowerCase()]}} aria-label={v.value} aria-pressed={v.value === current} disabled={!v.variant} onClick={() => choose(o.title, v.value)} />)}
+              {valueInfo.map(v => <button type="button" key={v.value} className={`fnp-color-dot-btn${v.value === current ? ' active' : ''}`} style={{background: SWATCHES[v.value.toLowerCase()]}} aria-label={label.value(v.value)} aria-pressed={v.value === current} disabled={!v.variant} onClick={() => choose(o.title, v.value)} />)}
             </div>}
             {thumbs ? <div className="fnp-color-img-grid">
               {valueInfo.map(v => <button type="button" key={v.value} className={`fnp-color-img-card${v.value === current ? ' active' : ''}`} aria-pressed={v.value === current} disabled={!v.variant} onClick={() => choose(o.title, v.value)}>
                 <div className="fnp-color-img-thumb"><img src={v.variant!.thumbnail!} alt="" width={160} height={160} />{SWATCHES[v.value.toLowerCase()] && <span className="fnp-color-swatch-badge" style={{background: SWATCHES[v.value.toLowerCase()]}} />}{v.value === current && <span className="fnp-color-check" aria-hidden>✓</span>}</div>
-                <strong>{v.value}</strong><small>{delta(v.price) || tr('مشمول', 'Included')}</small>
+                <strong>{label.value(v.value)}</strong><small>{delta(v.price) || tr('مشمول', 'Included')}</small>
               </button>)}
             </div>
             : isSize(o.title) || !hasSwatches ? <div className={isSize(o.title) ? 'fnp-size-pills' : 'fnp-finish-pills'}>
               {valueInfo.map(v => isSize(o.title)
                 ? <button type="button" key={v.value} className={`fnp-size-pill${v.value === current ? ' active' : ''}`} aria-pressed={v.value === current} disabled={!v.variant} onClick={() => choose(o.title, v.value)}>
-                    <strong>{v.value}</strong>{v.price !== null && <small>{formatMoney(v.price, winner?.currency || 'qar', language)}</small>}
+                    <strong>{label.value(v.value)}</strong>{v.price !== null && <small>{formatMoney(v.price, winner?.currency || 'qar', language)}</small>}
                   </button>
                 : <button type="button" key={v.value} className={`fnp-finish-pill${v.value === current ? ' active' : ''}`} aria-pressed={v.value === current} disabled={!v.variant} onClick={() => choose(o.title, v.value)}>
-                    <span aria-hidden>{v.value === current ? '●' : '○'}</span><span>{v.value}{delta(v.price) && ` (${delta(v.price)})`}</span>
+                    <span aria-hidden>{v.value === current ? '●' : '○'}</span><span>{label.value(v.value)}{delta(v.price) && ` (${delta(v.price)})`}</span>
                   </button>)}
             </div> : null}
           </fieldset>;
