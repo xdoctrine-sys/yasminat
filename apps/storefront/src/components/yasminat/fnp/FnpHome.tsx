@@ -116,9 +116,14 @@ function PromoCarousel({slides}: {slides: Slide[]}) {
   </section>;
 }
 
+/** Cards per page in the home selection; "Show more" reveals the next page. */
+const PAGE_SIZE = 12;
+
 export function FnpHome({products, offers, categories, banners}: {products: FnpHomeProduct[]; offers: Record<string, FnpOffer>; categories: FnpCategory[]; banners: PublicBanner[]}) {
   const {tr, language} = useYasminat();
   const [active, setActive] = useState('all');
+  const [visible, setVisible] = useState(PAGE_SIZE);
+  const pick = (id: string) => {setActive(id); setVisible(PAGE_SIZE);};
   const ordered = orderCategories(categories);
   const byKey = new Map(ordered.map(c => [categoryKey(c), c]));
   const slides: Slide[] = banners.length
@@ -130,9 +135,13 @@ export function FnpHome({products, offers, categories, banners}: {products: FnpH
     {icon: 'leaf', ar: 'نباتات ومستلزمات البيت والحديقة', en: 'Plants, home & garden essentials'},
     {icon: 'heart', ar: 'احفظ منتجاتك المفضلة', en: 'Save your favourites'},
   ];
-  // Products with an offer first; the "All" tab shows a selection of 8.
-  const sorted = [...products].sort((a, b) => Number(!!offers[b.id]) - Number(!!offers[a.id]));
-  const shown = active === 'all' ? sorted.slice(0, 8) : sorted.filter(p => p.categoryIds.includes(active)).slice(0, 12);
+  // Products with an offer first, then real vendor products before the demo
+  // "yasminat-preview-*" items. Every tab (All included) uses the same page size
+  // and "Show more", so a product visible under a category is never missing from All.
+  const isDemo = (p: FnpHomeProduct) => (p.handle || '').startsWith('yasminat-preview-');
+  const sorted = [...products].sort((a, b) => (Number(!!offers[b.id]) - Number(!!offers[a.id])) || (Number(isDemo(a)) - Number(isDemo(b))));
+  const filtered = active === 'all' ? sorted : sorted.filter(p => p.categoryIds.includes(active));
+  const shown = filtered.slice(0, visible);
   const splitAt = Math.min(4, shown.length);
   const decor = byKey.get('decor');
   const chips = ordered.filter(c => products.some(p => p.categoryIds.includes(c.id)));
@@ -172,13 +181,18 @@ export function FnpHome({products, offers, categories, banners}: {products: FnpH
           <LocalizedClientLink href="/categories" className="fnp-view-all-pill"><span>{tr('عرض الكل', 'View all')}</span><FnpIcon name="next" size={15} weight="bold" directional /></LocalizedClientLink>
         </div>
         {chips.length > 0 && <div className="fnp-filter-bar" role="group" aria-label={tr('تصفية حسب القسم', 'Filter by category')}>
-          <button type="button" className={`fnp-filter-chip${active === 'all' ? ' active' : ''}`} aria-pressed={active === 'all'} onClick={() => setActive('all')}>{tr('الكل', 'All')}</button>
-          {chips.map(c => <button type="button" key={c.id} className={`fnp-filter-chip${active === c.id ? ' active' : ''}`} aria-pressed={active === c.id} onClick={() => setActive(c.id)}>{localName(c, language)}</button>)}
+          <button type="button" className={`fnp-filter-chip${active === 'all' ? ' active' : ''}`} aria-pressed={active === 'all'} onClick={() => pick('all')}>{tr('الكل', 'All')}</button>
+          {chips.map(c => <button type="button" key={c.id} className={`fnp-filter-chip${active === c.id ? ' active' : ''}`} aria-pressed={active === c.id} onClick={() => pick(c.id)}>{localName(c, language)}</button>)}
         </div>}
         <div className="fnp-product-grid">
           {shown.map((p, i) => <FnpProductCardWithPromo key={p.id} product={p} offer={offers[p.id] || null} promo={i + 1 === splitAt ? slides : null} />)}
           {!shown.length && <p className="fnp-empty">{tr('لا توجد منتجات معروضة حاليًا.', 'No products to show yet.')}</p>}
         </div>
+        {filtered.length > shown.length && <div className="fnp-show-more">
+          <button type="button" className="fnp-view-all-pill" onClick={() => setVisible(v => v + PAGE_SIZE)}>
+            <span>{tr(`عرض المزيد (${filtered.length - shown.length})`, `Show more (${filtered.length - shown.length})`)}</span>
+          </button>
+        </div>}
       </div>
     </section>
 
