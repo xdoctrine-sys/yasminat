@@ -1,6 +1,5 @@
-import {headers} from 'next/headers'
 import { listProducts } from "@/lib/data/products"
-import { generateProductMetadata } from "@/lib/helpers/seo"
+import { generateProductMetadata, jsonLd, productJsonLd, seoContext } from "@/lib/helpers/seo"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { listOffers } from "@/lib/data/offers"
@@ -33,8 +32,8 @@ export default async function ProductPage({
 }) {
   const { handle, locale } = await params
 
-  const requestHeaders=await headers();
-  const baseUrl=process.env.NEXT_PUBLIC_BASE_URL||`${requestHeaders.get('x-forwarded-proto')||'https'}://${requestHeaders.get('host')}`;
+  const seo = await seoContext(locale)
+  const baseUrl = seo.baseUrl
 
     const [product, categories] = await Promise.all([
       listProducts({countryCode: locale, queryParams: {handle: [handle], limit: 1}}).then(({response}) => response.products[0]),
@@ -52,7 +51,8 @@ export default async function ProductPage({
     const crumbs: CatalogCrumb[] = [homeCrumb, ...(category ? categoryTrail(category, flat) : []), {name: product.title, path: `/products/${encodeURIComponent(handle)}`}]
     const pool = await listProducts({countryCode: locale, queryParams: {limit: 24, fields: 'id,title,handle,thumbnail,metadata,*categories,variants.id', ...(category ? {category_id: [category.id]} : {})} as never}).then(({response}) => response.products)
     const related = toCardProducts(pool.filter(p => p.id !== product.id)).sort((a, b) => Number(!!allOffers[b.id]) - Number(!!allOffers[a.id])).slice(0, 4)
-    return (
+    return <>
+      {productJsonLd(product, offers as StoreOffer[], seo).map((data, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd(data)}} />)}
       <FnpProduct product={product} offers={offers as StoreOffer[]} crumbs={crumbs} related={related} relatedOffers={allOffers} baseUrl={baseUrl} />
-    )
+    </>
 }

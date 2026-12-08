@@ -14,6 +14,7 @@ import {useYasminat} from '../Provider';
 import {FnpIcon} from './Icons';
 import {FnpStepper} from './FnpStepper';
 import {FnpProductCard, type FnpCardProduct} from './FnpProductCard';
+import {ProductGuide} from './ProductGuide';
 import {deliveryEstimate, formatMoney, localDescription, localName, optionLabels, optionMedia, toFnpOffer, type FnpOffer, sellerName} from './model';
 
 type Attribute = {id: string; value: string; attribute?: {name: string} | null};
@@ -193,10 +194,6 @@ export function FnpProduct({product, offers, crumbs, related, relatedOffers, bas
           </fieldset>;
         })}
 
-        {attributes.length > 0 && <div className="fnp-care-trio">
-          {attributes.slice(0, 6).map(a => <div className="fnp-care-chip" key={a.id}><strong>{a.attribute!.name}</strong><span>{a.value}</span></div>)}
-        </div>}
-
         <div className="fnp-pdp-buy-bar">
           <FnpStepper variant="pdp" value={qty} label={tr('الكمية', 'Quantity')} canDecrease={qty > 1} canIncrease={qty < available} onDecrease={() => setQty(q => q - 1)} onIncrease={() => setQty(q => q + 1)} />
           <button type="button" className="fnp-promo-dark-cta fnp-pdp-add" data-testid="product-add-to-cart-button" disabled={!purchasable || isAddingItem} onClick={() => add()}>
@@ -214,6 +211,8 @@ export function FnpProduct({product, offers, crumbs, related, relatedOffers, bas
         {compare && <CompareOffersModal offers={variantOffers} locale={locale} variantLabel={variant?.title || undefined} onClose={() => setCompare(false)} />}
       </div>
     </div>
+
+    <ProductGuide product={product} attributes={attributes.map(a => ({id: a.id, name: a.attribute!.name, value: a.value}))} />
 
     {related.length > 0 && <section className="fnp-related" aria-labelledby="fnp-related">
       <div className="fnp-heading-row">

@@ -31,7 +31,7 @@ export default async function RootLayout({
 }>) {
   const cart = await retrieveCart();
 
-  // default lang updated by HtmlLangSetter
+  // Language from `?lang=` or the visitor cookie (see components/yasminat/server.ts)
   const htmlLang = await yasLanguage();
 
   return (
