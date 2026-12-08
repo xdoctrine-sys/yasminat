@@ -69,6 +69,14 @@ export function localDescription(product: Pick<HttpTypes.StoreProduct, 'descript
   const en = product.metadata?.description_en;
   return language === 'en' && typeof en === 'string' && en ? en : product.description || '';
 }
+/** Option titles/values in the current language: product.metadata.options_en = {titles: {ar: en}, values: {ar: en}}. Display only. */
+export function optionLabels(metadata: unknown, language: 'ar' | 'en') {
+  const en = (metadata as {options_en?: {titles?: Record<string, string>; values?: Record<string, string>}} | null | undefined)?.options_en;
+  return {
+    title: (t: string) => (language === 'en' && en?.titles?.[t]) || t,
+    value: (v: string) => (language === 'en' && en?.values?.[v]) || v,
+  };
+}
 export function deliveryEstimate(metadata: Record<string, unknown> | null | undefined, language: 'ar' | 'en') {
   const value = metadata?.[language === 'ar' ? 'delivery_estimate_ar' : 'delivery_estimate_en'];
   return typeof value === 'string' && value ? value : '';

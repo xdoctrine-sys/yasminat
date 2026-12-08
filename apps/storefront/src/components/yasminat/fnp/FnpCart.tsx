@@ -13,7 +13,7 @@ import {FnpEmpty} from './FnpEmpty';
 import {FnpIntro} from './FnpIntro';
 import {FnpStepper} from './FnpStepper';
 import {FnpSummary} from './FnpSummary';
-import {formatMoney, sellerName} from './model';
+import {formatMoney, sellerName, optionLabels} from './model';
 
 type Line = HttpTypes.StoreCartLineItem & {offer?: {seller?: {name?: string; handle?: string; metadata?: Record<string, unknown> | null}}};
 
@@ -44,7 +44,7 @@ export function FnpCart() {
                   <div className="fnp-cart-info">
                     {item.offer?.seller?.name && <span className="fnp-cart-seller">{sellerName(item.offer.seller, language)}</span>}
                     <LocalizedClientLink href={href} className="fnp-cart-title" data-testid="cart-item-title">{item.product_title}</LocalizedClientLink>
-                    {options.length > 0 && <span className="fnp-cart-options">{options.map(([, v]) => String(v)).join(' · ')}</span>}
+                    {options.length > 0 && <span className="fnp-cart-options">{options.map(([, v]) => optionLabels(item.product?.metadata, language).value(String(v))).join(' · ')}</span>}
                     <div className="fnp-cart-price"><strong data-testid="cart-item-price">{money((item.unit_price ?? 0) * item.quantity)}</strong>{item.quantity > 1 && <span>({money(item.unit_price ?? 0)} {tr('للقطعة', 'each')})</span>}</div>
                   </div>
                   <div className="fnp-cart-card-actions">

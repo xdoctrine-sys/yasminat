@@ -70,7 +70,7 @@ export function FnpProductCard({product, offer: givenOffer}: {product: FnpCardPr
       </LocalizedClientLink>
       {qty === 0 && <span className="fnp-pcard-dots" aria-hidden="true"><i /><i /><i /></span>}
       {needsOptions
-        ? <LocalizedClientLink href={href} className="fnp-pcard-plus" aria-label={`${tr('اختر المقاس واللون', 'Choose options')}: ${name}`}><FnpIcon name="plus" size={16} weight="bold" /></LocalizedClientLink>
+        ? <LocalizedClientLink href={href} className="fnp-pcard-plus" aria-label={`${tr('اختر الخيارات', 'Choose options')}: ${name}`}><FnpIcon name="plus" size={16} weight="bold" /></LocalizedClientLink>
         : qty === 0
           ? <button type="button" className="fnp-pcard-plus" disabled={!offer || busy || offer.stock < 1} aria-label={`${offer && offer.stock > 0 ? tr('أضف إلى السلة', 'Add to bag') : tr('غير متوفر', 'Unavailable')}: ${name}`} onClick={add}><FnpIcon name="plus" size={16} weight="bold" /></button>
           : <FnpStepper value={qty} label={`${tr('الكمية', 'Quantity')}: ${name}`} canDecrease={!!line?.id} canIncrease={!!line?.id && qty < (offer?.stock || 0)}
