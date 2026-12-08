@@ -827,6 +827,19 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
   white-space: nowrap;
 }
 
+.fnp-show-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.fnp-show-more .fnp-view-all-pill {
+  cursor: pointer;
+  padding: 10px 22px;
+  font-size: 13.5px;
+  font-family: inherit;
+}
+
 .fnp-cat-medallions {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
