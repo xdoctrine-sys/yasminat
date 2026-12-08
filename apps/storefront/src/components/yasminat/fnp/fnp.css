@@ -2530,7 +2530,7 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
 
 .fnp-color-img-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
   gap: 9px;
 }
 
@@ -3446,7 +3446,7 @@ html:has(.fnp-store),html:has(.fnp-store) body{height:auto;overflow:visible;back
     border-radius: 12px;
   }
   .fnp-color-img-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
     gap: 6px;
   }
   .fnp-color-img-card {

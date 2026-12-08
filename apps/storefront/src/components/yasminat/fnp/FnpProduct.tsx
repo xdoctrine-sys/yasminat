@@ -15,7 +15,7 @@ import {FnpIcon} from './Icons';
 import {FnpStepper} from './FnpStepper';
 import {FnpProductCard, type FnpCardProduct} from './FnpProductCard';
 import {ProductGuide} from './ProductGuide';
-import {deliveryEstimate, formatMoney, localDescription, localName, optionLabels, toFnpOffer, type FnpOffer, sellerName} from './model';
+import {deliveryEstimate, formatMoney, localDescription, localName, optionLabels, optionMedia, toFnpOffer, type FnpOffer, sellerName} from './model';
 
 type Attribute = {id: string; value: string; attribute?: {name: string} | null};
 export type FnpPdpProduct = HttpTypes.StoreProduct & {attribute_values?: Attribute[]};
@@ -165,18 +165,21 @@ export function FnpProduct({product, offers, crumbs, related, relatedOffers, bas
             const candidate = variants.find(x => matches(x, {...selection, [key]: v.value}));
             return {value: v.value, variant: candidate, price: priceFor(candidate)};
           });
-          const hasSwatches = isColor(o.title) && valueInfo.every(v => SWATCHES[v.value.toLowerCase()]);
-          const thumbs = isColor(o.title) && valueInfo.every(v => v.variant?.thumbnail);
+          const media = optionMedia(product.metadata, o.title);
+          const swatchOf = (v: string) => media[v]?.swatch || SWATCHES[v.toLowerCase()];
+          const imageOf = (v: {value: string; variant?: HttpTypes.StoreProductVariant}) => media[v.value]?.image || (isColor(o.title) ? v.variant?.thumbnail : undefined);
+          const hasSwatches = isColor(o.title) && valueInfo.every(v => swatchOf(v.value));
+          const thumbs = valueInfo.every(v => imageOf(v));
           const delta = (price: number | null) => price === null ? tr('غير متاح', 'Unavailable') : winner && price !== winner.amount ? `${price > winner.amount ? '+' : '−'}${formatMoney(Math.abs(price - winner.amount), winner.currency, language)}` : '';
           return <fieldset className="fnp-option-group" key={o.id}>
             <legend className="fnp-variant-head"><span className="fnp-option-label">{label.title(o.title)}</span><span className="fnp-variant-selected-val">{current && label.value(current)}</span></legend>
             {hasSwatches && !thumbs && <div className="fnp-color-swatches-bar">
-              {valueInfo.map(v => <button type="button" key={v.value} className={`fnp-color-dot-btn${v.value === current ? ' active' : ''}`} style={{background: SWATCHES[v.value.toLowerCase()]}} aria-label={label.value(v.value)} aria-pressed={v.value === current} disabled={!v.variant} onClick={() => choose(o.title, v.value)} />)}
+              {valueInfo.map(v => <button type="button" key={v.value} className={`fnp-color-dot-btn${v.value === current ? ' active' : ''}`} style={{background: swatchOf(v.value)}} aria-label={label.value(v.value)} aria-pressed={v.value === current} disabled={!v.variant} onClick={() => choose(o.title, v.value)} />)}
             </div>}
             {thumbs ? <div className="fnp-color-img-grid">
               {valueInfo.map(v => <button type="button" key={v.value} className={`fnp-color-img-card${v.value === current ? ' active' : ''}`} aria-pressed={v.value === current} disabled={!v.variant} onClick={() => choose(o.title, v.value)}>
-                <div className="fnp-color-img-thumb"><img src={v.variant!.thumbnail!} alt="" width={160} height={160} />{SWATCHES[v.value.toLowerCase()] && <span className="fnp-color-swatch-badge" style={{background: SWATCHES[v.value.toLowerCase()]}} />}{v.value === current && <span className="fnp-color-check" aria-hidden>✓</span>}</div>
-                <strong>{label.value(v.value)}</strong><small>{delta(v.price) || tr('مشمول', 'Included')}</small>
+                <div className="fnp-color-img-thumb"><img src={imageOf(v)!} alt="" width={160} height={160} loading="lazy" />{swatchOf(v.value) && <span className="fnp-color-swatch-badge" style={{background: swatchOf(v.value)}} />}{v.value === current && <span className="fnp-color-check" aria-hidden>✓</span>}</div>
+                <strong>{label.value(v.value)}</strong><small>{delta(v.price) || (v.price !== null && winner ? formatMoney(v.price, winner.currency, language) : tr('مشمول', 'Included'))}</small>
               </button>)}
             </div>
             : isSize(o.title) || !hasSwatches ? <div className={isSize(o.title) ? 'fnp-size-pills' : 'fnp-finish-pills'}>
