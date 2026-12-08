@@ -13,7 +13,7 @@ import {FnpEmpty} from './FnpEmpty';
 import {FnpIntro} from './FnpIntro';
 import {FnpStepper} from './FnpStepper';
 import {FnpSummary} from './FnpSummary';
-import {formatMoney, sellerName, optionLabels} from './model';
+import {formatMoney, sellerName, optionLabels, localName} from './model';
 
 type Line = HttpTypes.StoreCartLineItem & {offer?: {seller?: {name?: string; handle?: string; metadata?: Record<string, unknown> | null}}};
 
@@ -40,17 +40,18 @@ export function FnpCart() {
                 const fromVariant = (item.variant?.options || []).map(o => [o.option?.title || o.option_id || '', o.value] as [string, unknown]);
                 const options = (fromVariant.length ? fromVariant : Object.entries(item.variant_option_values || {})).filter(([k, v]) => k !== '__default__' && v !== '__default__');
                 const href = `/products/${item.product_handle}`;
+                const title = item.product ? localName({...item.product, title: item.product.title || item.product_title}, language) : item.product_title || '';
                 return <article className="fnp-cart-card" key={item.id} data-testid={`cart-item-${item.id}`}>
                   <LocalizedClientLink href={href} tabIndex={-1} aria-hidden="true"><img src={item.thumbnail || '/images/placeholder.svg'} alt="" width={84} height={84} /></LocalizedClientLink>
                   <div className="fnp-cart-info">
                     {item.offer?.seller?.name && <span className="fnp-cart-seller">{sellerName(item.offer.seller, language)}</span>}
-                    <LocalizedClientLink href={href} className="fnp-cart-title" data-testid="cart-item-title">{item.product_title}</LocalizedClientLink>
-                    {options.length > 0 && <span className="fnp-cart-options">{options.map(([, v]) => optionLabels(item.product?.metadata, language).value(String(v))).join(' · ')}</span>}
+                    <LocalizedClientLink href={href} className="fnp-cart-title" data-testid="cart-item-title">{title}</LocalizedClientLink>
+                    {options.length > 0 && <span className="fnp-cart-options">{options.map(([, v]) => optionLabels(item.product?.metadata, language).value(String(v))).join(' · ')} · <LocalizedClientLink href={href}>{tr('اختر خيارًا آخر', 'Choose another option')}</LocalizedClientLink></span>}
                     <div className="fnp-cart-price"><strong data-testid="cart-item-price">{money((item.unit_price ?? 0) * item.quantity)}</strong>{item.quantity > 1 && <span>({money(item.unit_price ?? 0)} {tr('للقطعة', 'each')})</span>}</div>
                   </div>
                   <div className="fnp-cart-card-actions">
-                    <FnpStepper variant="line" value={item.quantity} label={`${tr('الكمية', 'Quantity')}: ${item.product_title}`} canDecrease={item.quantity > 1} onDecrease={() => updateCartItem(item.id, item.quantity - 1)} onIncrease={() => updateCartItem(item.id, item.quantity + 1)} />
-                    <button type="button" className="fnp-close-circle fnp-cart-remove" aria-label={`${tr('حذف', 'Remove')}: ${item.product_title}`} onClick={() => removeCartItem(item.id)}><FnpIcon name="close" size={14} /></button>
+                    <FnpStepper variant="line" value={item.quantity} label={`${tr('الكمية', 'Quantity')}: ${title}`} canDecrease={item.quantity > 1} onDecrease={() => updateCartItem(item.id, item.quantity - 1)} onIncrease={() => updateCartItem(item.id, item.quantity + 1)} />
+                    <button type="button" className="fnp-close-circle fnp-cart-remove" aria-label={`${tr('حذف', 'Remove')}: ${title}`} onClick={() => removeCartItem(item.id)}><FnpIcon name="close" size={14} /></button>
                   </div>
                 </article>;
               })}
