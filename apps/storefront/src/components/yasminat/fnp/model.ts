@@ -77,6 +77,11 @@ export function optionLabels(metadata: unknown, language: 'ar' | 'en') {
     value: (v: string) => (language === 'en' && en?.values?.[v]) || v,
   };
 }
+/** Per-value photos/swatches for an option, from product.metadata.option_media[optionTitle][value]. */
+export function optionMedia(metadata: unknown, title: string): Record<string, {image?: string; swatch?: string}> {
+  const all = (metadata as {option_media?: Record<string, Record<string, {image?: string; swatch?: string}>>} | null | undefined)?.option_media;
+  return all?.[title] || {};
+}
 export function deliveryEstimate(metadata: Record<string, unknown> | null | undefined, language: 'ar' | 'en') {
   const value = metadata?.[language === 'ar' ? 'delivery_estimate_ar' : 'delivery_estimate_en'];
   return typeof value === 'string' && value ? value : '';
