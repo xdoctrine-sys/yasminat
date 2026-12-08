@@ -170,7 +170,10 @@ export function FnpProduct({product, offers, crumbs, related, relatedOffers, bas
           const imageOf = (v: {value: string; variant?: HttpTypes.StoreProductVariant}) => media[v.value]?.image || (isColor(o.title) ? v.variant?.thumbnail : undefined);
           const hasSwatches = isColor(o.title) && valueInfo.every(v => swatchOf(v.value));
           const thumbs = valueInfo.every(v => imageOf(v));
-          const delta = (price: number | null) => price === null ? tr('غير متاح', 'Unavailable') : winner && price !== winner.amount ? `${price > winner.amount ? '+' : '−'}${formatMoney(Math.abs(price - winner.amount), winner.currency, language)}` : '';
+          // Prices read against the cheapest choice (e.g. "without pot"): it shows its price, the others "+X".
+          const known = valueInfo.map(v => v.price).filter((p): p is number => p !== null);
+          const base = known.length ? Math.min(...known) : null;
+          const delta = (price: number | null) => price === null ? tr('غير متاح', 'Unavailable') : winner && base !== null && price > base ? `+${formatMoney(price - base, winner.currency, language)}` : '';
           return <fieldset className="fnp-option-group" key={o.id}>
             <legend className="fnp-variant-head"><span className="fnp-option-label">{label.title(o.title)}</span><span className="fnp-variant-selected-val">{current && label.value(current)}</span></legend>
             {hasSwatches && !thumbs && <div className="fnp-color-swatches-bar">
