@@ -509,6 +509,15 @@ export type Routes = {
                 subscribe: typeof import("@medusajs/medusa/api/admin/workflows-executions/[workflow_id]/subscribe/route");
             };
         };
+        ai: {
+            models: typeof import("../src/api/admin/ai/models/route") & {
+                sync: typeof import("../src/api/admin/ai/models/sync/route");
+            };
+            renders: typeof import("../src/api/admin/ai/renders/route") & {
+                $id: typeof import("../src/api/admin/ai/renders/[id]/route");
+            };
+            settings: typeof import("../src/api/admin/ai/settings/route");
+        };
         custom: typeof import("../src/api/admin/custom/route");
         heroBanners: typeof import("../src/api/admin/hero-banners/route") & {
             $id: typeof import("../src/api/admin/hero-banners/[id]/route");
@@ -642,6 +651,7 @@ export type Routes = {
                 calculate: typeof import("@medusajs/medusa/api/store/shipping-options/[id]/calculate/route");
             };
         };
+        aiRenders: typeof import("../src/api/store/ai-renders/route");
         custom: typeof import("../src/api/store/custom/route");
         heroBanners: typeof import("../src/api/store/hero-banners/route");
     };
