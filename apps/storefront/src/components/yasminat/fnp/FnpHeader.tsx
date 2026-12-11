@@ -48,7 +48,7 @@ export function FnpHeader({categories}: {categories: FnpCategory[]}) {
             <FnpIcon name="globe" size={16} /><span>{language === 'ar' ? 'English' : 'العربية'}</span>
           </button>
           <LocalizedClientLink href="/favorites" className={`fnp-icon-circle desktop-only-action${section === 'favorites' ? ' active-nav' : ''}`} aria-label={tr(`المفضلة (${favCount})`, `Favourites (${favCount})`)}>
-            <FnpIcon name="heart" weight={section === 'favorites' ? 'fill' : 'duotone'} />{favCount > 0 && <b className="fnp-circle-badge" aria-hidden>{favCount}</b>}
+            <FnpIcon name="heart" weight={section === 'favorites' ? 'fill' : 'duotone'} />{favCount > 0 && <b className="fnp-circle-badge is-fav" aria-hidden>{favCount}</b>}
           </LocalizedClientLink>
           <LocalizedClientLink href="/cart" className={`fnp-icon-circle desktop-only-action${section === 'cart' ? ' active-nav' : ''}`} aria-label={tr(`السلة (${cartCount})`, `Bag (${cartCount})`)}>
             <FnpIcon name="bag" />{cartCount > 0 && <b className="fnp-circle-badge" aria-hidden>{cartCount}</b>}
