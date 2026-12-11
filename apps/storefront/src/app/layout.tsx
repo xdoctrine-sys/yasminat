@@ -12,7 +12,23 @@ import { Providers } from './providers';
 
 
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  // Favicon follows the site language: « ي » for Arabic, « Y » for English.
+  const icons = `/app-icons/${await yasLanguage()}`;
+
+  return {
+    ...metadata,
+    icons: {
+      icon: [
+        { url: `${icons}/favicon-32.png`, sizes: '32x32', type: 'image/png' },
+        { url: `${icons}/favicon-64.png`, sizes: '64x64', type: 'image/png' }
+      ],
+      apple: { url: `${icons}/apple-touch-icon.png`, sizes: '180x180', type: 'image/png' }
+    }
+  };
+}
+
+const metadata: Metadata = {
   title: {
     template: `%s | ${
       process.env.NEXT_PUBLIC_SITE_NAME || 'Yasminat'
